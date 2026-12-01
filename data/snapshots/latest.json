@@ -1,7 +1,7 @@
 {
   "run": {
-    "run_id": "RUN_20261201T104036",
-    "as_of_et": "2026-12-01T10:40:36.879334-05:00",
+    "run_id": "RUN_20261201T105718",
+    "as_of_et": "2026-12-01T10:57:18.049744-05:00",
     "status": "partial",
     "sources": {
       "bars": "alpaca:iex",
@@ -21,46 +21,46 @@
     {
       "ticker": "MPC",
       "name": "Marathon Petroleum",
-      "spot": 384.68,
-      "spot_ts": "2026-12-01T10:40:36.879334-05:00",
+      "spot": 383.74,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
       "expiry": "2027-01-15",
       "dte": 45,
       "strike": 330.0,
       "bid": 4.4,
-      "ask": 4.9,
-      "mid": 4.65,
-      "iv": 0.443,
-      "delta": -0.136,
+      "ask": 5.0,
+      "mid": 4.7,
+      "iv": 0.442,
+      "delta": -0.139,
       "open_interest": 1542,
-      "cushion_pct": 14.2,
+      "cushion_pct": 14.0,
       "credit": 440.0,
       "collateral": 33000.0,
       "roc_cycle_pct": 1.33,
       "roc_annual_pct": 10.8,
       "cost_basis": 325.6,
-      "odds_otm_market_pct": 86.4,
-      "odds_touch_market_pct": 27.2,
+      "odds_otm_market_pct": 86.1,
+      "odds_touch_market_pct": 27.8,
       "odds_model_pct": 99.0,
-      "one_sigma_low": 329.21,
+      "one_sigma_low": 328.55,
       "sizing_tier": "1x",
       "sizing_reason": "Standard 1X Allocation (1 Contract)",
       "recommended_contracts": 1,
       "levels": {
         "sma50": 415.76,
         "sma200": 309.9,
-        "avwap": 359.39,
-        "vwap20": 385.43,
+        "avwap": 359.63,
+        "vwap20": 385.42,
         "ote_618": 396.76,
         "ote_786": 370.98,
         "swing_low_252": 159.74,
         "macro_support": 377.91,
-        "macro_vpoc": 281.12,
+        "macro_vpoc": 281.13,
         "is_near_macro_support": true
       },
-      "score": 89.5,
+      "score": 89.3,
       "score_parts": {
         "cushion": [
-          18.9,
+          18.7,
           20.0
         ],
         "valuation": [
@@ -94,7 +94,7 @@
         {
           "severity": "medium",
           "title": "Strike Above 1\u03c3 Low",
-          "detail": "Put strike $330.00 is higher than the 1-standard-deviation move floor ($329.21)."
+          "detail": "Put strike $330.00 is higher than the 1-standard-deviation move floor ($328.55)."
         }
       ],
       "plan": {
@@ -102,22 +102,22 @@
         "tp60": 1.76,
         "roll_trigger_price": 336.6,
         "stress_drop_pct": 30.0,
-        "stress_loss": -5632.0
+        "stress_loss": -5698.0
       },
       "strike_ladder": [
         {
           "strike": 330.0,
           "role": "recommended",
           "bid": 4.4,
-          "ask": 4.9,
-          "mid": 4.65,
-          "cushion_pct": 14.2,
-          "roi_cycle_pct": 1.41,
-          "roi_annual_pct": 11.4,
-          "pos_pct": 86.4,
-          "breakeven": 325.35,
+          "ask": 5.0,
+          "mid": 4.7,
+          "cushion_pct": 14.0,
+          "roi_cycle_pct": 1.42,
+          "roi_annual_pct": 11.6,
+          "pos_pct": 86.1,
+          "breakeven": 325.3,
           "open_interest": 1542,
-          "iv": 0.443
+          "iv": 0.442
         },
         {
           "strike": 320.0,
@@ -125,60 +125,191 @@
           "bid": 2.85,
           "ask": 3.9,
           "mid": 3.38,
-          "cushion_pct": 16.8,
+          "cushion_pct": 16.6,
           "roi_cycle_pct": 1.06,
           "roi_annual_pct": 8.6,
-          "pos_pct": 89.2,
+          "pos_pct": 89.1,
           "breakeven": 316.62,
           "open_interest": 610,
-          "iv": 0.467
+          "iv": 0.463
         },
         {
           "strike": 310.0,
           "role": "safer",
           "bid": 1.9,
-          "ask": 2.8,
-          "mid": 2.35,
-          "cushion_pct": 19.4,
-          "roi_cycle_pct": 0.76,
-          "roi_annual_pct": 6.1,
-          "pos_pct": 92.0,
-          "breakeven": 307.65,
+          "ask": 2.7,
+          "mid": 2.3,
+          "cushion_pct": 19.2,
+          "roi_cycle_pct": 0.74,
+          "roi_annual_pct": 6.0,
+          "pos_pct": 92.1,
+          "breakeven": 307.7,
           "open_interest": 221,
-          "iv": 0.477
+          "iv": 0.469
+        }
+      ]
+    },
+    {
+      "ticker": "SNDK",
+      "name": "Sandisk",
+      "spot": 89.99,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
+      "expiry": "2027-01-08",
+      "dte": 38,
+      "strike": 75.0,
+      "bid": 4.4,
+      "ask": 5.0,
+      "mid": 4.7,
+      "iv": 0.987,
+      "delta": -0.228,
+      "open_interest": 48,
+      "cushion_pct": 16.7,
+      "credit": 440.0,
+      "collateral": 7500.0,
+      "roc_cycle_pct": 5.87,
+      "roc_annual_pct": 56.4,
+      "cost_basis": 70.6,
+      "odds_otm_market_pct": 77.2,
+      "odds_touch_market_pct": 45.6,
+      "odds_model_pct": 89.1,
+      "one_sigma_low": 65.45,
+      "sizing_tier": "1x",
+      "sizing_reason": "Standard 1X Allocation (1 Contract)",
+      "recommended_contracts": 1,
+      "levels": {
+        "sma50": 153.81,
+        "sma200": 161.0,
+        "avwap": 81.38,
+        "vwap20": 100.82,
+        "ote_618": 132.58,
+        "ote_786": 103.75,
+        "swing_low_252": 23.47,
+        "macro_support": 69.88,
+        "macro_vpoc": 135.71,
+        "is_near_macro_support": false
+      },
+      "score": 83.2,
+      "score_parts": {
+        "cushion": [
+          20.0,
+          20.0
+        ],
+        "valuation": [
+          20.0,
+          20.0
+        ],
+        "levels": [
+          8.0,
+          20.0
+        ],
+        "news_flow": [
+          14.0,
+          15.0
+        ],
+        "candles": [
+          8.0,
+          10.0
+        ],
+        "probability": [
+          6.2,
+          8.0
+        ],
+        "yield": [
+          7.0,
+          7.0
+        ]
+      },
+      "trend": "downtrend",
+      "held_position": null,
+      "watchouts": [
+        {
+          "severity": "medium",
+          "title": "Strike Above 1\u03c3 Low",
+          "detail": "Put strike $75.00 is higher than the 1-standard-deviation move floor ($65.45)."
+        }
+      ],
+      "plan": {
+        "tp50": 2.2,
+        "tp60": 1.76,
+        "roll_trigger_price": 76.5,
+        "stress_drop_pct": 30.0,
+        "stress_loss": -761.0
+      },
+      "strike_ladder": [
+        {
+          "strike": 75.0,
+          "role": "recommended",
+          "bid": 4.4,
+          "ask": 5.0,
+          "mid": 4.7,
+          "cushion_pct": 16.7,
+          "roi_cycle_pct": 6.27,
+          "roi_annual_pct": 60.2,
+          "pos_pct": 77.2,
+          "breakeven": 70.3,
+          "open_interest": 48,
+          "iv": 0.987
+        },
+        {
+          "strike": 70.0,
+          "role": "safer",
+          "bid": 3.0,
+          "ask": 3.5,
+          "mid": 3.25,
+          "cushion_pct": 22.2,
+          "roi_cycle_pct": 4.64,
+          "roi_annual_pct": 44.6,
+          "pos_pct": 83.0,
+          "breakeven": 66.75,
+          "open_interest": 54,
+          "iv": 0.997
+        },
+        {
+          "strike": 65.0,
+          "role": "safer",
+          "bid": 1.9,
+          "ask": 2.35,
+          "mid": 2.12,
+          "cushion_pct": 27.8,
+          "roi_cycle_pct": 3.26,
+          "roi_annual_pct": 31.3,
+          "pos_pct": 88.1,
+          "breakeven": 62.88,
+          "open_interest": 173,
+          "iv": 1.007
         }
       ]
     },
     {
       "ticker": "NXPI",
       "name": "NXP Semiconductors",
-      "spot": 264.5,
-      "spot_ts": "2026-12-01T10:40:36.879334-05:00",
+      "spot": 263.76,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
       "expiry": "2027-01-15",
       "dte": 45,
       "strike": 230.0,
-      "bid": 4.8,
-      "ask": 6.1,
-      "mid": 5.45,
-      "iv": 0.503,
+      "bid": 4.7,
+      "ask": 5.3,
+      "mid": 5.0,
+      "iv": 0.492,
       "delta": -0.181,
       "open_interest": 840,
-      "cushion_pct": 13.0,
-      "credit": 480.0,
+      "cushion_pct": 12.8,
+      "credit": 470.0,
       "collateral": 23000.0,
-      "roc_cycle_pct": 2.09,
-      "roc_annual_pct": 17.0,
-      "cost_basis": 225.2,
+      "roc_cycle_pct": 2.04,
+      "roc_annual_pct": 16.5,
+      "cost_basis": 225.3,
       "odds_otm_market_pct": 81.9,
       "odds_touch_market_pct": 36.2,
-      "odds_model_pct": 98.4,
-      "one_sigma_low": 221.66,
+      "odds_model_pct": 98.5,
+      "one_sigma_low": 221.93,
       "sizing_tier": "1x",
       "sizing_reason": "Standard 1X Allocation (1 Contract)",
       "recommended_contracts": 1,
       "levels": {
-        "sma50": 245.34,
-        "sma200": 247.79,
+        "sma50": 245.31,
+        "sma200": 247.78,
         "avwap": 246.12,
         "vwap20": 253.43,
         "ote_618": 238.71,
@@ -188,14 +319,14 @@
         "macro_vpoc": 248.49,
         "is_near_macro_support": false
       },
-      "score": 79.4,
+      "score": 79.2,
       "score_parts": {
         "cushion": [
-          17.3,
+          17.1,
           20.0
         ],
         "valuation": [
-          15.3,
+          15.4,
           20.0
         ],
         "levels": [
@@ -215,7 +346,7 @@
           8.0
         ],
         "yield": [
-          4.2,
+          4.1,
           7.0
         ]
       },
@@ -225,108 +356,108 @@
         {
           "severity": "medium",
           "title": "Strike Above 1\u03c3 Low",
-          "detail": "Put strike $230.00 is higher than the 1-standard-deviation move floor ($221.66)."
+          "detail": "Put strike $230.00 is higher than the 1-standard-deviation move floor ($221.93)."
         }
       ],
       "plan": {
-        "tp50": 2.4,
-        "tp60": 1.92,
+        "tp50": 2.35,
+        "tp60": 1.88,
         "roll_trigger_price": 234.6,
         "stress_drop_pct": 30.0,
-        "stress_loss": -4005.0
+        "stress_loss": -4067.0
       },
       "strike_ladder": [
         {
           "strike": 230.0,
           "role": "recommended",
-          "bid": 4.8,
-          "ask": 6.1,
-          "mid": 5.45,
-          "cushion_pct": 13.0,
-          "roi_cycle_pct": 2.37,
-          "roi_annual_pct": 19.2,
+          "bid": 4.7,
+          "ask": 5.3,
+          "mid": 5.0,
+          "cushion_pct": 12.8,
+          "roi_cycle_pct": 2.17,
+          "roi_annual_pct": 17.6,
           "pos_pct": 81.9,
-          "breakeven": 224.55,
+          "breakeven": 225.0,
           "open_interest": 840,
-          "iv": 0.503
+          "iv": 0.492
         },
         {
           "strike": 220.0,
           "role": "safer",
-          "bid": 3.4,
+          "bid": 3.1,
           "ask": 4.1,
-          "mid": 3.75,
-          "cushion_pct": 16.8,
-          "roi_cycle_pct": 1.7,
-          "roi_annual_pct": 13.8,
-          "pos_pct": 87.0,
-          "breakeven": 216.25,
+          "mid": 3.6,
+          "cushion_pct": 16.6,
+          "roi_cycle_pct": 1.64,
+          "roi_annual_pct": 13.3,
+          "pos_pct": 87.2,
+          "breakeven": 216.4,
           "open_interest": 579,
-          "iv": 0.522
+          "iv": 0.51
         },
         {
           "strike": 210.0,
           "role": "safer",
-          "bid": 2.1,
+          "bid": 2.05,
           "ask": 2.85,
-          "mid": 2.48,
-          "cushion_pct": 20.6,
-          "roi_cycle_pct": 1.18,
-          "roi_annual_pct": 9.6,
-          "pos_pct": 91.1,
-          "breakeven": 207.52,
+          "mid": 2.45,
+          "cushion_pct": 20.4,
+          "roi_cycle_pct": 1.17,
+          "roi_annual_pct": 9.5,
+          "pos_pct": 91.0,
+          "breakeven": 207.55,
           "open_interest": 541,
-          "iv": 0.538
+          "iv": 0.532
         }
       ]
     },
     {
-      "ticker": "NVDA",
-      "name": "NVIDIA Corp",
-      "spot": 158.13,
-      "spot_ts": "2026-12-01T10:40:36.879334-05:00",
+      "ticker": "TSM",
+      "name": "Taiwan Semi",
+      "spot": 373.59,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
       "expiry": "2027-01-08",
       "dte": 38,
-      "strike": 135.0,
-      "bid": 3.0,
-      "ask": 3.3,
-      "mid": 3.15,
-      "iv": 0.582,
-      "delta": -0.168,
-      "open_interest": 245,
-      "cushion_pct": 14.6,
-      "credit": 300.0,
-      "collateral": 13500.0,
-      "roc_cycle_pct": 2.22,
-      "roc_annual_pct": 21.3,
-      "cost_basis": 132.0,
-      "odds_otm_market_pct": 83.2,
-      "odds_touch_market_pct": 33.6,
-      "odds_model_pct": 95.0,
-      "one_sigma_low": 131.06,
+      "strike": 325.0,
+      "bid": 4.65,
+      "ask": 5.7,
+      "mid": 5.18,
+      "iv": 0.483,
+      "delta": -0.158,
+      "open_interest": 41,
+      "cushion_pct": 13.0,
+      "credit": 465.0,
+      "collateral": 32500.0,
+      "roc_cycle_pct": 1.43,
+      "roc_annual_pct": 13.7,
+      "cost_basis": 320.35,
+      "odds_otm_market_pct": 84.2,
+      "odds_touch_market_pct": 31.6,
+      "odds_model_pct": 98.1,
+      "one_sigma_low": 319.66,
       "sizing_tier": "1x",
       "sizing_reason": "Standard 1X Allocation (1 Contract)",
       "recommended_contracts": 1,
       "levels": {
-        "sma50": 199.51,
-        "sma200": 202.13,
-        "avwap": 150.24,
-        "vwap20": 162.41,
-        "ote_618": 169.9,
-        "ote_786": 149.94,
-        "swing_low_252": 124.51,
-        "macro_support": 112.74,
-        "macro_vpoc": 192.31,
+        "sma50": 413.91,
+        "sma200": 402.48,
+        "avwap": 350.38,
+        "vwap20": 368.7,
+        "ote_618": 383.06,
+        "ote_786": 354.68,
+        "swing_low_252": 273.42,
+        "macro_support": 317.2,
+        "macro_vpoc": 386.96,
         "is_near_macro_support": false
       },
-      "score": 67.1,
+      "score": 76.9,
       "score_parts": {
         "cushion": [
-          19.5,
+          17.3,
           20.0
         ],
         "valuation": [
-          6.5,
+          20.0,
           20.0
         ],
         "levels": [
@@ -346,7 +477,535 @@
           8.0
         ],
         "yield": [
-          4.4,
+          2.9,
+          7.0
+        ]
+      },
+      "trend": "range",
+      "held_position": null,
+      "watchouts": [
+        {
+          "severity": "medium",
+          "title": "Strike Above 1\u03c3 Low",
+          "detail": "Put strike $325.00 is higher than the 1-standard-deviation move floor ($319.66)."
+        }
+      ],
+      "plan": {
+        "tp50": 2.33,
+        "tp60": 1.86,
+        "roll_trigger_price": 331.5,
+        "stress_drop_pct": 30.0,
+        "stress_loss": -5884.0
+      },
+      "strike_ladder": [
+        {
+          "strike": 325.0,
+          "role": "recommended",
+          "bid": 4.65,
+          "ask": 5.7,
+          "mid": 5.18,
+          "cushion_pct": 13.0,
+          "roi_cycle_pct": 1.59,
+          "roi_annual_pct": 15.3,
+          "pos_pct": 84.2,
+          "breakeven": 319.82,
+          "open_interest": 41,
+          "iv": 0.483
+        },
+        {
+          "strike": 320.0,
+          "role": "safer",
+          "bid": 3.8,
+          "ask": 4.6,
+          "mid": 4.2,
+          "cushion_pct": 14.3,
+          "roi_cycle_pct": 1.31,
+          "roi_annual_pct": 12.6,
+          "pos_pct": 86.6,
+          "breakeven": 315.8,
+          "open_interest": 26,
+          "iv": 0.479
+        },
+        {
+          "strike": 315.0,
+          "role": "safer",
+          "bid": 3.25,
+          "ask": 4.1,
+          "mid": 3.67,
+          "cushion_pct": 15.7,
+          "roi_cycle_pct": 1.17,
+          "roi_annual_pct": 11.2,
+          "pos_pct": 88.1,
+          "breakeven": 311.33,
+          "open_interest": 14,
+          "iv": 0.493
+        }
+      ]
+    },
+    {
+      "ticker": "HOOD",
+      "name": "Robinhood Mkts",
+      "spot": 75.13,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
+      "expiry": "2027-01-08",
+      "dte": 38,
+      "strike": 66.0,
+      "bid": 2.39,
+      "ask": 2.71,
+      "mid": 2.55,
+      "iv": 0.66,
+      "delta": -0.231,
+      "open_interest": 87,
+      "cushion_pct": 12.2,
+      "credit": 239.0,
+      "collateral": 6600.0,
+      "roc_cycle_pct": 3.62,
+      "roc_annual_pct": 34.8,
+      "cost_basis": 63.61,
+      "odds_otm_market_pct": 76.9,
+      "odds_touch_market_pct": 46.2,
+      "odds_model_pct": 88.0,
+      "one_sigma_low": 60.73,
+      "sizing_tier": "1x",
+      "sizing_reason": "Standard 1X Allocation (1 Contract)",
+      "recommended_contracts": 1,
+      "levels": {
+        "sma50": 93.05,
+        "sma200": 90.62,
+        "avwap": 66.81,
+        "vwap20": 73.75,
+        "ote_618": 86.27,
+        "ote_786": 75.27,
+        "swing_low_252": 61.27,
+        "macro_support": 69.25,
+        "macro_vpoc": 93.06,
+        "is_near_macro_support": false
+      },
+      "score": 73.7,
+      "score_parts": {
+        "cushion": [
+          16.3,
+          20.0
+        ],
+        "valuation": [
+          11.2,
+          20.0
+        ],
+        "levels": [
+          11.0,
+          20.0
+        ],
+        "news_flow": [
+          14.0,
+          15.0
+        ],
+        "candles": [
+          8.0,
+          10.0
+        ],
+        "probability": [
+          6.2,
+          8.0
+        ],
+        "yield": [
+          7.0,
+          7.0
+        ]
+      },
+      "trend": "range",
+      "held_position": {
+        "strike": 70.0,
+        "expiry": "2026-12-18",
+        "itm": false
+      },
+      "watchouts": [
+        {
+          "severity": "medium",
+          "title": "Strike Above 1\u03c3 Low",
+          "detail": "Put strike $66.00 is higher than the 1-standard-deviation move floor ($60.73)."
+        }
+      ],
+      "plan": {
+        "tp50": 1.2,
+        "tp60": 0.96,
+        "roll_trigger_price": 67.32,
+        "stress_drop_pct": 30.0,
+        "stress_loss": -1102.0
+      },
+      "strike_ladder": [
+        {
+          "strike": 66.0,
+          "role": "recommended",
+          "bid": 2.39,
+          "ask": 2.71,
+          "mid": 2.55,
+          "cushion_pct": 12.2,
+          "roi_cycle_pct": 3.86,
+          "roi_annual_pct": 37.1,
+          "pos_pct": 76.9,
+          "breakeven": 63.45,
+          "open_interest": 87,
+          "iv": 0.66
+        },
+        {
+          "strike": 65.0,
+          "role": "safer",
+          "bid": 2.12,
+          "ask": 2.5,
+          "mid": 2.31,
+          "cushion_pct": 13.5,
+          "roi_cycle_pct": 3.55,
+          "roi_annual_pct": 34.1,
+          "pos_pct": 78.9,
+          "breakeven": 62.69,
+          "open_interest": 27,
+          "iv": 0.668
+        },
+        {
+          "strike": 64.0,
+          "role": "safer",
+          "bid": 1.89,
+          "ask": 2.19,
+          "mid": 2.04,
+          "cushion_pct": 14.8,
+          "roi_cycle_pct": 3.19,
+          "roi_annual_pct": 30.6,
+          "pos_pct": 80.9,
+          "breakeven": 61.96,
+          "open_interest": 9,
+          "iv": 0.669
+        }
+      ]
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir Tech",
+      "spot": 180.4,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
+      "expiry": "2027-01-08",
+      "dte": 38,
+      "strike": 155.0,
+      "bid": 3.0,
+      "ask": 3.45,
+      "mid": 3.23,
+      "iv": 0.543,
+      "delta": -0.163,
+      "open_interest": 46,
+      "cushion_pct": 14.1,
+      "credit": 300.0,
+      "collateral": 15500.0,
+      "roc_cycle_pct": 1.94,
+      "roc_annual_pct": 18.6,
+      "cost_basis": 152.0,
+      "odds_otm_market_pct": 83.7,
+      "odds_touch_market_pct": 32.6,
+      "odds_model_pct": 97.0,
+      "one_sigma_low": 151.41,
+      "sizing_tier": "1x",
+      "sizing_reason": "Standard 1X Allocation (1 Contract)",
+      "recommended_contracts": 1,
+      "levels": {
+        "sma50": 182.23,
+        "sma200": 154.92,
+        "avwap": 159.57,
+        "vwap20": 162.6,
+        "ote_618": 169.27,
+        "ote_786": 157.41,
+        "swing_low_252": 106.39,
+        "macro_support": 164.61,
+        "macro_vpoc": 153.49,
+        "is_near_macro_support": false
+      },
+      "score": 72.4,
+      "score_parts": {
+        "cushion": [
+          18.8,
+          20.0
+        ],
+        "valuation": [
+          2.0,
+          20.0
+        ],
+        "levels": [
+          19.0,
+          20.0
+        ],
+        "news_flow": [
+          14.0,
+          15.0
+        ],
+        "candles": [
+          8.0,
+          10.0
+        ],
+        "probability": [
+          6.7,
+          8.0
+        ],
+        "yield": [
+          3.9,
+          7.0
+        ]
+      },
+      "trend": "breakout",
+      "held_position": null,
+      "watchouts": [
+        {
+          "severity": "medium",
+          "title": "Strike Above 1\u03c3 Low",
+          "detail": "Put strike $155.00 is higher than the 1-standard-deviation move floor ($151.41)."
+        }
+      ],
+      "plan": {
+        "tp50": 1.5,
+        "tp60": 1.2,
+        "roll_trigger_price": 158.1,
+        "stress_drop_pct": 30.0,
+        "stress_loss": -2572.0
+      },
+      "strike_ladder": [
+        {
+          "strike": 155.0,
+          "role": "recommended",
+          "bid": 3.0,
+          "ask": 3.45,
+          "mid": 3.23,
+          "cushion_pct": 14.1,
+          "roi_cycle_pct": 2.08,
+          "roi_annual_pct": 20.0,
+          "pos_pct": 83.7,
+          "breakeven": 151.77,
+          "open_interest": 46,
+          "iv": 0.543
+        },
+        {
+          "strike": 150.0,
+          "role": "safer",
+          "bid": 2.21,
+          "ask": 2.57,
+          "mid": 2.39,
+          "cushion_pct": 16.9,
+          "roi_cycle_pct": 1.59,
+          "roi_annual_pct": 15.3,
+          "pos_pct": 87.4,
+          "breakeven": 147.61,
+          "open_interest": 41,
+          "iv": 0.554
+        },
+        {
+          "strike": 145.0,
+          "role": "safer",
+          "bid": 1.67,
+          "ask": 1.85,
+          "mid": 1.76,
+          "cushion_pct": 19.6,
+          "roi_cycle_pct": 1.21,
+          "roi_annual_pct": 11.7,
+          "pos_pct": 90.5,
+          "breakeven": 143.24,
+          "open_interest": 43,
+          "iv": 0.568
+        }
+      ]
+    },
+    {
+      "ticker": "MPWR",
+      "name": "Monolithic Power",
+      "spot": 1391.54,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
+      "expiry": "2027-01-15",
+      "dte": 45,
+      "strike": 1220.0,
+      "bid": 54.5,
+      "ask": 59.6,
+      "mid": 57.05,
+      "iv": 0.676,
+      "delta": -0.243,
+      "open_interest": 51,
+      "cushion_pct": 12.3,
+      "credit": 5450.0,
+      "collateral": 122000.0,
+      "roc_cycle_pct": 4.47,
+      "roc_annual_pct": 36.3,
+      "cost_basis": 1165.5,
+      "odds_otm_market_pct": 75.7,
+      "odds_touch_market_pct": 48.6,
+      "odds_model_pct": 86.7,
+      "one_sigma_low": 1097.65,
+      "sizing_tier": "1x",
+      "sizing_reason": "Standard 1X Allocation (1 Contract)",
+      "recommended_contracts": 1,
+      "levels": {
+        "sma50": 1302.99,
+        "sma200": 1331.54,
+        "avwap": 1254.92,
+        "vwap20": 1284.65,
+        "ote_618": 1256.27,
+        "ote_786": 1186.58,
+        "swing_low_252": 895.43,
+        "macro_support": 1229.39,
+        "macro_vpoc": 1291.81,
+        "is_near_macro_support": false
+      },
+      "score": 70.5,
+      "score_parts": {
+        "cushion": [
+          16.4,
+          20.0
+        ],
+        "valuation": [
+          2.0,
+          20.0
+        ],
+        "levels": [
+          17.0,
+          20.0
+        ],
+        "news_flow": [
+          14.0,
+          15.0
+        ],
+        "candles": [
+          8.0,
+          10.0
+        ],
+        "probability": [
+          6.1,
+          8.0
+        ],
+        "yield": [
+          7.0,
+          7.0
+        ]
+      },
+      "trend": "pullback",
+      "held_position": null,
+      "watchouts": [
+        {
+          "severity": "medium",
+          "title": "Strike Above 1\u03c3 Low",
+          "detail": "Put strike $1220.00 is higher than the 1-standard-deviation move floor ($1097.65)."
+        }
+      ],
+      "plan": {
+        "tp50": 27.25,
+        "tp60": 21.8,
+        "roll_trigger_price": 1244.4,
+        "stress_drop_pct": 30.0,
+        "stress_loss": -19142.0
+      },
+      "strike_ladder": [
+        {
+          "strike": 1220.0,
+          "role": "recommended",
+          "bid": 54.5,
+          "ask": 59.6,
+          "mid": 57.05,
+          "cushion_pct": 12.3,
+          "roi_cycle_pct": 4.68,
+          "roi_annual_pct": 37.9,
+          "pos_pct": 75.7,
+          "breakeven": 1162.95,
+          "open_interest": 51,
+          "iv": 0.676
+        },
+        {
+          "strike": 1210.0,
+          "role": "safer",
+          "bid": 51.8,
+          "ask": 63.7,
+          "mid": 57.75,
+          "cushion_pct": 13.0,
+          "roi_cycle_pct": 4.77,
+          "roi_annual_pct": 38.7,
+          "pos_pct": 76.2,
+          "breakeven": 1152.25,
+          "open_interest": 11,
+          "iv": 0.701
+        },
+        {
+          "strike": 1200.0,
+          "role": "safer",
+          "bid": 51.0,
+          "ask": 61.6,
+          "mid": 56.3,
+          "cushion_pct": 13.8,
+          "roi_cycle_pct": 4.69,
+          "roi_annual_pct": 38.1,
+          "pos_pct": 77.0,
+          "breakeven": 1143.7,
+          "open_interest": 40,
+          "iv": 0.713
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA Corp",
+      "spot": 158.96,
+      "spot_ts": "2026-12-01T10:57:18.049744-05:00",
+      "expiry": "2027-01-08",
+      "dte": 38,
+      "strike": 135.0,
+      "bid": 2.63,
+      "ask": 3.0,
+      "mid": 2.81,
+      "iv": 0.567,
+      "delta": -0.156,
+      "open_interest": 245,
+      "cushion_pct": 15.1,
+      "credit": 263.0,
+      "collateral": 13500.0,
+      "roc_cycle_pct": 1.95,
+      "roc_annual_pct": 18.7,
+      "cost_basis": 132.37,
+      "odds_otm_market_pct": 84.4,
+      "odds_touch_market_pct": 31.2,
+      "odds_model_pct": 96.6,
+      "one_sigma_low": 132.38,
+      "sizing_tier": "1x",
+      "sizing_reason": "Standard 1X Allocation (1 Contract)",
+      "recommended_contracts": 1,
+      "levels": {
+        "sma50": 199.53,
+        "sma200": 202.14,
+        "avwap": 150.27,
+        "vwap20": 162.41,
+        "ote_618": 169.9,
+        "ote_786": 149.94,
+        "swing_low_252": 124.51,
+        "macro_support": 112.74,
+        "macro_vpoc": 192.31,
+        "is_near_macro_support": false
+      },
+      "score": 67.2,
+      "score_parts": {
+        "cushion": [
+          20.0,
+          20.0
+        ],
+        "valuation": [
+          6.5,
+          20.0
+        ],
+        "levels": [
+          8.0,
+          20.0
+        ],
+        "news_flow": [
+          14.0,
+          15.0
+        ],
+        "candles": [
+          8.0,
+          10.0
+        ],
+        "probability": [
+          6.8,
+          8.0
+        ],
+        "yield": [
+          3.9,
           7.0
         ]
       },
@@ -360,58 +1019,58 @@
         {
           "severity": "medium",
           "title": "Strike Above 1\u03c3 Low",
-          "detail": "Put strike $135.00 is higher than the 1-standard-deviation move floor ($131.06)."
+          "detail": "Put strike $135.00 is higher than the 1-standard-deviation move floor ($132.38)."
         }
       ],
       "plan": {
-        "tp50": 1.5,
-        "tp60": 1.2,
+        "tp50": 1.31,
+        "tp60": 1.05,
         "roll_trigger_price": 137.7,
         "stress_drop_pct": 30.0,
-        "stress_loss": -2131.0
+        "stress_loss": -2110.0
       },
       "strike_ladder": [
         {
           "strike": 135.0,
           "role": "recommended",
-          "bid": 3.0,
-          "ask": 3.3,
-          "mid": 3.15,
-          "cushion_pct": 14.6,
-          "roi_cycle_pct": 2.33,
-          "roi_annual_pct": 22.4,
-          "pos_pct": 83.2,
-          "breakeven": 131.85,
+          "bid": 2.63,
+          "ask": 3.0,
+          "mid": 2.81,
+          "cushion_pct": 15.1,
+          "roi_cycle_pct": 2.08,
+          "roi_annual_pct": 20.0,
+          "pos_pct": 84.4,
+          "breakeven": 132.19,
           "open_interest": 245,
-          "iv": 0.582
+          "iv": 0.567
         },
         {
           "strike": 130.0,
           "role": "safer",
-          "bid": 2.22,
-          "ask": 2.44,
-          "mid": 2.33,
-          "cushion_pct": 17.8,
-          "roi_cycle_pct": 1.79,
-          "roi_annual_pct": 17.2,
-          "pos_pct": 87.2,
-          "breakeven": 127.67,
+          "bid": 1.96,
+          "ask": 2.21,
+          "mid": 2.08,
+          "cushion_pct": 18.2,
+          "roi_cycle_pct": 1.6,
+          "roi_annual_pct": 15.4,
+          "pos_pct": 88.1,
+          "breakeven": 127.92,
           "open_interest": 263,
-          "iv": 0.599
+          "iv": 0.587
         },
         {
           "strike": 125.0,
           "role": "safer",
-          "bid": 1.57,
-          "ask": 1.78,
-          "mid": 1.68,
-          "cushion_pct": 21.0,
-          "roi_cycle_pct": 1.34,
-          "roi_annual_pct": 12.9,
-          "pos_pct": 90.5,
-          "breakeven": 123.32,
+          "bid": 1.41,
+          "ask": 1.6,
+          "mid": 1.5,
+          "cushion_pct": 21.4,
+          "roi_cycle_pct": 1.2,
+          "roi_annual_pct": 11.5,
+          "pos_pct": 91.2,
+          "breakeven": 123.5,
           "open_interest": 235,
-          "iv": 0.614
+          "iv": 0.604
         }
       ]
     }
@@ -422,100 +1081,80 @@
       "reason": "Excessive spread (105.2% > 25% of mid)"
     },
     {
-      "ticker": "NOW",
-      "reason": "Low liquidity (open interest 2 < 100)"
-    },
-    {
       "ticker": "QCOM",
       "reason": "Excessive spread (32.1% > 25% of mid)"
     },
     {
-      "ticker": "HOOD",
-      "reason": "Low liquidity (open interest 27 < 100)"
-    },
-    {
-      "ticker": "TSM",
-      "reason": "Low liquidity (open interest 41 < 100)"
+      "ticker": "NOW",
+      "reason": "Low liquidity (open interest 2 < 25)"
     },
     {
       "ticker": "MU",
-      "reason": "Low liquidity (open interest 9 < 100)"
-    },
-    {
-      "ticker": "SNDK",
-      "reason": "Low liquidity (open interest 48 < 100)"
-    },
-    {
-      "ticker": "NUE",
-      "reason": "Excessive spread (33.6% > 25% of mid)"
+      "reason": "Low liquidity (open interest 5 < 25)"
     },
     {
       "ticker": "GEV",
-      "reason": "Excessive spread (39.0% > 25% of mid)"
+      "reason": "Excessive spread (36.0% > 25% of mid)"
     },
     {
-      "ticker": "APP",
-      "reason": "Excessive spread (49.7% > 25% of mid)"
+      "ticker": "NUE",
+      "reason": "Excessive spread (28.5% > 25% of mid)"
     },
     {
       "ticker": "LIN",
       "reason": "Excessive spread (83.3% > 25% of mid)"
     },
     {
-      "ticker": "PANW",
-      "reason": "Excessive spread (45.9% > 25% of mid)"
-    },
-    {
       "ticker": "ASML",
-      "reason": "Excessive spread (38.4% > 25% of mid)"
-    },
-    {
-      "ticker": "TXN",
-      "reason": "Excessive spread (66.7% > 25% of mid)"
-    },
-    {
-      "ticker": "NET",
-      "reason": "Excessive spread (49.3% > 25% of mid)"
-    },
-    {
-      "ticker": "SHOP",
-      "reason": "Excessive spread (77.9% > 25% of mid)"
+      "reason": "Excessive spread (32.5% > 25% of mid)"
     },
     {
       "ticker": "ADBE",
-      "reason": "Excessive spread (29.5% > 25% of mid)"
+      "reason": "Low liquidity (open interest 1 < 25)"
     },
     {
-      "ticker": "AMD",
-      "reason": "Low liquidity (open interest 12 < 100)"
+      "ticker": "KLAC",
+      "reason": "Excessive spread (66.7% > 25% of mid)"
+    },
+    {
+      "ticker": "SHOP",
+      "reason": "Excessive spread (53.2% > 25% of mid)"
+    },
+    {
+      "ticker": "TXN",
+      "reason": "Excessive spread (66.0% > 25% of mid)"
+    },
+    {
+      "ticker": "NET",
+      "reason": "Excessive spread (50.9% > 25% of mid)"
     },
     {
       "ticker": "LRCX",
-      "reason": "Excessive spread (25.4% > 25% of mid)"
+      "reason": "Excessive spread (30.5% > 25% of mid)"
     },
     {
-      "ticker": "PLTR",
-      "reason": "Low liquidity (open interest 46 < 100)"
+      "ticker": "AMD",
+      "reason": "Low liquidity (open interest 19 < 25)"
     },
     {
       "ticker": "DDOG",
       "reason": "Excessive spread (112.3% > 25% of mid)"
     },
     {
-      "ticker": "KLAC",
-      "reason": "Excessive spread (75.0% > 25% of mid)"
-    },
-    {
-      "ticker": "META",
-      "reason": "Low liquidity (open interest 12 < 100)"
-    },
-    {
-      "ticker": "MPWR",
-      "reason": "Low liquidity (open interest 11 < 100)"
+      "ticker": "APP",
+      "reason": "Excessive spread (45.5% > 25% of mid)"
     },
     {
       "ticker": "CRWD",
-      "reason": "Low liquidity (open interest 5 < 100)"
+      "reason": "Low liquidity (open interest 5 < 25)"
+    },
+    {
+      "ticker": "PANW",
+      "reason": "Excessive spread (25.0% > 25% of mid)"
+    },
+    {
+      "ticker": "META",
+      "reason": "Low liquidity (open interest 14 < 25)"
     },
     {
       "ticker": "APD",
@@ -526,40 +1165,40 @@
       "reason": "Excessive spread (25.8% > 25% of mid)"
     },
     {
+      "ticker": "ZS",
+      "reason": "Excessive spread (47.1% > 25% of mid)"
+    },
+    {
       "ticker": "AMAT",
-      "reason": "Excessive spread (51.2% > 25% of mid)"
+      "reason": "Excessive spread (65.4% > 25% of mid)"
     },
     {
       "ticker": "AVGO",
-      "reason": "Low liquidity (open interest 5 < 100)"
+      "reason": "Low liquidity (open interest 5 < 25)"
     },
     {
       "ticker": "ARM",
-      "reason": "Low liquidity (open interest 12 < 100)"
-    },
-    {
-      "ticker": "INTC",
-      "reason": "Low liquidity (open interest 8 < 100)"
+      "reason": "Low liquidity (open interest 12 < 25)"
     },
     {
       "ticker": "CRM",
       "reason": "Excessive spread (67.7% > 25% of mid)"
     },
     {
-      "ticker": "SNOW",
-      "reason": "Low liquidity (open interest 5 < 100)"
+      "ticker": "MRVL",
+      "reason": "Low liquidity (open interest 6 < 25)"
     },
     {
       "ticker": "MDB",
-      "reason": "Excessive spread (50.6% > 25% of mid)"
+      "reason": "Excessive spread (42.5% > 25% of mid)"
     },
     {
-      "ticker": "MRVL",
-      "reason": "Low liquidity (open interest 6 < 100)"
+      "ticker": "SNOW",
+      "reason": "Low liquidity (open interest 5 < 25)"
     },
     {
       "ticker": "ORCL",
-      "reason": "Low liquidity (open interest 11 < 100)"
+      "reason": "Low liquidity (open interest 18 < 25)"
     }
   ],
   "positions": [
@@ -572,13 +1211,13 @@
       "rolls": 2,
       "rolls_max": 2,
       "open_credit": 3.47,
-      "mark_bid": 45.51,
-      "mark_ask": 45.68,
-      "mark_mid": 45.59,
+      "mark_bid": 45.01,
+      "mark_ask": 45.19,
+      "mark_mid": 45.1,
       "mark_source": "alpaca:indicative",
-      "spot": 60.88,
-      "spot_vs_strike_pct": -42.0,
-      "pnl": -4212.0,
+      "spot": 61.38,
+      "spot_vs_strike_pct": -41.5,
+      "pnl": -4163.0,
       "status": "itm",
       "next_step": "plan_assignment"
     },
@@ -591,13 +1230,13 @@
       "rolls": 1,
       "rolls_max": 2,
       "open_credit": 4.2,
-      "mark_bid": 44.01,
-      "mark_ask": 44.22,
-      "mark_mid": 44.11,
+      "mark_bid": 43.58,
+      "mark_ask": 43.79,
+      "mark_mid": 43.69,
       "mark_source": "alpaca:indicative",
-      "spot": 90.17,
-      "spot_vs_strike_pct": -31.9,
-      "pnl": -3991.0,
+      "spot": 90.6,
+      "spot_vs_strike_pct": -31.6,
+      "pnl": -3949.0,
       "status": "itm",
       "next_step": "decide"
     },
@@ -614,8 +1253,8 @@
       "mark_ask": 0.1,
       "mark_mid": 0.08,
       "mark_source": "alpaca:indicative",
-      "spot": 74.88,
-      "spot_vs_strike_pct": 7.0,
+      "spot": 75.2,
+      "spot_vs_strike_pct": 7.4,
       "pnl": 504.0,
       "status": "otm",
       "next_step": "hold"
@@ -633,8 +1272,8 @@
       "mark_ask": 0.1,
       "mark_mid": 0.08,
       "mark_source": "alpaca:indicative",
-      "spot": 157.87,
-      "spot_vs_strike_pct": 5.2,
+      "spot": 158.81,
+      "spot_vs_strike_pct": 5.9,
       "pnl": 307.0,
       "status": "otm",
       "next_step": "hold"
@@ -652,8 +1291,8 @@
       "mark_ask": 0.1,
       "mark_mid": 0.08,
       "mark_source": "alpaca:indicative",
-      "spot": 150.27,
-      "spot_vs_strike_pct": 7.3,
+      "spot": 151.51,
+      "spot_vs_strike_pct": 8.2,
       "pnl": 372.0,
       "status": "otm",
       "next_step": "hold"
@@ -663,19 +1302,19 @@
     "open_count": 5,
     "collateral": 66750.0,
     "credit_collected": 1982.0,
-    "unrealized": -7020.0,
+    "unrealized": -6929.0,
     "out_of_rolls": 1,
     "itm_assignment_value": 23750.0
   },
   "backtest": {
-    "as_of": "2026-12-01T10:40:36.879334-05:00",
+    "as_of": "2026-12-01T10:57:18.049744-05:00",
     "label": "Simulated",
-    "trades": 915,
+    "trades": 916,
     "win_rate": 95.0,
     "breakeven_win_rate": 92.4,
-    "avg_win": 321.2,
+    "avg_win": 321.5,
     "avg_loss": -3913.1,
-    "net_pnl": 99140.0,
+    "net_pnl": 99733.0,
     "monthly_pnl": [
       {
         "month": "2026-01",
@@ -723,7 +1362,7 @@
       },
       {
         "month": "2026-12",
-        "pnl": 3536.0
+        "pnl": 4129.0
       }
     ],
     "score_quintiles": {
@@ -750,9 +1389,9 @@
           "win_rate": 95.1,
           "tp_50_rate": 94.5,
           "avg_days_to_tp": 9.1,
-          "gross_win": 41609.0,
+          "gross_win": 41654.0,
           "gross_loss": 33388.0,
-          "net_pnl": 8221.0,
+          "net_pnl": 8266.0,
           "profit_factor": 1.25,
           "avg_win": 239.0,
           "avg_loss": -3710.0,
@@ -765,9 +1404,9 @@
           "win_rate": 94.9,
           "tp_50_rate": 93.8,
           "avg_days_to_tp": 8.0,
-          "gross_win": 73923.0,
+          "gross_win": 73925.0,
           "gross_loss": 24404.0,
-          "net_pnl": 49519.0,
+          "net_pnl": 49521.0,
           "profit_factor": 3.03,
           "avg_win": 440.0,
           "avg_loss": -2712.0,
@@ -776,15 +1415,15 @@
         {
           "quintile": "Q4 (Low-Mid)",
           "score_range": "70.2 - 72.1",
-          "trades": 178,
-          "win_rate": 92.1,
-          "tp_50_rate": 92.1,
-          "avg_days_to_tp": 9.2,
-          "gross_win": 70449.0,
+          "trades": 179,
+          "win_rate": 92.2,
+          "tp_50_rate": 92.2,
+          "avg_days_to_tp": 9.3,
+          "gross_win": 70822.0,
           "gross_loss": 61649.0,
-          "net_pnl": 8800.0,
-          "profit_factor": 1.14,
-          "avg_win": 430.0,
+          "net_pnl": 9173.0,
+          "profit_factor": 1.15,
+          "avg_win": 429.0,
           "avg_loss": -4403.0,
           "avg_mae": 0.0
         },
@@ -795,11 +1434,11 @@
           "win_rate": 98.5,
           "tp_50_rate": 98.5,
           "avg_days_to_tp": 10.1,
-          "gross_win": 54984.0,
+          "gross_win": 55157.0,
           "gross_loss": 21118.0,
-          "net_pnl": 33866.0,
-          "profit_factor": 2.6,
-          "avg_win": 286.0,
+          "net_pnl": 34039.0,
+          "profit_factor": 2.61,
+          "avg_win": 287.0,
           "avg_loss": -7039.0,
           "avg_mae": 0.0
         }
@@ -840,9 +1479,9 @@
           "win_rate": 95.6,
           "tp_50_rate": 94.8,
           "avg_days_to_tp": 9.2,
-          "gross_win": 33416.0,
+          "gross_win": 33463.0,
           "gross_loss": 18602.0,
-          "net_pnl": 14814.0,
+          "net_pnl": 14861.0,
           "profit_factor": 1.8,
           "avg_win": 259.0,
           "avg_loss": -3100.0
@@ -850,13 +1489,13 @@
         {
           "tier": "Tier 4: Moderate",
           "score_range": "70.0 - 73.9",
-          "trades": 363,
-          "win_rate": 93.9,
+          "trades": 364,
+          "win_rate": 94.0,
           "tp_50_rate": 93.4,
-          "avg_days_to_tp": 8.7,
-          "gross_win": 145306.0,
+          "avg_days_to_tp": 8.8,
+          "gross_win": 145679.0,
           "gross_loss": 85701.0,
-          "net_pnl": 59605.0,
+          "net_pnl": 59978.0,
           "profit_factor": 1.7,
           "avg_win": 426.0,
           "avg_loss": -3896.0
@@ -868,11 +1507,11 @@
           "win_rate": 98.2,
           "tp_50_rate": 98.2,
           "avg_days_to_tp": 10.1,
-          "gross_win": 48509.0,
+          "gross_win": 48682.0,
           "gross_loss": 21118.0,
-          "net_pnl": 27391.0,
-          "profit_factor": 2.3,
-          "avg_win": 290.0,
+          "net_pnl": 27564.0,
+          "profit_factor": 2.31,
+          "avg_win": 292.0,
           "avg_loss": -7039.0
         }
       ],
@@ -883,31 +1522,31 @@
           "trades": 211,
           "win_rate": 97.2,
           "profit_factor": 3.13,
-          "net_pnl": 27801.0
+          "net_pnl": 27817.0
         },
         {
           "factor": "1-2Y Macro Support Shelf Fortification",
           "condition": "Standard Mid-Air",
-          "trades": 704,
+          "trades": 705,
           "win_rate": 94.3,
           "profit_factor": 1.43,
-          "net_pnl": 71339.0
+          "net_pnl": 71916.0
         },
         {
           "factor": "Golden Cross Secular Bull Alignment",
           "condition": "Active (50 SMA > 200 SMA)",
-          "trades": 611,
+          "trades": 612,
           "win_rate": 94.6,
           "profit_factor": 1.6,
-          "net_pnl": 77055.0
+          "net_pnl": 77481.0
         },
         {
           "factor": "Golden Cross Secular Bull Alignment",
           "condition": "Inactive / Secular Downtrend",
           "trades": 304,
           "win_rate": 95.7,
-          "profit_factor": 1.43,
-          "net_pnl": 22085.0
+          "profit_factor": 1.44,
+          "net_pnl": 22252.0
         },
         {
           "factor": "Testing Near Macro Support Shelf",
@@ -920,10 +1559,10 @@
         {
           "factor": "Testing Near Macro Support Shelf",
           "condition": "Outside Major Shelf",
-          "trades": 892,
+          "trades": 893,
           "win_rate": 95.0,
-          "profit_factor": 1.57,
-          "net_pnl": 100665.0
+          "profit_factor": 1.58,
+          "net_pnl": 101258.0
         },
         {
           "factor": "Whale Volume Spike (>= 1.8x)",
@@ -936,10 +1575,10 @@
         {
           "factor": "Whale Volume Spike (>= 1.8x)",
           "condition": "Normal Trading Volume",
-          "trades": 831,
-          "win_rate": 94.9,
+          "trades": 832,
+          "win_rate": 95.0,
           "profit_factor": 1.52,
-          "net_pnl": 88291.0
+          "net_pnl": 88884.0
         }
       ],
       "summary": {
@@ -953,134 +1592,24 @@
   },
   "active_signals": [
     {
-      "ticker": "INTC",
-      "strike": 51.0,
-      "expiry": "2026-12-25",
-      "entry_date": "2026-11-20",
-      "entry_price": 1.88,
-      "current_price": 0.95,
-      "current_spot": 60.77,
-      "tp_50_price": 0.71,
-      "profit_pct": 49.6,
-      "progress_to_target": 99.2,
-      "status": "\ud83d\udfe2 Hold (time decay working)",
-      "badge_color": "#38BDF8",
-      "rolls": 1,
-      "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 19.2% above strike and the put has lost value since entry; hold.",
-      "net_basis": 49.12,
-      "itm_pct": -19.2,
-      "cushion_pct": 16.1,
-      "lifecycle_tree": [
-        {
-          "step": "initial",
-          "title": "Current contract (after rolls)",
-          "date": "2026-11-20",
-          "strike": 51.0,
-          "expiry": "2026-12-25",
-          "credit_or_debit": 1.88,
-          "amount_dollars": 188.0,
-          "pnl_pct": 0.0,
-          "details": "Sold the $51.0 put, expiring 2026-12-25. Credit collected so far, including roll credits, $1.88 ($188)."
-        },
-        {
-          "step": "roll_1",
-          "title": "Rolled 1 time at the same strike",
-          "date": "not recorded",
-          "strike": 51.0,
-          "expiry": "",
-          "credit_or_debit": 0.0,
-          "amount_dollars": 0.0,
-          "pnl_pct": 0.0,
-          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
-        },
-        {
-          "step": "in_flight",
-          "title": "Open (model mark)",
-          "date": "now",
-          "strike": 51.0,
-          "expiry": "2026-12-25",
-          "credit_or_debit": 0.95,
-          "amount_dollars": 93.0,
-          "pnl_pct": 49.6,
-          "details": "Put marked at $0.95 by the simulator's Black-Scholes model. Unrealized +$93. If assigned, cost basis would be $49.12."
-        }
-      ]
-    },
-    {
-      "ticker": "PLTR",
-      "strike": 165.0,
-      "expiry": "2026-12-11",
-      "entry_date": "2026-11-06",
-      "entry_price": 4.73,
-      "current_price": 2.4,
-      "current_spot": 177.88,
-      "tp_50_price": 0.91,
-      "profit_pct": 49.4,
-      "progress_to_target": 98.8,
-      "status": "\ud83d\udfe2 Hold (time decay working)",
-      "badge_color": "#38BDF8",
-      "rolls": 2,
-      "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 7.8% above strike and the put has lost value since entry; hold.",
-      "net_basis": 160.27,
-      "itm_pct": -7.8,
-      "cushion_pct": 7.2,
-      "lifecycle_tree": [
-        {
-          "step": "initial",
-          "title": "Current contract (after rolls)",
-          "date": "2026-11-06",
-          "strike": 165.0,
-          "expiry": "2026-12-11",
-          "credit_or_debit": 4.73,
-          "amount_dollars": 473.0,
-          "pnl_pct": 0.0,
-          "details": "Sold the $165.0 put, expiring 2026-12-11. Credit collected so far, including roll credits, $4.73 ($473)."
-        },
-        {
-          "step": "roll_2",
-          "title": "Rolled 2 times at the same strike",
-          "date": "not recorded",
-          "strike": 165.0,
-          "expiry": "",
-          "credit_or_debit": 0.0,
-          "amount_dollars": 0.0,
-          "pnl_pct": 0.0,
-          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
-        },
-        {
-          "step": "in_flight",
-          "title": "Open (model mark)",
-          "date": "now",
-          "strike": 165.0,
-          "expiry": "2026-12-11",
-          "credit_or_debit": 2.4,
-          "amount_dollars": 233.0,
-          "pnl_pct": 49.4,
-          "details": "Put marked at $2.40 by the simulator's Black-Scholes model. Unrealized +$233. If assigned, cost basis would be $160.27."
-        }
-      ]
-    },
-    {
       "ticker": "SNOW",
       "strike": 280.0,
       "expiry": "2026-12-11",
       "entry_date": "2026-11-06",
       "entry_price": 7.04,
-      "current_price": 4.0,
-      "current_spot": 298.44,
+      "current_price": 3.72,
+      "current_spot": 299.72,
       "tp_50_price": 2.38,
-      "profit_pct": 43.1,
-      "progress_to_target": 86.2,
+      "profit_pct": 47.1,
+      "progress_to_target": 94.2,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 2,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 6.6% above strike and the put has lost value since entry; hold.",
+      "triage_action": "Spot is 7.0% above strike and the put has lost value since entry; hold.",
       "net_basis": 272.96,
-      "itm_pct": -6.6,
-      "cushion_pct": 6.2,
+      "itm_pct": -7.0,
+      "cushion_pct": 6.6,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1110,10 +1639,10 @@
           "date": "now",
           "strike": 280.0,
           "expiry": "2026-12-11",
-          "credit_or_debit": 4.0,
-          "amount_dollars": 304.0,
-          "pnl_pct": 43.1,
-          "details": "Put marked at $4.00 by the simulator's Black-Scholes model. Unrealized +$304. If assigned, cost basis would be $272.96."
+          "credit_or_debit": 3.72,
+          "amount_dollars": 332.0,
+          "pnl_pct": 47.1,
+          "details": "Put marked at $3.72 by the simulator's Black-Scholes model. Unrealized +$332. If assigned, cost basis would be $272.96."
         }
       ]
     },
@@ -1123,19 +1652,19 @@
       "expiry": "2026-12-28",
       "entry_date": "2026-11-23",
       "entry_price": 4.25,
-      "current_price": 2.45,
-      "current_spot": 371.17,
+      "current_price": 2.41,
+      "current_spot": 371.6,
       "tp_50_price": 2.13,
-      "profit_pct": 42.4,
-      "progress_to_target": 84.8,
+      "profit_pct": 43.3,
+      "progress_to_target": 86.6,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 0,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 19.7% above strike and the put has lost value since entry; hold.",
+      "triage_action": "Spot is 19.9% above strike and the put has lost value since entry; hold.",
       "net_basis": 305.75,
-      "itm_pct": -19.7,
-      "cushion_pct": 16.5,
+      "itm_pct": -19.9,
+      "cushion_pct": 16.6,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1154,10 +1683,10 @@
           "date": "now",
           "strike": 310.0,
           "expiry": "2026-12-28",
-          "credit_or_debit": 2.45,
-          "amount_dollars": 180.0,
-          "pnl_pct": 42.4,
-          "details": "Put marked at $2.45 by the simulator's Black-Scholes model. Unrealized +$180. If assigned, cost basis would be $305.75."
+          "credit_or_debit": 2.41,
+          "amount_dollars": 184.0,
+          "pnl_pct": 43.3,
+          "details": "Put marked at $2.41 by the simulator's Black-Scholes model. Unrealized +$184. If assigned, cost basis would be $305.75."
         }
       ]
     },
@@ -1167,19 +1696,19 @@
       "expiry": "2026-12-25",
       "entry_date": "2026-11-20",
       "entry_price": 6.46,
-      "current_price": 3.75,
-      "current_spot": 166.1,
+      "current_price": 3.7,
+      "current_spot": 166.33,
       "tp_50_price": 1.85,
-      "profit_pct": 41.9,
-      "progress_to_target": 83.8,
+      "profit_pct": 42.8,
+      "progress_to_target": 85.6,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 1,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 8.9% above strike and the put has lost value since entry; hold.",
+      "triage_action": "Spot is 9.1% above strike and the put has lost value since entry; hold.",
       "net_basis": 146.04,
-      "itm_pct": -8.9,
-      "cushion_pct": 8.2,
+      "itm_pct": -9.1,
+      "cushion_pct": 8.3,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1209,10 +1738,10 @@
           "date": "now",
           "strike": 152.5,
           "expiry": "2026-12-25",
-          "credit_or_debit": 3.75,
-          "amount_dollars": 271.0,
-          "pnl_pct": 41.9,
-          "details": "Put marked at $3.75 by the simulator's Black-Scholes model. Unrealized +$271. If assigned, cost basis would be $146.04."
+          "credit_or_debit": 3.7,
+          "amount_dollars": 276.0,
+          "pnl_pct": 42.8,
+          "details": "Put marked at $3.70 by the simulator's Black-Scholes model. Unrealized +$276. If assigned, cost basis would be $146.04."
         }
       ]
     },
@@ -1222,19 +1751,19 @@
       "expiry": "2026-12-25",
       "entry_date": "2026-11-20",
       "entry_price": 2.73,
-      "current_price": 1.66,
-      "current_spot": 267.35,
+      "current_price": 1.62,
+      "current_spot": 267.74,
       "tp_50_price": 1.36,
-      "profit_pct": 39.1,
-      "progress_to_target": 78.2,
+      "profit_pct": 40.5,
+      "progress_to_target": 81.0,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 0,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 16.2% above strike and the put has lost value since entry; hold.",
+      "triage_action": "Spot is 16.4% above strike and the put has lost value since entry; hold.",
       "net_basis": 227.27,
-      "itm_pct": -16.2,
-      "cushion_pct": 14.0,
+      "itm_pct": -16.4,
+      "cushion_pct": 14.1,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1253,10 +1782,10 @@
           "date": "now",
           "strike": 230.0,
           "expiry": "2026-12-25",
-          "credit_or_debit": 1.66,
-          "amount_dollars": 107.0,
-          "pnl_pct": 39.1,
-          "details": "Put marked at $1.66 by the simulator's Black-Scholes model. Unrealized +$107. If assigned, cost basis would be $227.27."
+          "credit_or_debit": 1.62,
+          "amount_dollars": 111.0,
+          "pnl_pct": 40.5,
+          "details": "Put marked at $1.62 by the simulator's Black-Scholes model. Unrealized +$111. If assigned, cost basis would be $227.27."
         }
       ]
     },
@@ -1266,11 +1795,11 @@
       "expiry": "2026-12-30",
       "entry_date": "2026-11-25",
       "entry_price": 7.53,
-      "current_price": 5.28,
-      "current_spot": 384.1,
+      "current_price": 5.27,
+      "current_spot": 384.15,
       "tp_50_price": 2.35,
-      "profit_pct": 29.9,
-      "progress_to_target": 59.8,
+      "profit_pct": 30.0,
+      "progress_to_target": 60.0,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 1,
@@ -1308,10 +1837,54 @@
           "date": "now",
           "strike": 340.0,
           "expiry": "2026-12-30",
-          "credit_or_debit": 5.28,
-          "amount_dollars": 225.0,
-          "pnl_pct": 29.9,
-          "details": "Put marked at $5.28 by the simulator's Black-Scholes model. Unrealized +$225. If assigned, cost basis would be $332.47."
+          "credit_or_debit": 5.27,
+          "amount_dollars": 226.0,
+          "pnl_pct": 30.0,
+          "details": "Put marked at $5.27 by the simulator's Black-Scholes model. Unrealized +$226. If assigned, cost basis would be $332.47."
+        }
+      ]
+    },
+    {
+      "ticker": "RBLX",
+      "strike": 48.0,
+      "expiry": "2027-01-04",
+      "entry_date": "2026-11-30",
+      "entry_price": 1.47,
+      "current_price": 1.07,
+      "current_spot": 58.36,
+      "tp_50_price": 0.74,
+      "profit_pct": 26.9,
+      "progress_to_target": 53.79999999999999,
+      "status": "\ud83d\udfe2 Hold (time decay working)",
+      "badge_color": "#38BDF8",
+      "rolls": 0,
+      "protocol": "HOLD_THETA",
+      "triage_action": "Spot is 21.6% above strike and the put has lost value since entry; hold.",
+      "net_basis": 46.53,
+      "itm_pct": -21.6,
+      "cushion_pct": 17.8,
+      "lifecycle_tree": [
+        {
+          "step": "initial",
+          "title": "Put sold",
+          "date": "2026-11-30",
+          "strike": 48.0,
+          "expiry": "2027-01-04",
+          "credit_or_debit": 1.47,
+          "amount_dollars": 147.0,
+          "pnl_pct": 0.0,
+          "details": "Sold the $48.0 put, expiring 2027-01-04. Credit collected $1.47 ($147)."
+        },
+        {
+          "step": "in_flight",
+          "title": "Open (model mark)",
+          "date": "now",
+          "strike": 48.0,
+          "expiry": "2027-01-04",
+          "credit_or_debit": 1.07,
+          "amount_dollars": 40.0,
+          "pnl_pct": 26.9,
+          "details": "Put marked at $1.07 by the simulator's Black-Scholes model. Unrealized +$40. If assigned, cost basis would be $46.53."
         }
       ]
     },
@@ -1321,19 +1894,19 @@
       "expiry": "2026-12-29",
       "entry_date": "2026-11-24",
       "entry_price": 2.54,
-      "current_price": 1.89,
-      "current_spot": 69.87,
+      "current_price": 1.87,
+      "current_spot": 69.96,
       "tp_50_price": 0.86,
-      "profit_pct": 25.6,
-      "progress_to_target": 51.2,
+      "profit_pct": 26.4,
+      "progress_to_target": 52.800000000000004,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 2,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 14.5% above strike and the put has lost value since entry; hold.",
+      "triage_action": "Spot is 14.7% above strike and the put has lost value since entry; hold.",
       "net_basis": 58.46,
-      "itm_pct": -14.5,
-      "cushion_pct": 12.7,
+      "itm_pct": -14.7,
+      "cushion_pct": 12.8,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1363,54 +1936,10 @@
           "date": "now",
           "strike": 61.0,
           "expiry": "2026-12-29",
-          "credit_or_debit": 1.89,
-          "amount_dollars": 65.0,
-          "pnl_pct": 25.6,
-          "details": "Put marked at $1.89 by the simulator's Black-Scholes model. Unrealized +$65. If assigned, cost basis would be $58.46."
-        }
-      ]
-    },
-    {
-      "ticker": "RBLX",
-      "strike": 48.0,
-      "expiry": "2027-01-04",
-      "entry_date": "2026-11-30",
-      "entry_price": 1.47,
-      "current_price": 1.11,
-      "current_spot": 58.08,
-      "tp_50_price": 0.74,
-      "profit_pct": 24.2,
-      "progress_to_target": 48.4,
-      "status": "\ud83d\udfe2 Hold (time decay working)",
-      "badge_color": "#38BDF8",
-      "rolls": 0,
-      "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 21.0% above strike and the put has lost value since entry; hold.",
-      "net_basis": 46.53,
-      "itm_pct": -21.0,
-      "cushion_pct": 17.4,
-      "lifecycle_tree": [
-        {
-          "step": "initial",
-          "title": "Put sold",
-          "date": "2026-11-30",
-          "strike": 48.0,
-          "expiry": "2027-01-04",
-          "credit_or_debit": 1.47,
-          "amount_dollars": 147.0,
-          "pnl_pct": 0.0,
-          "details": "Sold the $48.0 put, expiring 2027-01-04. Credit collected $1.47 ($147)."
-        },
-        {
-          "step": "in_flight",
-          "title": "Open (model mark)",
-          "date": "now",
-          "strike": 48.0,
-          "expiry": "2027-01-04",
-          "credit_or_debit": 1.11,
-          "amount_dollars": 36.0,
-          "pnl_pct": 24.2,
-          "details": "Put marked at $1.11 by the simulator's Black-Scholes model. Unrealized +$36. If assigned, cost basis would be $46.53."
+          "credit_or_debit": 1.87,
+          "amount_dollars": 67.0,
+          "pnl_pct": 26.4,
+          "details": "Put marked at $1.87 by the simulator's Black-Scholes model. Unrealized +$67. If assigned, cost basis would be $58.46."
         }
       ]
     },
@@ -1420,11 +1949,11 @@
       "expiry": "2026-12-25",
       "entry_date": "2026-11-20",
       "entry_price": 3.65,
-      "current_price": 2.81,
-      "current_spot": 168.9,
+      "current_price": 2.82,
+      "current_spot": 168.88,
       "tp_50_price": 1.27,
-      "profit_pct": 23.0,
-      "progress_to_target": 46.0,
+      "profit_pct": 22.9,
+      "progress_to_target": 45.8,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 1,
@@ -1462,10 +1991,10 @@
           "date": "now",
           "strike": 147.5,
           "expiry": "2026-12-25",
-          "credit_or_debit": 2.81,
-          "amount_dollars": 84.0,
-          "pnl_pct": 23.0,
-          "details": "Put marked at $2.81 by the simulator's Black-Scholes model. Unrealized +$84. If assigned, cost basis would be $143.85."
+          "credit_or_debit": 2.82,
+          "amount_dollars": 83.0,
+          "pnl_pct": 22.9,
+          "details": "Put marked at $2.82 by the simulator's Black-Scholes model. Unrealized +$83. If assigned, cost basis would be $143.85."
         }
       ]
     },
@@ -1475,19 +2004,19 @@
       "expiry": "2026-12-08",
       "entry_date": "2026-11-03",
       "entry_price": 12.14,
-      "current_price": 10.65,
-      "current_spot": 331.84,
+      "current_price": 10.71,
+      "current_spot": 331.69,
       "tp_50_price": 5.07,
-      "profit_pct": 12.3,
-      "progress_to_target": 24.6,
+      "profit_pct": 11.7,
+      "progress_to_target": 23.4,
       "status": "\ud83d\udce6 Plan Assignment (Max Rolls Used)",
       "badge_color": "#818CF8",
       "rolls": 2,
       "protocol": "PLAN_ASSIGNMENT",
       "triage_action": "Max rolls reached. Take delivery at $317.86 net basis and launch Covered Call ladder.",
       "net_basis": 317.86,
-      "itm_pct": -0.6,
-      "cushion_pct": 0.6,
+      "itm_pct": -0.5,
+      "cushion_pct": 0.5,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1517,10 +2046,10 @@
           "date": "now",
           "strike": 330.0,
           "expiry": "2026-12-08",
-          "credit_or_debit": 10.65,
-          "amount_dollars": 149.0,
-          "pnl_pct": 12.3,
-          "details": "Put marked at $10.65 by the simulator's Black-Scholes model. Unrealized +$149. If assigned, cost basis would be $317.86."
+          "credit_or_debit": 10.71,
+          "amount_dollars": 143.0,
+          "pnl_pct": 11.7,
+          "details": "Put marked at $10.71 by the simulator's Black-Scholes model. Unrealized +$143. If assigned, cost basis would be $317.86."
         }
       ]
     },
@@ -1530,11 +2059,11 @@
       "expiry": "2026-12-11",
       "entry_date": "2026-11-06",
       "entry_price": 5.31,
-      "current_price": 5.03,
-      "current_spot": 234.08,
+      "current_price": 5.02,
+      "current_spot": 234.13,
       "tp_50_price": 1.69,
-      "profit_pct": 5.2,
-      "progress_to_target": 10.4,
+      "profit_pct": 5.5,
+      "progress_to_target": 11.0,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 2,
@@ -1572,10 +2101,10 @@
           "date": "now",
           "strike": 220.0,
           "expiry": "2026-12-11",
-          "credit_or_debit": 5.03,
-          "amount_dollars": 28.0,
-          "pnl_pct": 5.2,
-          "details": "Put marked at $5.03 by the simulator's Black-Scholes model. Unrealized +$28. If assigned, cost basis would be $214.69."
+          "credit_or_debit": 5.02,
+          "amount_dollars": 29.0,
+          "pnl_pct": 5.5,
+          "details": "Put marked at $5.02 by the simulator's Black-Scholes model. Unrealized +$29. If assigned, cost basis would be $214.69."
         }
       ]
     },
@@ -1585,18 +2114,18 @@
       "expiry": "2026-12-29",
       "entry_date": "2026-11-24",
       "entry_price": 61.18,
-      "current_price": 60.55,
-      "current_spot": 1385.46,
+      "current_price": 60.44,
+      "current_spot": 1385.9,
       "tp_50_price": 20.98,
-      "profit_pct": 1.0,
-      "progress_to_target": 2.0,
+      "profit_pct": 1.2,
+      "progress_to_target": 2.4,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 2,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 11.7% above strike and the put has lost value since entry; hold.",
+      "triage_action": "Spot is 11.8% above strike and the put has lost value since entry; hold.",
       "net_basis": 1178.82,
-      "itm_pct": -11.7,
+      "itm_pct": -11.8,
       "cushion_pct": 10.5,
       "lifecycle_tree": [
         {
@@ -1627,10 +2156,10 @@
           "date": "now",
           "strike": 1240.0,
           "expiry": "2026-12-29",
-          "credit_or_debit": 60.55,
-          "amount_dollars": 63.0,
-          "pnl_pct": 1.0,
-          "details": "Put marked at $60.55 by the simulator's Black-Scholes model. Unrealized +$63. If assigned, cost basis would be $1178.82."
+          "credit_or_debit": 60.44,
+          "amount_dollars": 74.0,
+          "pnl_pct": 1.2,
+          "details": "Put marked at $60.44 by the simulator's Black-Scholes model. Unrealized +$74. If assigned, cost basis would be $1178.82."
         }
       ]
     },
@@ -1639,20 +2168,20 @@
       "strike": 600.0,
       "expiry": "2027-01-05",
       "entry_date": "2026-12-01",
-      "entry_price": 32.32,
-      "current_price": 32.32,
-      "current_spot": 700.15,
-      "tp_50_price": 16.16,
+      "entry_price": 32.08,
+      "current_price": 32.08,
+      "current_spot": 701.15,
+      "tp_50_price": 16.04,
       "profit_pct": 0.0,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 0,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 16.7% above strike and the put has lost value since entry; hold.",
-      "net_basis": 567.68,
-      "itm_pct": -16.7,
-      "cushion_pct": 14.3,
+      "triage_action": "Spot is 16.9% above strike and the put has lost value since entry; hold.",
+      "net_basis": 567.92,
+      "itm_pct": -16.9,
+      "cushion_pct": 14.4,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1660,10 +2189,10 @@
           "date": "2026-12-01",
           "strike": 600.0,
           "expiry": "2027-01-05",
-          "credit_or_debit": 32.32,
-          "amount_dollars": 3232.0,
+          "credit_or_debit": 32.08,
+          "amount_dollars": 3208.0,
           "pnl_pct": 0.0,
-          "details": "Sold the $600.0 put, expiring 2027-01-05. Credit collected $32.32 ($3232)."
+          "details": "Sold the $600.0 put, expiring 2027-01-05. Credit collected $32.08 ($3208)."
         },
         {
           "step": "in_flight",
@@ -1671,10 +2200,10 @@
           "date": "now",
           "strike": 600.0,
           "expiry": "2027-01-05",
-          "credit_or_debit": 32.32,
+          "credit_or_debit": 32.08,
           "amount_dollars": 0.0,
           "pnl_pct": 0.0,
-          "details": "Put marked at $32.32 by the simulator's Black-Scholes model. Unrealized +$0. If assigned, cost basis would be $567.68."
+          "details": "Put marked at $32.08 by the simulator's Black-Scholes model. Unrealized +$0. If assigned, cost basis would be $567.92."
         }
       ]
     },
@@ -1683,20 +2212,20 @@
       "strike": 340.0,
       "expiry": "2027-01-05",
       "entry_date": "2026-12-01",
-      "entry_price": 8.41,
-      "current_price": 8.41,
-      "current_spot": 399.63,
-      "tp_50_price": 4.21,
+      "entry_price": 8.5,
+      "current_price": 8.5,
+      "current_spot": 399.14,
+      "tp_50_price": 4.25,
       "profit_pct": 0.0,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 0,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 17.5% above strike and the put has lost value since entry; hold.",
-      "net_basis": 331.59,
-      "itm_pct": -17.5,
-      "cushion_pct": 14.9,
+      "triage_action": "Spot is 17.4% above strike and the put has lost value since entry; hold.",
+      "net_basis": 331.5,
+      "itm_pct": -17.4,
+      "cushion_pct": 14.8,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1704,10 +2233,10 @@
           "date": "2026-12-01",
           "strike": 340.0,
           "expiry": "2027-01-05",
-          "credit_or_debit": 8.41,
-          "amount_dollars": 841.0,
+          "credit_or_debit": 8.5,
+          "amount_dollars": 850.0,
           "pnl_pct": 0.0,
-          "details": "Sold the $340.0 put, expiring 2027-01-05. Credit collected $8.41 ($841)."
+          "details": "Sold the $340.0 put, expiring 2027-01-05. Credit collected $8.50 ($850)."
         },
         {
           "step": "in_flight",
@@ -1715,10 +2244,10 @@
           "date": "now",
           "strike": 340.0,
           "expiry": "2027-01-05",
-          "credit_or_debit": 8.41,
+          "credit_or_debit": 8.5,
           "amount_dollars": 0.0,
           "pnl_pct": 0.0,
-          "details": "Put marked at $8.41 by the simulator's Black-Scholes model. Unrealized +$0. If assigned, cost basis would be $331.59."
+          "details": "Put marked at $8.50 by the simulator's Black-Scholes model. Unrealized +$0. If assigned, cost basis would be $331.50."
         }
       ]
     },
@@ -1727,20 +2256,20 @@
       "strike": 300.0,
       "expiry": "2027-01-05",
       "entry_date": "2026-12-01",
-      "entry_price": 4.08,
-      "current_price": 4.08,
-      "current_spot": 350.42,
-      "tp_50_price": 2.04,
+      "entry_price": 4.03,
+      "current_price": 4.03,
+      "current_spot": 350.75,
+      "tp_50_price": 2.02,
       "profit_pct": 0.0,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe2 Hold (time decay working)",
       "badge_color": "#38BDF8",
       "rolls": 0,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 16.8% above strike and the put has lost value since entry; hold.",
-      "net_basis": 295.92,
-      "itm_pct": -16.8,
-      "cushion_pct": 14.4,
+      "triage_action": "Spot is 16.9% above strike and the put has lost value since entry; hold.",
+      "net_basis": 295.97,
+      "itm_pct": -16.9,
+      "cushion_pct": 14.5,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1748,10 +2277,10 @@
           "date": "2026-12-01",
           "strike": 300.0,
           "expiry": "2027-01-05",
-          "credit_or_debit": 4.08,
-          "amount_dollars": 408.0,
+          "credit_or_debit": 4.03,
+          "amount_dollars": 403.0,
           "pnl_pct": 0.0,
-          "details": "Sold the $300.0 put, expiring 2027-01-05. Credit collected $4.08 ($408)."
+          "details": "Sold the $300.0 put, expiring 2027-01-05. Credit collected $4.03 ($403)."
         },
         {
           "step": "in_flight",
@@ -1759,10 +2288,10 @@
           "date": "now",
           "strike": 300.0,
           "expiry": "2027-01-05",
-          "credit_or_debit": 4.08,
+          "credit_or_debit": 4.03,
           "amount_dollars": 0.0,
           "pnl_pct": 0.0,
-          "details": "Put marked at $4.08 by the simulator's Black-Scholes model. Unrealized +$0. If assigned, cost basis would be $295.92."
+          "details": "Put marked at $4.03 by the simulator's Black-Scholes model. Unrealized +$0. If assigned, cost basis would be $295.97."
         }
       ]
     },
@@ -1772,10 +2301,10 @@
       "expiry": "2026-12-30",
       "entry_date": "2026-11-25",
       "entry_price": 7.11,
-      "current_price": 7.51,
-      "current_spot": 338.33,
+      "current_price": 7.53,
+      "current_spot": 338.25,
       "tp_50_price": 1.52,
-      "profit_pct": -5.7,
+      "profit_pct": -5.9,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe1 Watch (premium rising)",
       "badge_color": "#F2B24C",
@@ -1814,10 +2343,10 @@
           "date": "now",
           "strike": 295.0,
           "expiry": "2026-12-30",
-          "credit_or_debit": 7.51,
-          "amount_dollars": -40.0,
-          "pnl_pct": -5.7,
-          "details": "Put marked at $7.51 by the simulator's Black-Scholes model. Unrealized -$40. If assigned, cost basis would be $287.89."
+          "credit_or_debit": 7.53,
+          "amount_dollars": -42.0,
+          "pnl_pct": -5.9,
+          "details": "Put marked at $7.53 by the simulator's Black-Scholes model. Unrealized -$42. If assigned, cost basis would be $287.89."
         }
       ]
     },
@@ -1827,19 +2356,19 @@
       "expiry": "2026-12-29",
       "entry_date": "2026-11-24",
       "entry_price": 6.42,
-      "current_price": 7.04,
-      "current_spot": 291.56,
+      "current_price": 6.96,
+      "current_spot": 291.89,
       "tp_50_price": 1.84,
-      "profit_pct": -9.6,
+      "profit_pct": -8.5,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe1 Watch (premium rising)",
       "badge_color": "#F2B24C",
       "rolls": 2,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 12.1% above strike, but buying the put back now costs 10% more than the credit received.",
+      "triage_action": "Spot is 12.3% above strike, but buying the put back now costs 8% more than the credit received.",
       "net_basis": 253.58,
-      "itm_pct": -12.1,
-      "cushion_pct": 10.8,
+      "itm_pct": -12.3,
+      "cushion_pct": 10.9,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1869,10 +2398,10 @@
           "date": "now",
           "strike": 260.0,
           "expiry": "2026-12-29",
-          "credit_or_debit": 7.04,
-          "amount_dollars": -62.0,
-          "pnl_pct": -9.6,
-          "details": "Put marked at $7.04 by the simulator's Black-Scholes model. Unrealized -$62. If assigned, cost basis would be $253.58."
+          "credit_or_debit": 6.96,
+          "amount_dollars": -54.0,
+          "pnl_pct": -8.5,
+          "details": "Put marked at $6.96 by the simulator's Black-Scholes model. Unrealized -$54. If assigned, cost basis would be $253.58."
         }
       ]
     },
@@ -1882,19 +2411,19 @@
       "expiry": "2026-12-25",
       "entry_date": "2026-11-20",
       "entry_price": 4.96,
-      "current_price": 6.12,
-      "current_spot": 176.8,
+      "current_price": 6.01,
+      "current_spot": 177.25,
       "tp_50_price": 2.28,
-      "profit_pct": -23.3,
+      "profit_pct": -21.2,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe1 Watch (premium rising)",
       "badge_color": "#F2B24C",
       "rolls": 1,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 14.1% above strike, but buying the put back now costs 23% more than the credit received.",
+      "triage_action": "Spot is 14.4% above strike, but buying the put back now costs 21% more than the credit received.",
       "net_basis": 150.04,
-      "itm_pct": -14.1,
-      "cushion_pct": 12.3,
+      "itm_pct": -14.4,
+      "cushion_pct": 12.6,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -1924,65 +2453,10 @@
           "date": "now",
           "strike": 155.0,
           "expiry": "2026-12-25",
-          "credit_or_debit": 6.12,
-          "amount_dollars": -116.0,
-          "pnl_pct": -23.3,
-          "details": "Put marked at $6.12 by the simulator's Black-Scholes model. Unrealized -$116. If assigned, cost basis would be $150.04."
-        }
-      ]
-    },
-    {
-      "ticker": "KLAC",
-      "strike": 135.0,
-      "expiry": "2026-12-29",
-      "entry_date": "2026-11-24",
-      "entry_price": 4.53,
-      "current_price": 5.85,
-      "current_spot": 147.36,
-      "tp_50_price": 1.37,
-      "profit_pct": -29.2,
-      "progress_to_target": 0.0,
-      "status": "\ud83d\udfe1 Watch (premium rising)",
-      "badge_color": "#F2B24C",
-      "rolls": 2,
-      "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 9.2% above strike, but buying the put back now costs 29% more than the credit received.",
-      "net_basis": 130.47,
-      "itm_pct": -9.2,
-      "cushion_pct": 8.4,
-      "lifecycle_tree": [
-        {
-          "step": "initial",
-          "title": "Current contract (after rolls)",
-          "date": "2026-11-24",
-          "strike": 135.0,
-          "expiry": "2026-12-29",
-          "credit_or_debit": 4.53,
-          "amount_dollars": 453.0,
-          "pnl_pct": 0.0,
-          "details": "Sold the $135.0 put, expiring 2026-12-29. Credit collected so far, including roll credits, $4.53 ($453)."
-        },
-        {
-          "step": "roll_2",
-          "title": "Rolled 2 times at the same strike",
-          "date": "not recorded",
-          "strike": 135.0,
-          "expiry": "",
-          "credit_or_debit": 0.0,
-          "amount_dollars": 0.0,
-          "pnl_pct": 0.0,
-          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
-        },
-        {
-          "step": "in_flight",
-          "title": "Open (model mark)",
-          "date": "now",
-          "strike": 135.0,
-          "expiry": "2026-12-29",
-          "credit_or_debit": 5.85,
-          "amount_dollars": -132.0,
-          "pnl_pct": -29.2,
-          "details": "Put marked at $5.85 by the simulator's Black-Scholes model. Unrealized -$132. If assigned, cost basis would be $130.47."
+          "credit_or_debit": 6.01,
+          "amount_dollars": -105.0,
+          "pnl_pct": -21.2,
+          "details": "Put marked at $6.01 by the simulator's Black-Scholes model. Unrealized -$105. If assigned, cost basis would be $150.04."
         }
       ]
     },
@@ -1992,10 +2466,10 @@
       "expiry": "2026-12-11",
       "entry_date": "2026-11-06",
       "entry_price": 28.74,
-      "current_price": 38.09,
-      "current_spot": 783.25,
+      "current_price": 37.23,
+      "current_spot": 784.98,
       "tp_50_price": 3.98,
-      "profit_pct": -32.5,
+      "profit_pct": -29.5,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment (Max Rolls Used)",
       "badge_color": "#818CF8",
@@ -2003,8 +2477,8 @@
       "protocol": "PLAN_ASSIGNMENT",
       "triage_action": "Max rolls reached. Take delivery at $761.26 net basis and launch Covered Call ladder.",
       "net_basis": 761.26,
-      "itm_pct": 0.9,
-      "cushion_pct": -0.9,
+      "itm_pct": 0.6,
+      "cushion_pct": -0.6,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2034,10 +2508,65 @@
           "date": "now",
           "strike": 790.0,
           "expiry": "2026-12-11",
-          "credit_or_debit": 38.09,
-          "amount_dollars": -935.0,
-          "pnl_pct": -32.5,
-          "details": "Put marked at $38.09 by the simulator's Black-Scholes model. Unrealized -$935. If assigned, cost basis would be $761.26."
+          "credit_or_debit": 37.23,
+          "amount_dollars": -849.0,
+          "pnl_pct": -29.5,
+          "details": "Put marked at $37.23 by the simulator's Black-Scholes model. Unrealized -$849. If assigned, cost basis would be $761.26."
+        }
+      ]
+    },
+    {
+      "ticker": "KLAC",
+      "strike": 135.0,
+      "expiry": "2026-12-29",
+      "entry_date": "2026-11-24",
+      "entry_price": 4.53,
+      "current_price": 5.87,
+      "current_spot": 147.28,
+      "tp_50_price": 1.37,
+      "profit_pct": -29.7,
+      "progress_to_target": 0.0,
+      "status": "\ud83d\udfe1 Watch (premium rising)",
+      "badge_color": "#F2B24C",
+      "rolls": 2,
+      "protocol": "HOLD_THETA",
+      "triage_action": "Spot is 9.1% above strike, but buying the put back now costs 30% more than the credit received.",
+      "net_basis": 130.47,
+      "itm_pct": -9.1,
+      "cushion_pct": 8.3,
+      "lifecycle_tree": [
+        {
+          "step": "initial",
+          "title": "Current contract (after rolls)",
+          "date": "2026-11-24",
+          "strike": 135.0,
+          "expiry": "2026-12-29",
+          "credit_or_debit": 4.53,
+          "amount_dollars": 453.0,
+          "pnl_pct": 0.0,
+          "details": "Sold the $135.0 put, expiring 2026-12-29. Credit collected so far, including roll credits, $4.53 ($453)."
+        },
+        {
+          "step": "roll_2",
+          "title": "Rolled 2 times at the same strike",
+          "date": "not recorded",
+          "strike": 135.0,
+          "expiry": "",
+          "credit_or_debit": 0.0,
+          "amount_dollars": 0.0,
+          "pnl_pct": 0.0,
+          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
+        },
+        {
+          "step": "in_flight",
+          "title": "Open (model mark)",
+          "date": "now",
+          "strike": 135.0,
+          "expiry": "2026-12-29",
+          "credit_or_debit": 5.87,
+          "amount_dollars": -134.0,
+          "pnl_pct": -29.7,
+          "details": "Put marked at $5.87 by the simulator's Black-Scholes model. Unrealized -$134. If assigned, cost basis would be $130.47."
         }
       ]
     },
@@ -2047,19 +2576,19 @@
       "expiry": "2026-12-30",
       "entry_date": "2026-11-25",
       "entry_price": 5.26,
-      "current_price": 7.35,
-      "current_spot": 245.99,
+      "current_price": 7.13,
+      "current_spot": 246.79,
       "tp_50_price": 1.74,
-      "profit_pct": -39.7,
+      "profit_pct": -35.6,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe1 Watch (premium rising)",
       "badge_color": "#F2B24C",
       "rolls": 1,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 7.0% above strike, but buying the put back now costs 40% more than the credit received.",
+      "triage_action": "Spot is 7.3% above strike, but buying the put back now costs 36% more than the credit received.",
       "net_basis": 224.74,
-      "itm_pct": -7.0,
-      "cushion_pct": 6.5,
+      "itm_pct": -7.3,
+      "cushion_pct": 6.8,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2089,10 +2618,10 @@
           "date": "now",
           "strike": 230.0,
           "expiry": "2026-12-30",
-          "credit_or_debit": 7.35,
-          "amount_dollars": -209.0,
-          "pnl_pct": -39.7,
-          "details": "Put marked at $7.35 by the simulator's Black-Scholes model. Unrealized -$209. If assigned, cost basis would be $224.74."
+          "credit_or_debit": 7.13,
+          "amount_dollars": -187.0,
+          "pnl_pct": -35.6,
+          "details": "Put marked at $7.13 by the simulator's Black-Scholes model. Unrealized -$187. If assigned, cost basis would be $224.74."
         }
       ]
     },
@@ -2102,19 +2631,19 @@
       "expiry": "2026-12-30",
       "entry_date": "2026-11-25",
       "entry_price": 10.05,
-      "current_price": 14.08,
-      "current_spot": 362.64,
+      "current_price": 14.2,
+      "current_spot": 362.25,
       "tp_50_price": 2.41,
-      "profit_pct": -40.1,
+      "profit_pct": -41.3,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe1 Watch (premium rising)",
       "badge_color": "#F2B24C",
       "rolls": 2,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 8.3% above strike, but buying the put back now costs 40% more than the credit received.",
+      "triage_action": "Spot is 8.1% above strike, but buying the put back now costs 41% more than the credit received.",
       "net_basis": 324.95,
-      "itm_pct": -8.3,
-      "cushion_pct": 7.6,
+      "itm_pct": -8.1,
+      "cushion_pct": 7.5,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2144,65 +2673,10 @@
           "date": "now",
           "strike": 335.0,
           "expiry": "2026-12-30",
-          "credit_or_debit": 14.08,
-          "amount_dollars": -403.0,
-          "pnl_pct": -40.1,
-          "details": "Put marked at $14.08 by the simulator's Black-Scholes model. Unrealized -$403. If assigned, cost basis would be $324.95."
-        }
-      ]
-    },
-    {
-      "ticker": "AMAT",
-      "strike": 315.0,
-      "expiry": "2026-12-25",
-      "entry_date": "2026-11-20",
-      "entry_price": 9.62,
-      "current_price": 14.76,
-      "current_spot": 334.06,
-      "tp_50_price": 1.7,
-      "profit_pct": -53.4,
-      "progress_to_target": 0.0,
-      "status": "\ud83d\udfe1 Watch (premium rising)",
-      "badge_color": "#F2B24C",
-      "rolls": 2,
-      "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 6.1% above strike, but buying the put back now costs 53% more than the credit received.",
-      "net_basis": 305.38,
-      "itm_pct": -6.1,
-      "cushion_pct": 5.7,
-      "lifecycle_tree": [
-        {
-          "step": "initial",
-          "title": "Current contract (after rolls)",
-          "date": "2026-11-20",
-          "strike": 315.0,
-          "expiry": "2026-12-25",
-          "credit_or_debit": 9.62,
-          "amount_dollars": 962.0,
-          "pnl_pct": 0.0,
-          "details": "Sold the $315.0 put, expiring 2026-12-25. Credit collected so far, including roll credits, $9.62 ($962)."
-        },
-        {
-          "step": "roll_2",
-          "title": "Rolled 2 times at the same strike",
-          "date": "not recorded",
-          "strike": 315.0,
-          "expiry": "",
-          "credit_or_debit": 0.0,
-          "amount_dollars": 0.0,
-          "pnl_pct": 0.0,
-          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
-        },
-        {
-          "step": "in_flight",
-          "title": "Open (model mark)",
-          "date": "now",
-          "strike": 315.0,
-          "expiry": "2026-12-25",
-          "credit_or_debit": 14.76,
-          "amount_dollars": -514.0,
-          "pnl_pct": -53.4,
-          "details": "Put marked at $14.76 by the simulator's Black-Scholes model. Unrealized -$514. If assigned, cost basis would be $305.38."
+          "credit_or_debit": 14.2,
+          "amount_dollars": -415.0,
+          "pnl_pct": -41.3,
+          "details": "Put marked at $14.20 by the simulator's Black-Scholes model. Unrealized -$415. If assigned, cost basis would be $324.95."
         }
       ]
     },
@@ -2212,19 +2686,19 @@
       "expiry": "2026-12-29",
       "entry_date": "2026-11-24",
       "entry_price": 6.44,
-      "current_price": 9.96,
-      "current_spot": 87.18,
+      "current_price": 9.88,
+      "current_spot": 87.36,
       "tp_50_price": 2.69,
-      "profit_pct": -54.6,
+      "profit_pct": -53.4,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment \u00b7 Basis: $78.56",
       "badge_color": "#A855F7",
       "rolls": 2,
       "protocol": "PLAN_ASSIGNMENT",
-      "triage_action": "Stock is -2.6% ITM. Rolling requires debit (prohibited). Take delivery at $78.56 basis and sell monthly covered calls.",
+      "triage_action": "Stock is -2.8% ITM. Rolling requires debit (prohibited). Take delivery at $78.56 basis and sell monthly covered calls.",
       "net_basis": 78.56,
-      "itm_pct": -2.6,
-      "cushion_pct": 2.5,
+      "itm_pct": -2.8,
+      "cushion_pct": 2.7,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2254,10 +2728,65 @@
           "date": "now",
           "strike": 85.0,
           "expiry": "2026-12-29",
-          "credit_or_debit": 9.96,
-          "amount_dollars": -352.0,
-          "pnl_pct": -54.6,
-          "details": "Put marked at $9.96 by the simulator's Black-Scholes model. Unrealized -$352. If assigned, cost basis would be $78.56."
+          "credit_or_debit": 9.88,
+          "amount_dollars": -344.0,
+          "pnl_pct": -53.4,
+          "details": "Put marked at $9.88 by the simulator's Black-Scholes model. Unrealized -$344. If assigned, cost basis would be $78.56."
+        }
+      ]
+    },
+    {
+      "ticker": "AMAT",
+      "strike": 315.0,
+      "expiry": "2026-12-25",
+      "entry_date": "2026-11-20",
+      "entry_price": 9.62,
+      "current_price": 15.05,
+      "current_spot": 333.18,
+      "tp_50_price": 1.7,
+      "profit_pct": -56.5,
+      "progress_to_target": 0.0,
+      "status": "\ud83d\udfe1 Watch (premium rising)",
+      "badge_color": "#F2B24C",
+      "rolls": 2,
+      "protocol": "HOLD_THETA",
+      "triage_action": "Spot is 5.8% above strike, but buying the put back now costs 56% more than the credit received.",
+      "net_basis": 305.38,
+      "itm_pct": -5.8,
+      "cushion_pct": 5.5,
+      "lifecycle_tree": [
+        {
+          "step": "initial",
+          "title": "Current contract (after rolls)",
+          "date": "2026-11-20",
+          "strike": 315.0,
+          "expiry": "2026-12-25",
+          "credit_or_debit": 9.62,
+          "amount_dollars": 962.0,
+          "pnl_pct": 0.0,
+          "details": "Sold the $315.0 put, expiring 2026-12-25. Credit collected so far, including roll credits, $9.62 ($962)."
+        },
+        {
+          "step": "roll_2",
+          "title": "Rolled 2 times at the same strike",
+          "date": "not recorded",
+          "strike": 315.0,
+          "expiry": "",
+          "credit_or_debit": 0.0,
+          "amount_dollars": 0.0,
+          "pnl_pct": 0.0,
+          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
+        },
+        {
+          "step": "in_flight",
+          "title": "Open (model mark)",
+          "date": "now",
+          "strike": 315.0,
+          "expiry": "2026-12-25",
+          "credit_or_debit": 15.05,
+          "amount_dollars": -543.0,
+          "pnl_pct": -56.5,
+          "details": "Put marked at $15.05 by the simulator's Black-Scholes model. Unrealized -$543. If assigned, cost basis would be $305.38."
         }
       ]
     },
@@ -2267,19 +2796,19 @@
       "expiry": "2026-12-25",
       "entry_date": "2026-11-20",
       "entry_price": 3.26,
-      "current_price": 5.52,
-      "current_spot": 157.92,
+      "current_price": 5.53,
+      "current_spot": 157.87,
       "tp_50_price": 1.0,
-      "profit_pct": -69.3,
+      "profit_pct": -69.7,
       "progress_to_target": 0.0,
       "status": "\ud83d\udfe1 Watch (premium rising)",
       "badge_color": "#F2B24C",
       "rolls": 2,
       "protocol": "HOLD_THETA",
-      "triage_action": "Spot is 10.8% above strike, but buying the put back now costs 69% more than the credit received.",
+      "triage_action": "Spot is 10.8% above strike, but buying the put back now costs 70% more than the credit received.",
       "net_basis": 139.24,
       "itm_pct": -10.8,
-      "cushion_pct": 9.8,
+      "cushion_pct": 9.7,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2309,10 +2838,10 @@
           "date": "now",
           "strike": 142.5,
           "expiry": "2026-12-25",
-          "credit_or_debit": 5.52,
-          "amount_dollars": -226.0,
-          "pnl_pct": -69.3,
-          "details": "Put marked at $5.52 by the simulator's Black-Scholes model. Unrealized -$226. If assigned, cost basis would be $139.24."
+          "credit_or_debit": 5.53,
+          "amount_dollars": -227.0,
+          "pnl_pct": -69.7,
+          "details": "Put marked at $5.53 by the simulator's Black-Scholes model. Unrealized -$227. If assigned, cost basis would be $139.24."
         }
       ]
     },
@@ -2322,19 +2851,19 @@
       "expiry": "2026-12-09",
       "entry_date": "2026-11-04",
       "entry_price": 5.42,
-      "current_price": 14.26,
-      "current_spot": 137.03,
+      "current_price": 13.93,
+      "current_spot": 137.44,
       "tp_50_price": 1.05,
-      "profit_pct": -163.1,
+      "profit_pct": -157.1,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment \u00b7 Basis: $144.58",
       "badge_color": "#A855F7",
       "rolls": 2,
       "protocol": "PLAN_ASSIGNMENT",
-      "triage_action": "Stock is 8.6% ITM. Rolling requires debit (prohibited). Take delivery at $144.58 basis and sell monthly covered calls.",
+      "triage_action": "Stock is 8.4% ITM. Rolling requires debit (prohibited). Take delivery at $144.58 basis and sell monthly covered calls.",
       "net_basis": 144.58,
-      "itm_pct": 8.6,
-      "cushion_pct": -9.5,
+      "itm_pct": 8.4,
+      "cushion_pct": -9.1,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2364,10 +2893,10 @@
           "date": "now",
           "strike": 150.0,
           "expiry": "2026-12-09",
-          "credit_or_debit": 14.26,
-          "amount_dollars": -884.0,
-          "pnl_pct": -163.1,
-          "details": "Put marked at $14.26 by the simulator's Black-Scholes model. Unrealized -$884. If assigned, cost basis would be $144.58."
+          "credit_or_debit": 13.93,
+          "amount_dollars": -851.0,
+          "pnl_pct": -157.1,
+          "details": "Put marked at $13.93 by the simulator's Black-Scholes model. Unrealized -$851. If assigned, cost basis would be $144.58."
         }
       ]
     },
@@ -2377,10 +2906,10 @@
       "expiry": "2026-12-10",
       "entry_date": "2026-11-05",
       "entry_price": 3.88,
-      "current_price": 11.93,
-      "current_spot": 109.11,
+      "current_price": 11.91,
+      "current_spot": 109.13,
       "tp_50_price": 1.48,
-      "profit_pct": -207.5,
+      "profit_pct": -207.1,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment \u00b7 Basis: $116.12",
       "badge_color": "#A855F7",
@@ -2419,10 +2948,10 @@
           "date": "now",
           "strike": 120.0,
           "expiry": "2026-12-10",
-          "credit_or_debit": 11.93,
-          "amount_dollars": -805.0,
-          "pnl_pct": -207.5,
-          "details": "Put marked at $11.93 by the simulator's Black-Scholes model. Unrealized -$805. If assigned, cost basis would be $116.12."
+          "credit_or_debit": 11.91,
+          "amount_dollars": -803.0,
+          "pnl_pct": -207.1,
+          "details": "Put marked at $11.91 by the simulator's Black-Scholes model. Unrealized -$803. If assigned, cost basis would be $116.12."
         }
       ]
     },
@@ -2432,10 +2961,10 @@
       "expiry": "2026-12-11",
       "entry_date": "2026-11-06",
       "entry_price": 3.33,
-      "current_price": 11.74,
-      "current_spot": 201.34,
+      "current_price": 11.77,
+      "current_spot": 201.29,
       "tp_50_price": 1.06,
-      "profit_pct": -252.6,
+      "profit_pct": -253.3,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment (Max Rolls Used)",
       "badge_color": "#818CF8",
@@ -2474,10 +3003,10 @@
           "date": "now",
           "strike": 205.0,
           "expiry": "2026-12-11",
-          "credit_or_debit": 11.74,
-          "amount_dollars": -841.0,
-          "pnl_pct": -252.6,
-          "details": "Put marked at $11.74 by the simulator's Black-Scholes model. Unrealized -$841. If assigned, cost basis would be $201.67."
+          "credit_or_debit": 11.77,
+          "amount_dollars": -844.0,
+          "pnl_pct": -253.3,
+          "details": "Put marked at $11.77 by the simulator's Black-Scholes model. Unrealized -$844. If assigned, cost basis would be $201.67."
         }
       ]
     },
@@ -2487,10 +3016,10 @@
       "expiry": "2026-12-02",
       "entry_date": "2026-10-28",
       "entry_price": 9.01,
-      "current_price": 32.18,
-      "current_spot": 347.77,
+      "current_price": 32.08,
+      "current_spot": 347.87,
       "tp_50_price": 2.34,
-      "profit_pct": -257.2,
+      "profit_pct": -256.1,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment \u00b7 Basis: $370.99",
       "badge_color": "#A855F7",
@@ -2499,7 +3028,7 @@
       "triage_action": "Stock is 8.5% ITM. Rolling requires debit (prohibited). Take delivery at $370.99 basis and sell monthly covered calls.",
       "net_basis": 370.99,
       "itm_pct": 8.5,
-      "cushion_pct": -9.3,
+      "cushion_pct": -9.2,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2529,10 +3058,10 @@
           "date": "now",
           "strike": 380.0,
           "expiry": "2026-12-02",
-          "credit_or_debit": 32.18,
-          "amount_dollars": -2317.0,
-          "pnl_pct": -257.2,
-          "details": "Put marked at $32.18 by the simulator's Black-Scholes model. Unrealized -$2317. If assigned, cost basis would be $370.99."
+          "credit_or_debit": 32.08,
+          "amount_dollars": -2307.0,
+          "pnl_pct": -256.1,
+          "details": "Put marked at $32.08 by the simulator's Black-Scholes model. Unrealized -$2307. If assigned, cost basis would be $370.99."
         }
       ]
     },
@@ -2542,10 +3071,10 @@
       "expiry": "2026-12-08",
       "entry_date": "2026-11-03",
       "entry_price": 7.01,
-      "current_price": 44.95,
-      "current_spot": 452.0,
+      "current_price": 44.64,
+      "current_spot": 452.5,
       "tp_50_price": 2.46,
-      "profit_pct": -541.3,
+      "profit_pct": -536.8,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment \u00b7 Basis: $477.99",
       "badge_color": "#818CF8",
@@ -2553,8 +3082,8 @@
       "protocol": "PLAN_ASSIGNMENT",
       "triage_action": "Max rolls reached. Take delivery at $477.99 net basis and launch Covered Call ladder.",
       "net_basis": 477.99,
-      "itm_pct": 6.8,
-      "cushion_pct": -7.3,
+      "itm_pct": 6.7,
+      "cushion_pct": -7.2,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2584,10 +3113,10 @@
           "date": "now",
           "strike": 485.0,
           "expiry": "2026-12-08",
-          "credit_or_debit": 44.95,
-          "amount_dollars": -3794.0,
-          "pnl_pct": -541.3,
-          "details": "Put marked at $44.95 by the simulator's Black-Scholes model. Unrealized -$3794. If assigned, cost basis would be $477.99."
+          "credit_or_debit": 44.64,
+          "amount_dollars": -3763.0,
+          "pnl_pct": -536.8,
+          "details": "Put marked at $44.64 by the simulator's Black-Scholes model. Unrealized -$3763. If assigned, cost basis would be $477.99."
         }
       ]
     },
@@ -2652,19 +3181,19 @@
       "expiry": "2026-12-07",
       "entry_date": "2026-11-02",
       "entry_price": 4.18,
-      "current_price": 45.09,
-      "current_spot": 144.77,
+      "current_price": 44.63,
+      "current_spot": 145.24,
       "tp_50_price": 1.22,
-      "profit_pct": -978.7,
+      "profit_pct": -967.6,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment \u00b7 Basis: $185.82",
       "badge_color": "#A855F7",
       "rolls": 2,
       "protocol": "PLAN_ASSIGNMENT",
-      "triage_action": "Stock is 23.8% ITM. Rolling requires debit (prohibited). Take delivery at $185.82 basis and sell monthly covered calls.",
+      "triage_action": "Stock is 23.6% ITM. Rolling requires debit (prohibited). Take delivery at $185.82 basis and sell monthly covered calls.",
       "net_basis": 185.82,
-      "itm_pct": 23.8,
-      "cushion_pct": -31.2,
+      "itm_pct": 23.6,
+      "cushion_pct": -30.8,
       "lifecycle_tree": [
         {
           "step": "initial",
@@ -2694,10 +3223,10 @@
           "date": "now",
           "strike": 190.0,
           "expiry": "2026-12-07",
-          "credit_or_debit": 45.09,
-          "amount_dollars": -4091.0,
-          "pnl_pct": -978.7,
-          "details": "Put marked at $45.09 by the simulator's Black-Scholes model. Unrealized -$4091. If assigned, cost basis would be $185.82."
+          "credit_or_debit": 44.63,
+          "amount_dollars": -4045.0,
+          "pnl_pct": -967.6,
+          "details": "Put marked at $44.63 by the simulator's Black-Scholes model. Unrealized -$4045. If assigned, cost basis would be $185.82."
         }
       ]
     },
@@ -2707,10 +3236,10 @@
       "expiry": "2026-12-04",
       "entry_date": "2026-10-30",
       "entry_price": 2.01,
-      "current_price": 42.26,
-      "current_spot": 90.19,
+      "current_price": 42.28,
+      "current_spot": 90.17,
       "tp_50_price": 0.81,
-      "profit_pct": -2002.3,
+      "profit_pct": -2003.5,
       "progress_to_target": 0.0,
       "status": "\ud83d\udce6 Plan Assignment \u00b7 Basis: $130.49",
       "badge_color": "#A855F7",
@@ -2749,15 +3278,65 @@
           "date": "now",
           "strike": 132.5,
           "expiry": "2026-12-04",
-          "credit_or_debit": 42.26,
-          "amount_dollars": -4025.0,
-          "pnl_pct": -2002.3,
-          "details": "Put marked at $42.26 by the simulator's Black-Scholes model. Unrealized -$4025. If assigned, cost basis would be $130.49."
+          "credit_or_debit": 42.28,
+          "amount_dollars": -4027.0,
+          "pnl_pct": -2003.5,
+          "details": "Put marked at $42.28 by the simulator's Black-Scholes model. Unrealized -$4027. If assigned, cost basis would be $130.49."
         }
       ]
     }
   ],
   "closed_trades": [
+    {
+      "open_date": "2026-11-06",
+      "close_date": "2026-12-01",
+      "ticker": "PLTR",
+      "strike": 165.0,
+      "expiry": "2026-12-11",
+      "entry_credit": 4.73,
+      "exit_debit": 2.32,
+      "realized_gain": 2.41,
+      "profit_pct": 50.9,
+      "days_held": 25,
+      "exit_type": "50% Profit Target Hit (2 rolls)",
+      "result": "WIN",
+      "rolls": 2,
+      "lifecycle_tree": [
+        {
+          "step": "initial",
+          "title": "Put sold",
+          "date": "2026-11-06",
+          "strike": 165.0,
+          "expiry": "2026-12-11",
+          "credit_or_debit": 4.73,
+          "amount_dollars": 473.0,
+          "pnl_pct": 0.0,
+          "details": "Sold the $165.0 put for a total credit of $4.73 (including roll credits)."
+        },
+        {
+          "step": "roll_2",
+          "title": "Rolled 2 times at the same strike",
+          "date": "not recorded",
+          "strike": 165.0,
+          "expiry": "",
+          "credit_or_debit": 0.0,
+          "amount_dollars": 0.0,
+          "pnl_pct": 0.0,
+          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
+        },
+        {
+          "step": "exit_tp",
+          "title": "50% Profit Target Hit (2 rolls)",
+          "date": "2026-12-01",
+          "strike": 165.0,
+          "expiry": "2026-12-11",
+          "credit_or_debit": 2.32,
+          "amount_dollars": 241.0,
+          "pnl_pct": 50.9,
+          "details": "Closed 2026-12-01 after 25 days. Result +$241 for one contract."
+        }
+      ]
+    },
     {
       "open_date": "2026-11-10",
       "close_date": "2026-12-01",
@@ -2767,7 +3346,7 @@
       "entry_credit": 3.12,
       "exit_debit": 1.08,
       "realized_gain": 2.04,
-      "profit_pct": 65.3,
+      "profit_pct": 65.5,
       "days_held": 21,
       "exit_type": "50% Profit Target Hit",
       "result": "WIN",
@@ -2792,8 +3371,58 @@
           "expiry": "2026-12-15",
           "credit_or_debit": 1.08,
           "amount_dollars": 204.0,
-          "pnl_pct": 65.3,
+          "pnl_pct": 65.5,
           "details": "Closed 2026-12-01 after 21 days. Result +$204 for one contract."
+        }
+      ]
+    },
+    {
+      "open_date": "2026-11-20",
+      "close_date": "2026-12-01",
+      "ticker": "INTC",
+      "strike": 51.0,
+      "expiry": "2026-12-25",
+      "entry_credit": 1.88,
+      "exit_debit": 0.93,
+      "realized_gain": 0.95,
+      "profit_pct": 50.5,
+      "days_held": 11,
+      "exit_type": "50% Profit Target Hit (1 rolls)",
+      "result": "WIN",
+      "rolls": 1,
+      "lifecycle_tree": [
+        {
+          "step": "initial",
+          "title": "Put sold",
+          "date": "2026-11-20",
+          "strike": 51.0,
+          "expiry": "2026-12-25",
+          "credit_or_debit": 1.88,
+          "amount_dollars": 188.0,
+          "pnl_pct": 0.0,
+          "details": "Sold the $51.0 put for a total credit of $1.88 (including roll credits)."
+        },
+        {
+          "step": "roll_1",
+          "title": "Rolled 1 time at the same strike",
+          "date": "not recorded",
+          "strike": 51.0,
+          "expiry": "",
+          "credit_or_debit": 0.0,
+          "amount_dollars": 0.0,
+          "pnl_pct": 0.0,
+          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
+        },
+        {
+          "step": "exit_tp",
+          "title": "50% Profit Target Hit (1 rolls)",
+          "date": "2026-12-01",
+          "strike": 51.0,
+          "expiry": "2026-12-25",
+          "credit_or_debit": 0.93,
+          "amount_dollars": 95.0,
+          "pnl_pct": 50.5,
+          "details": "Closed 2026-12-01 after 11 days. Result +$95 for one contract."
         }
       ]
     },
@@ -2804,9 +3433,9 @@
       "strike": 340.0,
       "expiry": "2026-12-25",
       "entry_credit": 10.58,
-      "exit_debit": 3.82,
-      "realized_gain": 6.76,
-      "profit_pct": 63.9,
+      "exit_debit": 3.89,
+      "realized_gain": 6.69,
+      "profit_pct": 63.2,
       "days_held": 11,
       "exit_type": "50% Profit Target Hit (1 rolls)",
       "result": "WIN",
@@ -2840,10 +3469,10 @@
           "date": "2026-12-01",
           "strike": 340.0,
           "expiry": "2026-12-25",
-          "credit_or_debit": 3.82,
-          "amount_dollars": 676.0,
-          "pnl_pct": 63.9,
-          "details": "Closed 2026-12-01 after 11 days. Result +$676 for one contract."
+          "credit_or_debit": 3.89,
+          "amount_dollars": 669.0,
+          "pnl_pct": 63.2,
+          "details": "Closed 2026-12-01 after 11 days. Result +$669 for one contract."
         }
       ]
     },
@@ -2854,9 +3483,9 @@
       "strike": 59.0,
       "expiry": "2026-12-23",
       "entry_credit": 1.31,
-      "exit_debit": 0.45,
-      "realized_gain": 0.86,
-      "profit_pct": 65.9,
+      "exit_debit": 0.44,
+      "realized_gain": 0.87,
+      "profit_pct": 66.4,
       "days_held": 13,
       "exit_type": "50% Profit Target Hit",
       "result": "WIN",
@@ -2879,10 +3508,10 @@
           "date": "2026-12-01",
           "strike": 59.0,
           "expiry": "2026-12-23",
-          "credit_or_debit": 0.45,
-          "amount_dollars": 86.0,
-          "pnl_pct": 65.9,
-          "details": "Closed 2026-12-01 after 13 days. Result +$86 for one contract."
+          "credit_or_debit": 0.44,
+          "amount_dollars": 87.0,
+          "pnl_pct": 66.4,
+          "details": "Closed 2026-12-01 after 13 days. Result +$87 for one contract."
         }
       ]
     },
@@ -2893,9 +3522,9 @@
       "strike": 117.5,
       "expiry": "2026-12-24",
       "entry_credit": 5.96,
-      "exit_debit": 2.26,
-      "realized_gain": 3.7,
-      "profit_pct": 62.1,
+      "exit_debit": 2.28,
+      "realized_gain": 3.68,
+      "profit_pct": 61.8,
       "days_held": 12,
       "exit_type": "50% Profit Target Hit",
       "result": "WIN",
@@ -2918,10 +3547,10 @@
           "date": "2026-12-01",
           "strike": 117.5,
           "expiry": "2026-12-24",
-          "credit_or_debit": 2.26,
-          "amount_dollars": 370.0,
-          "pnl_pct": 62.1,
-          "details": "Closed 2026-12-01 after 12 days. Result +$370 for one contract."
+          "credit_or_debit": 2.28,
+          "amount_dollars": 368.0,
+          "pnl_pct": 61.8,
+          "details": "Closed 2026-12-01 after 12 days. Result +$368 for one contract."
         }
       ]
     },
@@ -2932,9 +3561,9 @@
       "strike": 220.0,
       "expiry": "2026-12-28",
       "entry_credit": 4.74,
-      "exit_debit": 1.77,
-      "realized_gain": 2.97,
-      "profit_pct": 62.7,
+      "exit_debit": 1.75,
+      "realized_gain": 2.99,
+      "profit_pct": 63.1,
       "days_held": 8,
       "exit_type": "50% Profit Target Hit",
       "result": "WIN",
@@ -2957,10 +3586,10 @@
           "date": "2026-12-01",
           "strike": 220.0,
           "expiry": "2026-12-28",
-          "credit_or_debit": 1.77,
-          "amount_dollars": 297.0,
-          "pnl_pct": 62.7,
-          "details": "Closed 2026-12-01 after 8 days. Result +$297 for one contract."
+          "credit_or_debit": 1.75,
+          "amount_dollars": 299.0,
+          "pnl_pct": 63.1,
+          "details": "Closed 2026-12-01 after 8 days. Result +$299 for one contract."
         }
       ]
     },
@@ -2971,9 +3600,9 @@
       "strike": 540.0,
       "expiry": "2026-12-29",
       "entry_credit": 27.31,
-      "exit_debit": 11.7,
-      "realized_gain": 15.61,
-      "profit_pct": 57.2,
+      "exit_debit": 11.58,
+      "realized_gain": 15.73,
+      "profit_pct": 57.6,
       "days_held": 7,
       "exit_type": "50% Profit Target Hit",
       "result": "WIN",
@@ -2996,10 +3625,10 @@
           "date": "2026-12-01",
           "strike": 540.0,
           "expiry": "2026-12-29",
-          "credit_or_debit": 11.7,
-          "amount_dollars": 1561.0,
-          "pnl_pct": 57.2,
-          "details": "Closed 2026-12-01 after 7 days. Result +$1561 for one contract."
+          "credit_or_debit": 11.58,
+          "amount_dollars": 1573.0,
+          "pnl_pct": 57.6,
+          "details": "Closed 2026-12-01 after 7 days. Result +$1573 for one contract."
         }
       ]
     },
@@ -6742,95 +7371,6 @@
           "amount_dollars": 978.0,
           "pnl_pct": 73.2,
           "details": "Closed 2026-09-08 after 6 days. Result +$978 for one contract."
-        }
-      ]
-    },
-    {
-      "open_date": "2026-09-02",
-      "close_date": "2026-09-08",
-      "ticker": "ARM",
-      "strike": 230.0,
-      "expiry": "2026-10-07",
-      "entry_credit": 15.03,
-      "exit_debit": 4.9,
-      "realized_gain": 10.13,
-      "profit_pct": 67.4,
-      "days_held": 6,
-      "exit_type": "50% Profit Target Hit (2 rolls)",
-      "result": "WIN",
-      "rolls": 2,
-      "lifecycle_tree": [
-        {
-          "step": "initial",
-          "title": "Put sold",
-          "date": "2026-09-02",
-          "strike": 230.0,
-          "expiry": "2026-10-07",
-          "credit_or_debit": 15.03,
-          "amount_dollars": 1503.0,
-          "pnl_pct": 0.0,
-          "details": "Sold the $230.0 put for a total credit of $15.03 (including roll credits)."
-        },
-        {
-          "step": "roll_2",
-          "title": "Rolled 2 times at the same strike",
-          "date": "not recorded",
-          "strike": 230.0,
-          "expiry": "",
-          "credit_or_debit": 0.0,
-          "amount_dollars": 0.0,
-          "pnl_pct": 0.0,
-          "details": "Each roll bought back the put and sold a later expiry at the same strike for a net credit. The simulator records only the total credit, not each roll's date or amount."
-        },
-        {
-          "step": "exit_tp",
-          "title": "50% Profit Target Hit (2 rolls)",
-          "date": "2026-09-08",
-          "strike": 230.0,
-          "expiry": "2026-10-07",
-          "credit_or_debit": 4.9,
-          "amount_dollars": 1013.0,
-          "pnl_pct": 67.4,
-          "details": "Closed 2026-09-08 after 6 days. Result +$1013 for one contract."
-        }
-      ]
-    },
-    {
-      "open_date": "2026-08-18",
-      "close_date": "2026-09-08",
-      "ticker": "GEV",
-      "strike": 860.0,
-      "expiry": "2026-09-22",
-      "entry_credit": 11.91,
-      "exit_debit": 2.13,
-      "realized_gain": 9.78,
-      "profit_pct": 82.1,
-      "days_held": 21,
-      "exit_type": "50% Profit Target Hit",
-      "result": "WIN",
-      "rolls": 0,
-      "lifecycle_tree": [
-        {
-          "step": "initial",
-          "title": "Put sold",
-          "date": "2026-08-18",
-          "strike": 860.0,
-          "expiry": "2026-09-22",
-          "credit_or_debit": 11.91,
-          "amount_dollars": 1191.0,
-          "pnl_pct": 0.0,
-          "details": "Sold the $860.0 put for a total credit of $11.91."
-        },
-        {
-          "step": "exit_tp",
-          "title": "50% Profit Target Hit",
-          "date": "2026-09-08",
-          "strike": 860.0,
-          "expiry": "2026-09-22",
-          "credit_or_debit": 2.13,
-          "amount_dollars": 978.0,
-          "pnl_pct": 82.1,
-          "details": "Closed 2026-09-08 after 21 days. Result +$978 for one contract."
         }
       ]
     }

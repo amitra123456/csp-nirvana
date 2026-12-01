@@ -272,7 +272,8 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
         oi_val = r.get('open_interest', 0)
         cushion_val = r['cushion_pct']
 
-        # Gate 2: bid > 0, ask >= bid, spread <= 25% of mid, open interest >= 100
+        # Gate 2: bid > 0, ask >= bid, spread <= 25% of mid, open interest >= min_open_interest (25)
+        min_oi = DEFAULTS.get("min_open_interest", 25)
         if bid_val <= 0:
             held_back.append(HeldBackModel(ticker=ticker, reason="Unquoted bid (bid <= 0)"))
             failed_validation_count += 1
@@ -285,8 +286,8 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
             held_back.append(HeldBackModel(ticker=ticker, reason=f"Excessive spread ({((ask_val - bid_val) / mid_val)*100.0:.1f}% > 25% of mid)"))
             failed_validation_count += 1
             continue
-        if oi_val < 100:
-            held_back.append(HeldBackModel(ticker=ticker, reason=f"Low liquidity (open interest {oi_val} < 100)"))
+        if oi_val < min_oi:
+            held_back.append(HeldBackModel(ticker=ticker, reason=f"Low liquidity (open interest {oi_val} < {min_oi})"))
             failed_validation_count += 1
             continue
 
