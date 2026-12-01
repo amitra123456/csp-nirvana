@@ -1,0 +1,3656 @@
+{
+  "audit_metadata": {
+    "total_runtime_seconds": 29.37,
+    "overall_passed": true,
+    "truncation_cutoff": "2025-07-15",
+    "datasets": {
+      "broad_pullback": {
+        "IS": 404,
+        "OOS": 502
+      },
+      "exact_csp": {
+        "IS": 18,
+        "OOS": 44
+      }
+    }
+  },
+  "winning_policies_audited": {
+    "ira_winning_low_delta": {
+      "account_type": "ira",
+      "regime_params": {
+        "BULL_LOW_IV": [
+          null,
+          30
+        ],
+        "BULL_HIGH_IV": [
+          null,
+          30
+        ],
+        "RANGE_LOW_IV": [
+          null,
+          30
+        ],
+        "RANGE_HIGH_IV": [
+          0.2,
+          21
+        ],
+        "BEAR_LOW_IV": [
+          null,
+          30
+        ],
+        "BEAR_HIGH_IV": [
+          null,
+          30
+        ]
+      },
+      "strong_breakout_override": null,
+      "tp_pct": 50.0,
+      "underwater_policy": "low_delta_below_basis",
+      "underwater_delta": 0.2,
+      "call_away_policy": "reenter_stock",
+      "reinvest_income": true,
+      "min_cc_premium": 0.05,
+      "csp_reentry_dte": 35,
+      "csp_reentry_cushion_pct": 8.0,
+      "csp_reentry_tp_pct": 50.0
+    },
+    "ira_strict_basis": {
+      "account_type": "ira",
+      "regime_params": {
+        "BULL_LOW_IV": [
+          null,
+          30
+        ],
+        "BULL_HIGH_IV": [
+          null,
+          30
+        ],
+        "RANGE_LOW_IV": [
+          null,
+          30
+        ],
+        "RANGE_HIGH_IV": [
+          0.2,
+          21
+        ],
+        "BEAR_LOW_IV": [
+          null,
+          30
+        ],
+        "BEAR_HIGH_IV": [
+          null,
+          30
+        ]
+      },
+      "strong_breakout_override": null,
+      "tp_pct": 50.0,
+      "underwater_policy": "strict_basis",
+      "underwater_delta": 0.15,
+      "call_away_policy": "reenter_stock",
+      "reinvest_income": true,
+      "min_cc_premium": 0.05,
+      "csp_reentry_dte": 35,
+      "csp_reentry_cushion_pct": 8.0,
+      "csp_reentry_tp_pct": 50.0
+    },
+    "taxable_winning": {
+      "account_type": "taxable",
+      "taxable_mode": "keep_shares",
+      "regime_params": {
+        "BULL_LOW_IV": [
+          null,
+          30
+        ],
+        "BULL_HIGH_IV": [
+          null,
+          30
+        ],
+        "RANGE_LOW_IV": [
+          null,
+          30
+        ],
+        "RANGE_HIGH_IV": [
+          0.2,
+          21
+        ],
+        "BEAR_LOW_IV": [
+          null,
+          30
+        ],
+        "BEAR_HIGH_IV": [
+          null,
+          30
+        ]
+      },
+      "strong_breakout_override": null,
+      "tp_pct": 50.0,
+      "underwater_policy": "strict_basis",
+      "underwater_delta": 0.12,
+      "reinvest_income": true,
+      "min_cc_premium": 0.05,
+      "roll_trigger_otm_pct": 2.0,
+      "roll_trigger_delta": null,
+      "roll_dte_candidates": [
+        14,
+        21,
+        28,
+        35
+      ],
+      "max_roll_debit": 0.5,
+      "roll_cooldown_days": 3,
+      "max_rolls_per_cycle": 6,
+      "emergency_btc_dte": 2,
+      "post_btc_cooldown_days": 5,
+      "allow_roll_in_tax_drag": false,
+      "stcg_tax_rate": 0.3,
+      "ltcg_tax_rate": 0.15,
+      "tax_option_income": false,
+      "call_away_policy": "reenter_stock",
+      "csp_reentry_dte": 35,
+      "csp_reentry_cushion_pct": 8.0,
+      "csp_reentry_tp_pct": 50.0
+    }
+  },
+  "audit_1_zero_lookahead_truncation": {
+    "cutoff_date": "2025-07-15",
+    "truncated_csv_count": 160,
+    "truncated_trading_days": 153,
+    "tickers_match": true,
+    "dates_match": true,
+    "all_features_zero_diff": true,
+    "all_pnl_bit_identical": true,
+    "passed": true,
+    "feature_diffs": {
+      "close": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "high": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "put_iv": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "call_iv": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "sma50": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "ema10": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "ema20": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "rsi14": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "high20": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "iv_rank_60": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "hv_ratio": {
+        "nan_mask_identical": true,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "regime_id": {
+        "mismatch_count": 0,
+        "passed": true
+      },
+      "is_strong_breakout": {
+        "mismatch_count": 0,
+        "passed": true
+      }
+    },
+    "pnl_checks": {
+      "broad_pullback": {
+        "position_count_full": 262,
+        "position_count_trunc": 262,
+        "positions_identical": true,
+        "bh_net_pnl_diff": 0.0,
+        "policies": {
+          "ira_winning_low_delta": {
+            "net_pnl_full": 653761.33,
+            "net_pnl_trunc": 653761.33,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          },
+          "ira_strict_basis": {
+            "net_pnl_full": 653076.66,
+            "net_pnl_trunc": 653076.66,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          },
+          "taxable_winning": {
+            "net_pnl_full": 658510.22,
+            "net_pnl_trunc": 658510.22,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          },
+          "static_030_35d": {
+            "net_pnl_full": 428839.21,
+            "net_pnl_trunc": 428839.21,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          }
+        }
+      },
+      "exact_csp": {
+        "position_count_full": 18,
+        "position_count_trunc": 18,
+        "positions_identical": true,
+        "bh_net_pnl_diff": 0.0,
+        "policies": {
+          "ira_winning_low_delta": {
+            "net_pnl_full": 83352.28,
+            "net_pnl_trunc": 83352.28,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          },
+          "ira_strict_basis": {
+            "net_pnl_full": 83030.49,
+            "net_pnl_trunc": 83030.49,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          },
+          "taxable_winning": {
+            "net_pnl_full": 84203.64,
+            "net_pnl_trunc": 84203.64,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          },
+          "static_030_35d": {
+            "net_pnl_full": 71217.94,
+            "net_pnl_trunc": 71217.94,
+            "net_pnl_diff": 0.0,
+            "opt_pnl_diff": 0.0,
+            "ann_ret_diff": 0.0,
+            "trades_diff": 0,
+            "call_away_diff": 0,
+            "positions_df_identical": true,
+            "passed": true
+          }
+        }
+      }
+    }
+  },
+  "audit_2_compliance_and_reproduction": {
+    "passed": true,
+    "taxable_zero_call_away_invariant": {
+      "passed": true,
+      "checks": [
+        {
+          "dataset": "broad_pullback",
+          "split": "IS",
+          "slippage_pct": 0.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "broad_pullback",
+          "split": "IS",
+          "slippage_pct": 5.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "broad_pullback",
+          "split": "IS",
+          "slippage_pct": 10.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "broad_pullback",
+          "split": "OOS",
+          "slippage_pct": 0.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "broad_pullback",
+          "split": "OOS",
+          "slippage_pct": 5.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "broad_pullback",
+          "split": "OOS",
+          "slippage_pct": 10.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "exact_csp",
+          "split": "IS",
+          "slippage_pct": 0.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "exact_csp",
+          "split": "IS",
+          "slippage_pct": 5.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "exact_csp",
+          "split": "IS",
+          "slippage_pct": 10.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "exact_csp",
+          "split": "OOS",
+          "slippage_pct": 0.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "exact_csp",
+          "split": "OOS",
+          "slippage_pct": 5.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        },
+        {
+          "dataset": "exact_csp",
+          "split": "OOS",
+          "slippage_pct": 10.0,
+          "call_away_rate_pct": 0.0,
+          "call_away_events": 0,
+          "net_tax_paid_dollars": 0.0,
+          "max_pos_called_away": 0,
+          "non_shares_end_states": 0,
+          "passed": true
+        }
+      ]
+    },
+    "ira_share_reinvestment_audit": {
+      "passed": true,
+      "synthetic_flat_price_test": {
+        "flat_price": 100.0,
+        "cc_trades_reinvest": 43,
+        "option_pnl_reinvest": 2177.67,
+        "net_pnl_reinvest": 2177.67,
+        "final_shares_reinvest": 121.7767,
+        "expected_shares_reinvest": 121.7767,
+        "final_val_reinvest": 12177.67,
+        "no_reinv_pnl_vs_opt_diff": 0.0,
+        "reinv_pnl_vs_opt_diff": 0.0,
+        "shares_diff": 0.0,
+        "val_vs_shares_diff": 0.0,
+        "passed": true
+      },
+      "real_data_reconciliation": [
+        {
+          "policy": "ira_winning_low_delta",
+          "dataset": "broad_pullback",
+          "split": "IS",
+          "positions": 404,
+          "zero_cc_positions": 74,
+          "sum_pnl_diff_dollars": 0.1,
+          "max_val_vs_shares_err_dollars": 0.5304,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        },
+        {
+          "policy": "ira_winning_low_delta",
+          "dataset": "broad_pullback",
+          "split": "OOS",
+          "positions": 502,
+          "zero_cc_positions": 97,
+          "sum_pnl_diff_dollars": 0.04,
+          "max_val_vs_shares_err_dollars": 0.571,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        },
+        {
+          "policy": "ira_winning_low_delta",
+          "dataset": "exact_csp",
+          "split": "IS",
+          "positions": 18,
+          "zero_cc_positions": 0,
+          "sum_pnl_diff_dollars": 0.0,
+          "max_val_vs_shares_err_dollars": 0.502,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        },
+        {
+          "policy": "ira_winning_low_delta",
+          "dataset": "exact_csp",
+          "split": "OOS",
+          "positions": 44,
+          "zero_cc_positions": 21,
+          "sum_pnl_diff_dollars": 0.02,
+          "max_val_vs_shares_err_dollars": 0.5382,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        },
+        {
+          "policy": "ira_strict_basis",
+          "dataset": "broad_pullback",
+          "split": "IS",
+          "positions": 404,
+          "zero_cc_positions": 76,
+          "sum_pnl_diff_dollars": 0.07,
+          "max_val_vs_shares_err_dollars": 0.5271,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        },
+        {
+          "policy": "ira_strict_basis",
+          "dataset": "broad_pullback",
+          "split": "OOS",
+          "positions": 502,
+          "zero_cc_positions": 111,
+          "sum_pnl_diff_dollars": 0.0,
+          "max_val_vs_shares_err_dollars": 0.5524,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        },
+        {
+          "policy": "ira_strict_basis",
+          "dataset": "exact_csp",
+          "split": "IS",
+          "positions": 18,
+          "zero_cc_positions": 0,
+          "sum_pnl_diff_dollars": 0.01,
+          "max_val_vs_shares_err_dollars": 0.5007,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        },
+        {
+          "policy": "ira_strict_basis",
+          "dataset": "exact_csp",
+          "split": "OOS",
+          "positions": 44,
+          "zero_cc_positions": 24,
+          "sum_pnl_diff_dollars": 0.02,
+          "max_val_vs_shares_err_dollars": 0.5382,
+          "max_zero_cc_pnl_err": 0.0,
+          "max_zero_cc_shares_err": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    "independent_reproduction": {
+      "passed": true,
+      "details": {
+        "ira_winning_low_delta": {
+          "broad_pullback": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 34.998,
+                "alpha_vs_bh_pct": 1.284,
+                "bh_annualized_total_return_pct": 33.714,
+                "option_income_yield_ann_pct": 2.914,
+                "share_count_growth_pct": 0.669,
+                "call_away_rate_pct": 20.792,
+                "call_away_events": 87,
+                "total_cc_trades": 1123,
+                "win_rate_pct": 96.97,
+                "max_drawdown_pct": 9.256,
+                "calmar_ratio": 3.781,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 1506368.84,
+                "total_option_pnl_dollars": 125416.63
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 7.21,
+                "alpha_vs_bh_pct": -1.713,
+                "bh_annualized_total_return_pct": 8.923,
+                "option_income_yield_ann_pct": 3.62,
+                "share_count_growth_pct": -0.475,
+                "call_away_rate_pct": 25.1,
+                "call_away_events": 128,
+                "total_cc_trades": 1286,
+                "win_rate_pct": 96.42,
+                "max_drawdown_pct": 18.571,
+                "calmar_ratio": 0.388,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 432504.33,
+                "total_option_pnl_dollars": 217163.12
+              }
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 107.703,
+                "alpha_vs_bh_pct": -0.095,
+                "bh_annualized_total_return_pct": 107.798,
+                "option_income_yield_ann_pct": 2.79,
+                "share_count_growth_pct": -0.44,
+                "call_away_rate_pct": 33.333,
+                "call_away_events": 6,
+                "total_cc_trades": 42,
+                "win_rate_pct": 97.62,
+                "max_drawdown_pct": 29.028,
+                "calmar_ratio": 3.71,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 192620.88,
+                "total_option_pnl_dollars": 4989.39
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 11.158,
+                "alpha_vs_bh_pct": 4.96,
+                "bh_annualized_total_return_pct": 6.198,
+                "option_income_yield_ann_pct": 6.084,
+                "share_count_growth_pct": 1.337,
+                "call_away_rate_pct": 4.545,
+                "call_away_events": 2,
+                "total_cc_trades": 77,
+                "win_rate_pct": 98.7,
+                "max_drawdown_pct": 25.243,
+                "calmar_ratio": 0.442,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 34590.94,
+                "total_option_pnl_dollars": 18859.89
+              }
+            }
+          }
+        },
+        "ira_strict_basis": {
+          "broad_pullback": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 34.896,
+                "alpha_vs_bh_pct": 1.182,
+                "bh_annualized_total_return_pct": 33.714,
+                "option_income_yield_ann_pct": 2.711,
+                "share_count_growth_pct": 0.586,
+                "call_away_rate_pct": 20.05,
+                "call_away_events": 84,
+                "total_cc_trades": 1071,
+                "win_rate_pct": 96.73,
+                "max_drawdown_pct": 9.285,
+                "calmar_ratio": 3.758,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 1501976.01,
+                "total_option_pnl_dollars": 116687.86
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 7.525,
+                "alpha_vs_bh_pct": -1.398,
+                "bh_annualized_total_return_pct": 8.923,
+                "option_income_yield_ann_pct": 3.334,
+                "share_count_growth_pct": -0.33,
+                "call_away_rate_pct": 21.116,
+                "call_away_events": 108,
+                "total_cc_trades": 1233,
+                "win_rate_pct": 95.78,
+                "max_drawdown_pct": 18.59,
+                "calmar_ratio": 0.405,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 451365.22,
+                "total_option_pnl_dollars": 200002.4
+              }
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 108.44,
+                "alpha_vs_bh_pct": 0.642,
+                "bh_annualized_total_return_pct": 107.798,
+                "option_income_yield_ann_pct": 2.267,
+                "share_count_growth_pct": 0.483,
+                "call_away_rate_pct": 22.222,
+                "call_away_events": 4,
+                "total_cc_trades": 45,
+                "win_rate_pct": 93.33,
+                "max_drawdown_pct": 29.036,
+                "calmar_ratio": 3.735,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 193938.6,
+                "total_option_pnl_dollars": 4053.9
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 10.816,
+                "alpha_vs_bh_pct": 4.618,
+                "bh_annualized_total_return_pct": 6.198,
+                "option_income_yield_ann_pct": 5.194,
+                "share_count_growth_pct": 1.252,
+                "call_away_rate_pct": 2.273,
+                "call_away_events": 1,
+                "total_cc_trades": 70,
+                "win_rate_pct": 98.57,
+                "max_drawdown_pct": 25.366,
+                "calmar_ratio": 0.426,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 33529.88,
+                "total_option_pnl_dollars": 16102.94
+              }
+            }
+          }
+        },
+        "taxable_winning": {
+          "broad_pullback": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 35.284,
+                "alpha_vs_bh_pct": 1.57,
+                "bh_annualized_total_return_pct": 33.714,
+                "option_income_yield_ann_pct": 1.075,
+                "share_count_growth_pct": 0.65,
+                "call_away_rate_pct": 0.0,
+                "call_away_events": 0,
+                "total_cc_trades": 1763,
+                "win_rate_pct": 70.79,
+                "max_drawdown_pct": 9.268,
+                "calmar_ratio": 3.807,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 36323.57,
+                "total_rolls_executed": 565,
+                "total_emergency_btcs": 9,
+                "total_net_pnl_dollars": 1518701.23,
+                "total_option_pnl_dollars": 46248.77
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 7.827,
+                "alpha_vs_bh_pct": -1.096,
+                "bh_annualized_total_return_pct": 8.923,
+                "option_income_yield_ann_pct": -0.953,
+                "share_count_growth_pct": -0.559,
+                "call_away_rate_pct": 0.0,
+                "call_away_events": 0,
+                "total_cc_trades": 2091,
+                "win_rate_pct": 67.38,
+                "max_drawdown_pct": 18.646,
+                "calmar_ratio": 0.42,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 151015.58,
+                "total_rolls_executed": 702,
+                "total_emergency_btcs": 24,
+                "total_net_pnl_dollars": 469500.64,
+                "total_option_pnl_dollars": -57175.88
+              }
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 110.38,
+                "alpha_vs_bh_pct": 2.582,
+                "bh_annualized_total_return_pct": 107.798,
+                "option_income_yield_ann_pct": 1.368,
+                "share_count_growth_pct": 1.258,
+                "call_away_rate_pct": 0.0,
+                "call_away_events": 0,
+                "total_cc_trades": 70,
+                "win_rate_pct": 74.29,
+                "max_drawdown_pct": 29.041,
+                "calmar_ratio": 3.801,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 639.28,
+                "total_rolls_executed": 18,
+                "total_emergency_btcs": 1,
+                "total_net_pnl_dollars": 197407.66,
+                "total_option_pnl_dollars": 2446.65
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 10.447,
+                "alpha_vs_bh_pct": 4.249,
+                "bh_annualized_total_return_pct": 6.198,
+                "option_income_yield_ann_pct": 4.764,
+                "share_count_growth_pct": 1.126,
+                "call_away_rate_pct": 0.0,
+                "call_away_events": 0,
+                "total_cc_trades": 87,
+                "win_rate_pct": 83.91,
+                "max_drawdown_pct": 25.392,
+                "calmar_ratio": 0.411,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 73.85,
+                "total_rolls_executed": 14,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 32385.83,
+                "total_option_pnl_dollars": 14767.98
+              }
+            }
+          }
+        },
+        "static_030_35d": {
+          "broad_pullback": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 24.472,
+                "alpha_vs_bh_pct": -9.242,
+                "bh_annualized_total_return_pct": 33.714,
+                "option_income_yield_ann_pct": 7.408,
+                "share_count_growth_pct": -3.325,
+                "call_away_rate_pct": 71.782,
+                "call_away_events": 358,
+                "total_cc_trades": 2233,
+                "win_rate_pct": 96.06,
+                "max_drawdown_pct": 8.571,
+                "calmar_ratio": 2.855,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 1053301.67,
+                "total_option_pnl_dollars": 318856.9
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 0.067,
+                "alpha_vs_bh_pct": -8.856,
+                "bh_annualized_total_return_pct": 8.923,
+                "option_income_yield_ann_pct": 10.248,
+                "share_count_growth_pct": -3.304,
+                "call_away_rate_pct": 65.339,
+                "call_away_events": 376,
+                "total_cc_trades": 3364,
+                "win_rate_pct": 95.1,
+                "max_drawdown_pct": 16.327,
+                "calmar_ratio": 0.004,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 4040.06,
+                "total_option_pnl_dollars": 614759.37
+              }
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": 79.886,
+                "alpha_vs_bh_pct": -27.912,
+                "bh_annualized_total_return_pct": 107.798,
+                "option_income_yield_ann_pct": 9.236,
+                "share_count_growth_pct": -9.274,
+                "call_away_rate_pct": 88.889,
+                "call_away_events": 19,
+                "total_cc_trades": 117,
+                "win_rate_pct": 98.29,
+                "max_drawdown_pct": 25.396,
+                "calmar_ratio": 3.146,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": 142870.99,
+                "total_option_pnl_dollars": 16517.61
+              }
+            },
+            "OOS": {
+              "passed": true,
+              "max_diff": 0.0,
+              "reproduced": {
+                "annualized_total_return_pct": -3.691,
+                "alpha_vs_bh_pct": -9.889,
+                "bh_annualized_total_return_pct": 6.198,
+                "option_income_yield_ann_pct": 6.194,
+                "share_count_growth_pct": -3.178,
+                "call_away_rate_pct": 29.545,
+                "call_away_events": 14,
+                "total_cc_trades": 292,
+                "win_rate_pct": 92.12,
+                "max_drawdown_pct": 23.043,
+                "calmar_ratio": -0.16,
+                "net_tax_paid_dollars": 0.0,
+                "buyback_drag_dollars": 0.0,
+                "total_rolls_executed": 0,
+                "total_emergency_btcs": 0,
+                "total_net_pnl_dollars": -11443.21,
+                "total_option_pnl_dollars": 19202.78
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "audit_3_slippage_stress_test": {
+    "broad_pullback": {
+      "IS": {
+        "Buy-and-Hold": {
+          "0%": {
+            "annualized_total_return_pct": 33.714,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 9.694,
+            "calmar_ratio": 3.478,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 1451094.4,
+            "total_option_pnl_dollars": 0.0
+          },
+          "5%": {
+            "annualized_total_return_pct": 33.714,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 9.694,
+            "calmar_ratio": 3.478,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 1451094.4,
+            "total_option_pnl_dollars": 0.0
+          },
+          "10%": {
+            "annualized_total_return_pct": 33.714,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 9.694,
+            "calmar_ratio": 3.478,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 1451094.4,
+            "total_option_pnl_dollars": 0.0
+          }
+        },
+        "Static 0.30D/35d (IRA)": {
+          "0%": {
+            "annualized_total_return_pct": 24.472,
+            "alpha_vs_bh_pct": -9.242,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 7.408,
+            "share_count_growth_pct": -3.325,
+            "call_away_rate_pct": 71.782,
+            "call_away_events": 358,
+            "total_cc_trades": 2233,
+            "win_rate_pct": 96.06,
+            "max_drawdown_pct": 8.571,
+            "calmar_ratio": 2.855,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1053301.67,
+            "total_option_pnl_dollars": 318856.9
+          },
+          "5%": {
+            "annualized_total_return_pct": 23.913,
+            "alpha_vs_bh_pct": -9.801,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 6.644,
+            "share_count_growth_pct": -3.409,
+            "call_away_rate_pct": 71.287,
+            "call_away_events": 356,
+            "total_cc_trades": 2137,
+            "win_rate_pct": 95.55,
+            "max_drawdown_pct": 8.526,
+            "calmar_ratio": 2.805,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1029261.83,
+            "total_option_pnl_dollars": 285985.9
+          },
+          "10%": {
+            "annualized_total_return_pct": 23.334,
+            "alpha_vs_bh_pct": -10.38,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 5.709,
+            "share_count_growth_pct": -3.803,
+            "call_away_rate_pct": 72.03,
+            "call_away_events": 352,
+            "total_cc_trades": 2003,
+            "win_rate_pct": 94.76,
+            "max_drawdown_pct": 8.641,
+            "calmar_ratio": 2.7,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1004337.15,
+            "total_option_pnl_dollars": 245746.04
+          }
+        },
+        "Winning IRA (low_delta_0.20)": {
+          "0%": {
+            "annualized_total_return_pct": 34.998,
+            "alpha_vs_bh_pct": 1.284,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 2.914,
+            "share_count_growth_pct": 0.669,
+            "call_away_rate_pct": 20.792,
+            "call_away_events": 87,
+            "total_cc_trades": 1123,
+            "win_rate_pct": 96.97,
+            "max_drawdown_pct": 9.256,
+            "calmar_ratio": 3.781,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1506368.84,
+            "total_option_pnl_dollars": 125416.63
+          },
+          "5%": {
+            "annualized_total_return_pct": 33.617,
+            "alpha_vs_bh_pct": -0.097,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 2.591,
+            "share_count_growth_pct": 0.144,
+            "call_away_rate_pct": 23.515,
+            "call_away_events": 99,
+            "total_cc_trades": 1065,
+            "win_rate_pct": 96.34,
+            "max_drawdown_pct": 9.224,
+            "calmar_ratio": 3.644,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1446958.08,
+            "total_option_pnl_dollars": 111539.01
+          },
+          "10%": {
+            "annualized_total_return_pct": 33.304,
+            "alpha_vs_bh_pct": -0.41,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 2.333,
+            "share_count_growth_pct": -0.011,
+            "call_away_rate_pct": 23.762,
+            "call_away_events": 100,
+            "total_cc_trades": 1023,
+            "win_rate_pct": 95.5,
+            "max_drawdown_pct": 9.209,
+            "calmar_ratio": 3.616,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1433452.61,
+            "total_option_pnl_dollars": 100403.68
+          }
+        },
+        "Winning IRA (strict_basis)": {
+          "0%": {
+            "annualized_total_return_pct": 34.896,
+            "alpha_vs_bh_pct": 1.182,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 2.711,
+            "share_count_growth_pct": 0.586,
+            "call_away_rate_pct": 20.05,
+            "call_away_events": 84,
+            "total_cc_trades": 1071,
+            "win_rate_pct": 96.73,
+            "max_drawdown_pct": 9.285,
+            "calmar_ratio": 3.758,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1501976.01,
+            "total_option_pnl_dollars": 116687.86
+          },
+          "5%": {
+            "annualized_total_return_pct": 33.735,
+            "alpha_vs_bh_pct": 0.021,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 2.411,
+            "share_count_growth_pct": 0.142,
+            "call_away_rate_pct": 22.525,
+            "call_away_events": 95,
+            "total_cc_trades": 1017,
+            "win_rate_pct": 96.07,
+            "max_drawdown_pct": 9.251,
+            "calmar_ratio": 3.647,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1452034.04,
+            "total_option_pnl_dollars": 103769.17
+          },
+          "10%": {
+            "annualized_total_return_pct": 33.417,
+            "alpha_vs_bh_pct": -0.297,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 2.158,
+            "share_count_growth_pct": -0.008,
+            "call_away_rate_pct": 22.772,
+            "call_away_events": 96,
+            "total_cc_trades": 977,
+            "win_rate_pct": 95.19,
+            "max_drawdown_pct": 9.235,
+            "calmar_ratio": 3.618,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 1438350.18,
+            "total_option_pnl_dollars": 92905.64
+          }
+        },
+        "Winning Taxable (0% CA)": {
+          "0%": {
+            "annualized_total_return_pct": 35.284,
+            "alpha_vs_bh_pct": 1.57,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": 1.075,
+            "share_count_growth_pct": 0.65,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 1763,
+            "win_rate_pct": 70.79,
+            "max_drawdown_pct": 9.268,
+            "calmar_ratio": 3.807,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 36323.57,
+            "total_rolls_executed": 565,
+            "total_emergency_btcs": 9,
+            "total_net_pnl_dollars": 1518701.23,
+            "total_option_pnl_dollars": 46248.77
+          },
+          "5%": {
+            "annualized_total_return_pct": 33.203,
+            "alpha_vs_bh_pct": -0.511,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": -0.93,
+            "share_count_growth_pct": -0.211,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 1612,
+            "win_rate_pct": 69.04,
+            "max_drawdown_pct": 9.149,
+            "calmar_ratio": 3.629,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 95351.54,
+            "total_rolls_executed": 471,
+            "total_emergency_btcs": 24,
+            "total_net_pnl_dollars": 1429097.9,
+            "total_option_pnl_dollars": -40032.22
+          },
+          "10%": {
+            "annualized_total_return_pct": 31.962,
+            "alpha_vs_bh_pct": -1.752,
+            "bh_annualized_total_return_pct": 33.714,
+            "option_income_yield_ann_pct": -2.139,
+            "share_count_growth_pct": -0.753,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 1512,
+            "win_rate_pct": 68.52,
+            "max_drawdown_pct": 9.184,
+            "calmar_ratio": 3.48,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 133034.17,
+            "total_rolls_executed": 401,
+            "total_emergency_btcs": 42,
+            "total_net_pnl_dollars": 1375686.36,
+            "total_option_pnl_dollars": -92065.86
+          }
+        }
+      },
+      "OOS": {
+        "Buy-and-Hold": {
+          "0%": {
+            "annualized_total_return_pct": 8.923,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 18.702,
+            "calmar_ratio": 0.477,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 535253.5,
+            "total_option_pnl_dollars": 0.0
+          },
+          "5%": {
+            "annualized_total_return_pct": 8.923,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 18.702,
+            "calmar_ratio": 0.477,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 535253.5,
+            "total_option_pnl_dollars": 0.0
+          },
+          "10%": {
+            "annualized_total_return_pct": 8.923,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 18.702,
+            "calmar_ratio": 0.477,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 535253.5,
+            "total_option_pnl_dollars": 0.0
+          }
+        },
+        "Static 0.30D/35d (IRA)": {
+          "0%": {
+            "annualized_total_return_pct": 0.067,
+            "alpha_vs_bh_pct": -8.856,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 10.248,
+            "share_count_growth_pct": -3.304,
+            "call_away_rate_pct": 65.339,
+            "call_away_events": 376,
+            "total_cc_trades": 3364,
+            "win_rate_pct": 95.1,
+            "max_drawdown_pct": 16.327,
+            "calmar_ratio": 0.004,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 4040.06,
+            "total_option_pnl_dollars": 614759.37
+          },
+          "5%": {
+            "annualized_total_return_pct": -1.46,
+            "alpha_vs_bh_pct": -10.383,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 8.751,
+            "share_count_growth_pct": -4.063,
+            "call_away_rate_pct": 64.94,
+            "call_away_events": 369,
+            "total_cc_trades": 3111,
+            "win_rate_pct": 94.76,
+            "max_drawdown_pct": 16.272,
+            "calmar_ratio": -0.09,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": -87564.72,
+            "total_option_pnl_dollars": 524932.17
+          },
+          "10%": {
+            "annualized_total_return_pct": -1.655,
+            "alpha_vs_bh_pct": -10.578,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 7.702,
+            "share_count_growth_pct": -4.255,
+            "call_away_rate_pct": 65.339,
+            "call_away_events": 369,
+            "total_cc_trades": 2910,
+            "win_rate_pct": 94.4,
+            "max_drawdown_pct": 16.251,
+            "calmar_ratio": -0.102,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": -99255.66,
+            "total_option_pnl_dollars": 461996.98
+          }
+        },
+        "Winning IRA (low_delta_0.20)": {
+          "0%": {
+            "annualized_total_return_pct": 7.21,
+            "alpha_vs_bh_pct": -1.713,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 3.62,
+            "share_count_growth_pct": -0.475,
+            "call_away_rate_pct": 25.1,
+            "call_away_events": 128,
+            "total_cc_trades": 1286,
+            "win_rate_pct": 96.42,
+            "max_drawdown_pct": 18.571,
+            "calmar_ratio": 0.388,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 432504.33,
+            "total_option_pnl_dollars": 217163.12
+          },
+          "5%": {
+            "annualized_total_return_pct": 7.261,
+            "alpha_vs_bh_pct": -1.662,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 3.198,
+            "share_count_growth_pct": -0.527,
+            "call_away_rate_pct": 24.701,
+            "call_away_events": 124,
+            "total_cc_trades": 1245,
+            "win_rate_pct": 96.31,
+            "max_drawdown_pct": 18.525,
+            "calmar_ratio": 0.392,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 435548.01,
+            "total_option_pnl_dollars": 191819.39
+          },
+          "10%": {
+            "annualized_total_return_pct": 6.813,
+            "alpha_vs_bh_pct": -2.11,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 2.878,
+            "share_count_growth_pct": -0.715,
+            "call_away_rate_pct": 25.1,
+            "call_away_events": 126,
+            "total_cc_trades": 1212,
+            "win_rate_pct": 96.12,
+            "max_drawdown_pct": 18.527,
+            "calmar_ratio": 0.368,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 408680.46,
+            "total_option_pnl_dollars": 172652.62
+          }
+        },
+        "Winning IRA (strict_basis)": {
+          "0%": {
+            "annualized_total_return_pct": 7.525,
+            "alpha_vs_bh_pct": -1.398,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 3.334,
+            "share_count_growth_pct": -0.33,
+            "call_away_rate_pct": 21.116,
+            "call_away_events": 108,
+            "total_cc_trades": 1233,
+            "win_rate_pct": 95.78,
+            "max_drawdown_pct": 18.59,
+            "calmar_ratio": 0.405,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 451365.22,
+            "total_option_pnl_dollars": 200002.4
+          },
+          "5%": {
+            "annualized_total_return_pct": 7.611,
+            "alpha_vs_bh_pct": -1.312,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 2.957,
+            "share_count_growth_pct": -0.349,
+            "call_away_rate_pct": 20.518,
+            "call_away_events": 104,
+            "total_cc_trades": 1196,
+            "win_rate_pct": 95.74,
+            "max_drawdown_pct": 18.559,
+            "calmar_ratio": 0.41,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 456577.71,
+            "total_option_pnl_dollars": 177379.02
+          },
+          "10%": {
+            "annualized_total_return_pct": 7.22,
+            "alpha_vs_bh_pct": -1.703,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": 2.654,
+            "share_count_growth_pct": -0.509,
+            "call_away_rate_pct": 21.116,
+            "call_away_events": 107,
+            "total_cc_trades": 1157,
+            "win_rate_pct": 95.59,
+            "max_drawdown_pct": 18.56,
+            "calmar_ratio": 0.389,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 433073.4,
+            "total_option_pnl_dollars": 159230.44
+          }
+        },
+        "Winning Taxable (0% CA)": {
+          "0%": {
+            "annualized_total_return_pct": 7.827,
+            "alpha_vs_bh_pct": -1.096,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": -0.953,
+            "share_count_growth_pct": -0.559,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 2091,
+            "win_rate_pct": 67.38,
+            "max_drawdown_pct": 18.646,
+            "calmar_ratio": 0.42,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 151015.58,
+            "total_rolls_executed": 702,
+            "total_emergency_btcs": 24,
+            "total_net_pnl_dollars": 469500.64,
+            "total_option_pnl_dollars": -57175.88
+          },
+          "5%": {
+            "annualized_total_return_pct": 4.094,
+            "alpha_vs_bh_pct": -4.829,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": -4.745,
+            "share_count_growth_pct": -1.448,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 1915,
+            "win_rate_pct": 67.36,
+            "max_drawdown_pct": 18.611,
+            "calmar_ratio": 0.22,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 348517.38,
+            "total_rolls_executed": 579,
+            "total_emergency_btcs": 35,
+            "total_net_pnl_dollars": 245580.34,
+            "total_option_pnl_dollars": -284647.11
+          },
+          "10%": {
+            "annualized_total_return_pct": 2.163,
+            "alpha_vs_bh_pct": -6.76,
+            "bh_annualized_total_return_pct": 8.923,
+            "option_income_yield_ann_pct": -6.692,
+            "share_count_growth_pct": -2.271,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 1776,
+            "win_rate_pct": 67.62,
+            "max_drawdown_pct": 18.801,
+            "calmar_ratio": 0.115,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 461164.35,
+            "total_rolls_executed": 483,
+            "total_emergency_btcs": 54,
+            "total_net_pnl_dollars": 129745.92,
+            "total_option_pnl_dollars": -401394.28
+          }
+        }
+      }
+    },
+    "exact_csp": {
+      "IS": {
+        "Buy-and-Hold": {
+          "0%": {
+            "annualized_total_return_pct": 107.798,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 29.176,
+            "calmar_ratio": 3.695,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 192790.5,
+            "total_option_pnl_dollars": 0.0
+          },
+          "5%": {
+            "annualized_total_return_pct": 107.798,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 29.176,
+            "calmar_ratio": 3.695,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 192790.5,
+            "total_option_pnl_dollars": 0.0
+          },
+          "10%": {
+            "annualized_total_return_pct": 107.798,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 29.176,
+            "calmar_ratio": 3.695,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 192790.5,
+            "total_option_pnl_dollars": 0.0
+          }
+        },
+        "Static 0.30D/35d (IRA)": {
+          "0%": {
+            "annualized_total_return_pct": 79.886,
+            "alpha_vs_bh_pct": -27.912,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 9.236,
+            "share_count_growth_pct": -9.274,
+            "call_away_rate_pct": 88.889,
+            "call_away_events": 19,
+            "total_cc_trades": 117,
+            "win_rate_pct": 98.29,
+            "max_drawdown_pct": 25.396,
+            "calmar_ratio": 3.146,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 142870.99,
+            "total_option_pnl_dollars": 16517.61
+          },
+          "5%": {
+            "annualized_total_return_pct": 80.189,
+            "alpha_vs_bh_pct": -27.609,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 8.937,
+            "share_count_growth_pct": -9.344,
+            "call_away_rate_pct": 88.889,
+            "call_away_events": 21,
+            "total_cc_trades": 111,
+            "win_rate_pct": 98.2,
+            "max_drawdown_pct": 25.395,
+            "calmar_ratio": 3.158,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 143412.64,
+            "total_option_pnl_dollars": 15983.84
+          },
+          "10%": {
+            "annualized_total_return_pct": 80.755,
+            "alpha_vs_bh_pct": -27.043,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 8.691,
+            "share_count_growth_pct": -9.288,
+            "call_away_rate_pct": 83.333,
+            "call_away_events": 20,
+            "total_cc_trades": 114,
+            "win_rate_pct": 97.37,
+            "max_drawdown_pct": 25.242,
+            "calmar_ratio": 3.199,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 144425.2,
+            "total_option_pnl_dollars": 15542.59
+          }
+        },
+        "Winning IRA (low_delta_0.20)": {
+          "0%": {
+            "annualized_total_return_pct": 107.703,
+            "alpha_vs_bh_pct": -0.095,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 2.79,
+            "share_count_growth_pct": -0.44,
+            "call_away_rate_pct": 33.333,
+            "call_away_events": 6,
+            "total_cc_trades": 42,
+            "win_rate_pct": 97.62,
+            "max_drawdown_pct": 29.028,
+            "calmar_ratio": 3.71,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 192620.88,
+            "total_option_pnl_dollars": 4989.39
+          },
+          "5%": {
+            "annualized_total_return_pct": 102.331,
+            "alpha_vs_bh_pct": -5.467,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 2.427,
+            "share_count_growth_pct": -2.108,
+            "call_away_rate_pct": 38.889,
+            "call_away_events": 7,
+            "total_cc_trades": 41,
+            "win_rate_pct": 97.56,
+            "max_drawdown_pct": 28.518,
+            "calmar_ratio": 3.588,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 183012.67,
+            "total_option_pnl_dollars": 4341.4
+          },
+          "10%": {
+            "annualized_total_return_pct": 101.757,
+            "alpha_vs_bh_pct": -6.041,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 2.141,
+            "share_count_growth_pct": -2.43,
+            "call_away_rate_pct": 38.889,
+            "call_away_events": 7,
+            "total_cc_trades": 40,
+            "win_rate_pct": 95.0,
+            "max_drawdown_pct": 28.441,
+            "calmar_ratio": 3.578,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 181986.83,
+            "total_option_pnl_dollars": 3829.37
+          }
+        },
+        "Winning IRA (strict_basis)": {
+          "0%": {
+            "annualized_total_return_pct": 108.44,
+            "alpha_vs_bh_pct": 0.642,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 2.267,
+            "share_count_growth_pct": 0.483,
+            "call_away_rate_pct": 22.222,
+            "call_away_events": 4,
+            "total_cc_trades": 45,
+            "win_rate_pct": 93.33,
+            "max_drawdown_pct": 29.036,
+            "calmar_ratio": 3.735,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 193938.6,
+            "total_option_pnl_dollars": 4053.9
+          },
+          "5%": {
+            "annualized_total_return_pct": 102.998,
+            "alpha_vs_bh_pct": -4.8,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 1.867,
+            "share_count_growth_pct": -1.199,
+            "call_away_rate_pct": 27.778,
+            "call_away_events": 5,
+            "total_cc_trades": 43,
+            "win_rate_pct": 93.02,
+            "max_drawdown_pct": 28.527,
+            "calmar_ratio": 3.611,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 184206.08,
+            "total_option_pnl_dollars": 3338.6
+          },
+          "10%": {
+            "annualized_total_return_pct": 102.294,
+            "alpha_vs_bh_pct": -5.504,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 1.614,
+            "share_count_growth_pct": -1.72,
+            "call_away_rate_pct": 33.333,
+            "call_away_events": 6,
+            "total_cc_trades": 40,
+            "win_rate_pct": 92.5,
+            "max_drawdown_pct": 28.464,
+            "calmar_ratio": 3.594,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 182947.52,
+            "total_option_pnl_dollars": 2885.76
+          }
+        },
+        "Winning Taxable (0% CA)": {
+          "0%": {
+            "annualized_total_return_pct": 110.38,
+            "alpha_vs_bh_pct": 2.582,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": 1.368,
+            "share_count_growth_pct": 1.258,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 70,
+            "win_rate_pct": 74.29,
+            "max_drawdown_pct": 29.041,
+            "calmar_ratio": 3.801,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 639.28,
+            "total_rolls_executed": 18,
+            "total_emergency_btcs": 1,
+            "total_net_pnl_dollars": 197407.66,
+            "total_option_pnl_dollars": 2446.65
+          },
+          "5%": {
+            "annualized_total_return_pct": 102.032,
+            "alpha_vs_bh_pct": -5.766,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": -6.729,
+            "share_count_growth_pct": -1.799,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 66,
+            "win_rate_pct": 69.7,
+            "max_drawdown_pct": 28.934,
+            "calmar_ratio": 3.526,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 13113.93,
+            "total_rolls_executed": 16,
+            "total_emergency_btcs": 3,
+            "total_net_pnl_dollars": 182478.77,
+            "total_option_pnl_dollars": -12034.11
+          },
+          "10%": {
+            "annualized_total_return_pct": 100.788,
+            "alpha_vs_bh_pct": -7.01,
+            "bh_annualized_total_return_pct": 107.798,
+            "option_income_yield_ann_pct": -7.923,
+            "share_count_growth_pct": -2.362,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 66,
+            "win_rate_pct": 68.18,
+            "max_drawdown_pct": 28.968,
+            "calmar_ratio": 3.479,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 14451.53,
+            "total_rolls_executed": 17,
+            "total_emergency_btcs": 3,
+            "total_net_pnl_dollars": 180253.52,
+            "total_option_pnl_dollars": -14170.67
+          }
+        }
+      },
+      "OOS": {
+        "Buy-and-Hold": {
+          "0%": {
+            "annualized_total_return_pct": 6.198,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 25.953,
+            "calmar_ratio": 0.239,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 19215.0,
+            "total_option_pnl_dollars": 0.0
+          },
+          "5%": {
+            "annualized_total_return_pct": 6.198,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 25.953,
+            "calmar_ratio": 0.239,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 19215.0,
+            "total_option_pnl_dollars": 0.0
+          },
+          "10%": {
+            "annualized_total_return_pct": 6.198,
+            "alpha_vs_bh_pct": 0.0,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 0.0,
+            "share_count_growth_pct": 0.0,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 0,
+            "win_rate_pct": 0.0,
+            "max_drawdown_pct": 25.953,
+            "calmar_ratio": 0.239,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_net_pnl_dollars": 19215.0,
+            "total_option_pnl_dollars": 0.0
+          }
+        },
+        "Static 0.30D/35d (IRA)": {
+          "0%": {
+            "annualized_total_return_pct": -3.691,
+            "alpha_vs_bh_pct": -9.889,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 6.194,
+            "share_count_growth_pct": -3.178,
+            "call_away_rate_pct": 29.545,
+            "call_away_events": 14,
+            "total_cc_trades": 292,
+            "win_rate_pct": 92.12,
+            "max_drawdown_pct": 23.043,
+            "calmar_ratio": -0.16,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": -11443.21,
+            "total_option_pnl_dollars": 19202.78
+          },
+          "5%": {
+            "annualized_total_return_pct": -5.111,
+            "alpha_vs_bh_pct": -11.309,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 3.604,
+            "share_count_growth_pct": -3.536,
+            "call_away_rate_pct": 29.545,
+            "call_away_events": 14,
+            "total_cc_trades": 274,
+            "win_rate_pct": 91.61,
+            "max_drawdown_pct": 23.001,
+            "calmar_ratio": -0.222,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": -15844.06,
+            "total_option_pnl_dollars": 11173.59
+          },
+          "10%": {
+            "annualized_total_return_pct": -7.475,
+            "alpha_vs_bh_pct": -13.673,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 2.076,
+            "share_count_growth_pct": -4.261,
+            "call_away_rate_pct": 31.818,
+            "call_away_events": 16,
+            "total_cc_trades": 254,
+            "win_rate_pct": 91.34,
+            "max_drawdown_pct": 23.177,
+            "calmar_ratio": -0.323,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": -23175.18,
+            "total_option_pnl_dollars": 6435.78
+          }
+        },
+        "Winning IRA (low_delta_0.20)": {
+          "0%": {
+            "annualized_total_return_pct": 11.158,
+            "alpha_vs_bh_pct": 4.96,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 6.084,
+            "share_count_growth_pct": 1.337,
+            "call_away_rate_pct": 4.545,
+            "call_away_events": 2,
+            "total_cc_trades": 77,
+            "win_rate_pct": 98.7,
+            "max_drawdown_pct": 25.243,
+            "calmar_ratio": 0.442,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 34590.94,
+            "total_option_pnl_dollars": 18859.89
+          },
+          "5%": {
+            "annualized_total_return_pct": 9.925,
+            "alpha_vs_bh_pct": 3.727,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 5.325,
+            "share_count_growth_pct": 0.898,
+            "call_away_rate_pct": 6.818,
+            "call_away_events": 3,
+            "total_cc_trades": 73,
+            "win_rate_pct": 98.63,
+            "max_drawdown_pct": 24.967,
+            "calmar_ratio": 0.398,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 30768.11,
+            "total_option_pnl_dollars": 16509.84
+          },
+          "10%": {
+            "annualized_total_return_pct": 9.323,
+            "alpha_vs_bh_pct": 3.125,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 4.675,
+            "share_count_growth_pct": 0.745,
+            "call_away_rate_pct": 6.818,
+            "call_away_events": 3,
+            "total_cc_trades": 71,
+            "win_rate_pct": 98.59,
+            "max_drawdown_pct": 24.982,
+            "calmar_ratio": 0.373,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 28901.33,
+            "total_option_pnl_dollars": 14494.05
+          }
+        },
+        "Winning IRA (strict_basis)": {
+          "0%": {
+            "annualized_total_return_pct": 10.816,
+            "alpha_vs_bh_pct": 4.618,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 5.194,
+            "share_count_growth_pct": 1.252,
+            "call_away_rate_pct": 2.273,
+            "call_away_events": 1,
+            "total_cc_trades": 70,
+            "win_rate_pct": 98.57,
+            "max_drawdown_pct": 25.366,
+            "calmar_ratio": 0.426,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 33529.88,
+            "total_option_pnl_dollars": 16102.94
+          },
+          "5%": {
+            "annualized_total_return_pct": 9.625,
+            "alpha_vs_bh_pct": 3.427,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 4.488,
+            "share_count_growth_pct": 0.831,
+            "call_away_rate_pct": 4.545,
+            "call_away_events": 2,
+            "total_cc_trades": 66,
+            "win_rate_pct": 98.48,
+            "max_drawdown_pct": 25.096,
+            "calmar_ratio": 0.384,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 29839.45,
+            "total_option_pnl_dollars": 13914.62
+          },
+          "10%": {
+            "annualized_total_return_pct": 9.226,
+            "alpha_vs_bh_pct": 3.028,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 4.055,
+            "share_count_growth_pct": 0.73,
+            "call_away_rate_pct": 4.545,
+            "call_away_events": 2,
+            "total_cc_trades": 64,
+            "win_rate_pct": 98.44,
+            "max_drawdown_pct": 25.096,
+            "calmar_ratio": 0.368,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 0.0,
+            "total_rolls_executed": 0,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 28601.59,
+            "total_option_pnl_dollars": 12570.65
+          }
+        },
+        "Winning Taxable (0% CA)": {
+          "0%": {
+            "annualized_total_return_pct": 10.447,
+            "alpha_vs_bh_pct": 4.249,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 4.764,
+            "share_count_growth_pct": 1.126,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 87,
+            "win_rate_pct": 83.91,
+            "max_drawdown_pct": 25.392,
+            "calmar_ratio": 0.411,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 73.85,
+            "total_rolls_executed": 14,
+            "total_emergency_btcs": 0,
+            "total_net_pnl_dollars": 32385.83,
+            "total_option_pnl_dollars": 14767.98
+          },
+          "5%": {
+            "annualized_total_return_pct": 7.747,
+            "alpha_vs_bh_pct": 1.549,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 1.894,
+            "share_count_growth_pct": -0.034,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 87,
+            "win_rate_pct": 79.31,
+            "max_drawdown_pct": 25.268,
+            "calmar_ratio": 0.307,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 6226.98,
+            "total_rolls_executed": 16,
+            "total_emergency_btcs": 1,
+            "total_net_pnl_dollars": 24017.89,
+            "total_option_pnl_dollars": 5872.96
+          },
+          "10%": {
+            "annualized_total_return_pct": 8.646,
+            "alpha_vs_bh_pct": 2.448,
+            "bh_annualized_total_return_pct": 6.198,
+            "option_income_yield_ann_pct": 2.775,
+            "share_count_growth_pct": 0.349,
+            "call_away_rate_pct": 0.0,
+            "call_away_events": 0,
+            "total_cc_trades": 81,
+            "win_rate_pct": 82.72,
+            "max_drawdown_pct": 25.217,
+            "calmar_ratio": 0.343,
+            "net_tax_paid_dollars": 0.0,
+            "buyback_drag_dollars": 2683.82,
+            "total_rolls_executed": 11,
+            "total_emergency_btcs": 1,
+            "total_net_pnl_dollars": 26802.76,
+            "total_option_pnl_dollars": 8601.43
+          }
+        }
+      }
+    }
+  },
+  "audit_4_overfitting_and_plateau": {
+    "ira_strict_basis": {
+      "summary": {
+        "broad_pullback": {
+          "IS": {
+            "center_ann_ret": 34.896,
+            "center_alpha": 1.182,
+            "grid_min_ann_ret": 33.417,
+            "grid_max_ann_ret": 34.896,
+            "grid_mean_ann_ret": 33.96,
+            "grid_std_ann_ret": 0.396,
+            "grid_spread_ann_ret": 1.479,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "7/9",
+            "max_call_away_rate_pct": 26.98
+          },
+          "OOS": {
+            "center_ann_ret": 7.525,
+            "center_alpha": -1.398,
+            "grid_min_ann_ret": 6.396,
+            "grid_max_ann_ret": 8.392,
+            "grid_mean_ann_ret": 7.517,
+            "grid_std_ann_ret": 0.711,
+            "grid_spread_ann_ret": 1.996,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "0/9",
+            "max_call_away_rate_pct": 26.693
+          }
+        },
+        "exact_csp": {
+          "IS": {
+            "center_ann_ret": 108.44,
+            "center_alpha": 0.642,
+            "grid_min_ann_ret": 100.742,
+            "grid_max_ann_ret": 110.587,
+            "grid_mean_ann_ret": 106.407,
+            "grid_std_ann_ret": 3.459,
+            "grid_spread_ann_ret": 9.845,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "4/9",
+            "max_call_away_rate_pct": 44.444
+          },
+          "OOS": {
+            "center_ann_ret": 10.816,
+            "center_alpha": 4.618,
+            "grid_min_ann_ret": 9.068,
+            "grid_max_ann_ret": 11.366,
+            "grid_mean_ann_ret": 10.345,
+            "grid_std_ann_ret": 0.699,
+            "grid_spread_ann_ret": 2.298,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "9/9",
+            "max_call_away_rate_pct": 4.545
+          }
+        }
+      },
+      "grid": [
+        {
+          "delta": 0.15,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.724,
+              "alpha": 0.01,
+              "opt_yield": 1.838,
+              "sh_growth": 0.023,
+              "ca_rate": 18.564,
+              "max_dd": 9.353,
+              "calmar": 3.606,
+              "trades": 1127
+            },
+            "OOS": {
+              "ann_ret": 8.392,
+              "alpha": -0.531,
+              "opt_yield": 2.334,
+              "sh_growth": -0.268,
+              "ca_rate": 20.916,
+              "max_dd": 18.651,
+              "calmar": 0.45,
+              "trades": 1347
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 110.335,
+              "alpha": 2.537,
+              "opt_yield": 2.696,
+              "sh_growth": 0.792,
+              "ca_rate": 5.556,
+              "max_dd": 28.941,
+              "calmar": 3.812,
+              "trades": 47
+            },
+            "OOS": {
+              "ann_ret": 9.068,
+              "alpha": 2.87,
+              "opt_yield": 3.449,
+              "sh_growth": 0.688,
+              "ca_rate": 2.273,
+              "max_dd": 25.573,
+              "calmar": 0.355,
+              "trades": 77
+            }
+          }
+        },
+        {
+          "delta": 0.15,
+          "dte": 21,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.017,
+              "alpha": 0.303,
+              "opt_yield": 1.948,
+              "sh_growth": 0.151,
+              "ca_rate": 18.069,
+              "max_dd": 9.374,
+              "calmar": 3.629,
+              "trades": 1129
+            },
+            "OOS": {
+              "ann_ret": 7.262,
+              "alpha": -1.661,
+              "opt_yield": 2.501,
+              "sh_growth": -0.453,
+              "ca_rate": 19.522,
+              "max_dd": 18.645,
+              "calmar": 0.389,
+              "trades": 1277
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 106.081,
+              "alpha": -1.717,
+              "opt_yield": 1.836,
+              "sh_growth": -0.372,
+              "ca_rate": 27.778,
+              "max_dd": 29.009,
+              "calmar": 3.657,
+              "trades": 52
+            },
+            "OOS": {
+              "ann_ret": 9.774,
+              "alpha": 3.576,
+              "opt_yield": 3.988,
+              "sh_growth": 0.966,
+              "ca_rate": 2.273,
+              "max_dd": 25.527,
+              "calmar": 0.383,
+              "trades": 74
+            }
+          }
+        },
+        {
+          "delta": 0.15,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.043,
+              "alpha": 0.329,
+              "opt_yield": 2.125,
+              "sh_growth": 0.23,
+              "ca_rate": 14.604,
+              "max_dd": 9.364,
+              "calmar": 3.635,
+              "trades": 1083
+            },
+            "OOS": {
+              "ann_ret": 6.396,
+              "alpha": -2.527,
+              "opt_yield": 2.501,
+              "sh_growth": -0.772,
+              "ca_rate": 17.131,
+              "max_dd": 18.167,
+              "calmar": 0.352,
+              "trades": 1242
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 104.942,
+              "alpha": -2.856,
+              "opt_yield": 1.983,
+              "sh_growth": -0.528,
+              "ca_rate": 22.222,
+              "max_dd": 28.892,
+              "calmar": 3.632,
+              "trades": 45
+            },
+            "OOS": {
+              "ann_ret": 10.039,
+              "alpha": 3.841,
+              "opt_yield": 4.24,
+              "sh_growth": 1.076,
+              "ca_rate": 0.0,
+              "max_dd": 25.507,
+              "calmar": 0.394,
+              "trades": 70
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.417,
+              "alpha": -0.297,
+              "opt_yield": 2.499,
+              "sh_growth": -0.052,
+              "ca_rate": 25.0,
+              "max_dd": 9.289,
+              "calmar": 3.597,
+              "trades": 1056
+            },
+            "OOS": {
+              "ann_ret": 8.109,
+              "alpha": -0.814,
+              "opt_yield": 2.984,
+              "sh_growth": -0.342,
+              "ca_rate": 25.1,
+              "max_dd": 18.564,
+              "calmar": 0.437,
+              "trades": 1237
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 110.162,
+              "alpha": 2.364,
+              "opt_yield": 3.389,
+              "sh_growth": 0.694,
+              "ca_rate": 11.111,
+              "max_dd": 28.856,
+              "calmar": 3.818,
+              "trades": 46
+            },
+            "OOS": {
+              "ann_ret": 9.866,
+              "alpha": 3.668,
+              "opt_yield": 4.375,
+              "sh_growth": 0.907,
+              "ca_rate": 2.273,
+              "max_dd": 25.478,
+              "calmar": 0.387,
+              "trades": 71
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 21,
+          "is_center": true,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.896,
+              "alpha": 1.182,
+              "opt_yield": 2.711,
+              "sh_growth": 0.586,
+              "ca_rate": 20.05,
+              "max_dd": 9.285,
+              "calmar": 3.758,
+              "trades": 1071
+            },
+            "OOS": {
+              "ann_ret": 7.525,
+              "alpha": -1.398,
+              "opt_yield": 3.334,
+              "sh_growth": -0.33,
+              "ca_rate": 21.116,
+              "max_dd": 18.59,
+              "calmar": 0.405,
+              "trades": 1233
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 108.44,
+              "alpha": 0.642,
+              "opt_yield": 2.267,
+              "sh_growth": 0.483,
+              "ca_rate": 22.222,
+              "max_dd": 29.036,
+              "calmar": 3.735,
+              "trades": 45
+            },
+            "OOS": {
+              "ann_ret": 10.816,
+              "alpha": 4.618,
+              "opt_yield": 5.194,
+              "sh_growth": 1.252,
+              "ca_rate": 2.273,
+              "max_dd": 25.366,
+              "calmar": 0.426,
+              "trades": 70
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.114,
+              "alpha": 0.4,
+              "opt_yield": 2.929,
+              "sh_growth": -0.005,
+              "ca_rate": 20.792,
+              "max_dd": 9.225,
+              "calmar": 3.698,
+              "trades": 1026
+            },
+            "OOS": {
+              "ann_ret": 6.63,
+              "alpha": -2.293,
+              "opt_yield": 3.363,
+              "sh_growth": -0.701,
+              "ca_rate": 20.717,
+              "max_dd": 18.147,
+              "calmar": 0.365,
+              "trades": 1162
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 104.033,
+              "alpha": -3.765,
+              "opt_yield": 2.973,
+              "sh_growth": -1.064,
+              "ca_rate": 38.889,
+              "max_dd": 28.598,
+              "calmar": 3.638,
+              "trades": 42
+            },
+            "OOS": {
+              "ann_ret": 10.25,
+              "alpha": 4.052,
+              "opt_yield": 5.171,
+              "sh_growth": 1.035,
+              "ca_rate": 2.273,
+              "max_dd": 25.083,
+              "calmar": 0.409,
+              "trades": 67
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.584,
+              "alpha": -0.13,
+              "opt_yield": 3.062,
+              "sh_growth": 0.008,
+              "ca_rate": 26.98,
+              "max_dd": 9.237,
+              "calmar": 3.636,
+              "trades": 1031
+            },
+            "OOS": {
+              "ann_ret": 8.345,
+              "alpha": -0.578,
+              "opt_yield": 3.822,
+              "sh_growth": -0.209,
+              "ca_rate": 26.693,
+              "max_dd": 18.572,
+              "calmar": 0.449,
+              "trades": 1206
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 110.587,
+              "alpha": 2.789,
+              "opt_yield": 4.33,
+              "sh_growth": 0.905,
+              "ca_rate": 16.667,
+              "max_dd": 28.683,
+              "calmar": 3.855,
+              "trades": 46
+            },
+            "OOS": {
+              "ann_ret": 11.165,
+              "alpha": 4.967,
+              "opt_yield": 5.849,
+              "sh_growth": 1.235,
+              "ca_rate": 2.273,
+              "max_dd": 25.262,
+              "calmar": 0.442,
+              "trades": 69
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 21,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.979,
+              "alpha": 0.265,
+              "opt_yield": 3.36,
+              "sh_growth": 0.148,
+              "ca_rate": 25.248,
+              "max_dd": 9.158,
+              "calmar": 3.71,
+              "trades": 982
+            },
+            "OOS": {
+              "ann_ret": 8.059,
+              "alpha": -0.864,
+              "opt_yield": 4.23,
+              "sh_growth": -0.276,
+              "ca_rate": 23.506,
+              "max_dd": 18.504,
+              "calmar": 0.436,
+              "trades": 1196
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 102.337,
+              "alpha": -5.461,
+              "opt_yield": 2.733,
+              "sh_growth": -1.854,
+              "ca_rate": 33.333,
+              "max_dd": 28.185,
+              "calmar": 3.631,
+              "trades": 42
+            },
+            "OOS": {
+              "ann_ret": 10.759,
+              "alpha": 4.561,
+              "opt_yield": 5.94,
+              "sh_growth": 1.101,
+              "ca_rate": 4.545,
+              "max_dd": 24.955,
+              "calmar": 0.431,
+              "trades": 66
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.869,
+              "alpha": 0.155,
+              "opt_yield": 3.666,
+              "sh_growth": -0.154,
+              "ca_rate": 24.01,
+              "max_dd": 9.143,
+              "calmar": 3.704,
+              "trades": 977
+            },
+            "OOS": {
+              "ann_ret": 6.931,
+              "alpha": -1.992,
+              "opt_yield": 4.391,
+              "sh_growth": -0.589,
+              "ca_rate": 22.311,
+              "max_dd": 18.081,
+              "calmar": 0.383,
+              "trades": 1127
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 100.742,
+              "alpha": -7.056,
+              "opt_yield": 3.312,
+              "sh_growth": -2.6,
+              "ca_rate": 44.444,
+              "max_dd": 28.197,
+              "calmar": 3.573,
+              "trades": 39
+            },
+            "OOS": {
+              "ann_ret": 11.366,
+              "alpha": 5.168,
+              "opt_yield": 6.472,
+              "sh_growth": 1.326,
+              "ca_rate": 2.273,
+              "max_dd": 24.912,
+              "calmar": 0.456,
+              "trades": 67
+            }
+          }
+        }
+      ]
+    },
+    "ira_winning_low_delta": {
+      "summary": {
+        "broad_pullback": {
+          "IS": {
+            "center_ann_ret": 34.998,
+            "center_alpha": 1.284,
+            "grid_min_ann_ret": 33.34,
+            "grid_max_ann_ret": 34.998,
+            "grid_mean_ann_ret": 34.012,
+            "grid_std_ann_ret": 0.469,
+            "grid_spread_ann_ret": 1.658,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "6/9",
+            "max_call_away_rate_pct": 28.218
+          },
+          "OOS": {
+            "center_ann_ret": 7.21,
+            "center_alpha": -1.713,
+            "grid_min_ann_ret": 6.055,
+            "grid_max_ann_ret": 7.927,
+            "grid_mean_ann_ret": 7.043,
+            "grid_std_ann_ret": 0.665,
+            "grid_spread_ann_ret": 1.872,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "0/9",
+            "max_call_away_rate_pct": 31.474
+          }
+        },
+        "exact_csp": {
+          "IS": {
+            "center_ann_ret": 107.703,
+            "center_alpha": -0.095,
+            "grid_min_ann_ret": 100.813,
+            "grid_max_ann_ret": 107.703,
+            "grid_mean_ann_ret": 105.168,
+            "grid_std_ann_ret": 2.051,
+            "grid_spread_ann_ret": 6.89,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "0/9",
+            "max_call_away_rate_pct": 50.0
+          },
+          "OOS": {
+            "center_ann_ret": 11.158,
+            "center_alpha": 4.96,
+            "grid_min_ann_ret": 9.653,
+            "grid_max_ann_ret": 11.668,
+            "grid_mean_ann_ret": 10.715,
+            "grid_std_ann_ret": 0.665,
+            "grid_spread_ann_ret": 2.015,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "9/9",
+            "max_call_away_rate_pct": 4.545
+          }
+        }
+      },
+      "grid": [
+        {
+          "delta": 0.15,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.711,
+              "alpha": -0.003,
+              "opt_yield": 1.956,
+              "sh_growth": 0.067,
+              "ca_rate": 19.554,
+              "max_dd": 9.349,
+              "calmar": 3.606,
+              "trades": 1178
+            },
+            "OOS": {
+              "ann_ret": 7.927,
+              "alpha": -0.996,
+              "opt_yield": 2.54,
+              "sh_growth": -0.446,
+              "ca_rate": 24.9,
+              "max_dd": 18.635,
+              "calmar": 0.425,
+              "trades": 1452
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 107.102,
+              "alpha": -0.696,
+              "opt_yield": 2.641,
+              "sh_growth": -0.198,
+              "ca_rate": 22.222,
+              "max_dd": 28.595,
+              "calmar": 3.746,
+              "trades": 48
+            },
+            "OOS": {
+              "ann_ret": 9.653,
+              "alpha": 3.455,
+              "opt_yield": 4.197,
+              "sh_growth": 0.881,
+              "ca_rate": 4.545,
+              "max_dd": 25.518,
+              "calmar": 0.378,
+              "trades": 90
+            }
+          }
+        },
+        {
+          "delta": 0.15,
+          "dte": 21,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.072,
+              "alpha": 0.358,
+              "opt_yield": 2.077,
+              "sh_growth": 0.188,
+              "ca_rate": 18.812,
+              "max_dd": 9.36,
+              "calmar": 3.64,
+              "trades": 1181
+            },
+            "OOS": {
+              "ann_ret": 6.985,
+              "alpha": -1.938,
+              "opt_yield": 2.69,
+              "sh_growth": -0.595,
+              "ca_rate": 22.709,
+              "max_dd": 18.642,
+              "calmar": 0.375,
+              "trades": 1352
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 105.765,
+              "alpha": -2.033,
+              "opt_yield": 2.291,
+              "sh_growth": -1.227,
+              "ca_rate": 38.889,
+              "max_dd": 29.025,
+              "calmar": 3.644,
+              "trades": 50
+            },
+            "OOS": {
+              "ann_ret": 9.84,
+              "alpha": 3.642,
+              "opt_yield": 4.49,
+              "sh_growth": 0.987,
+              "ca_rate": 4.545,
+              "max_dd": 25.437,
+              "calmar": 0.387,
+              "trades": 81
+            }
+          }
+        },
+        {
+          "delta": 0.15,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.119,
+              "alpha": 0.405,
+              "opt_yield": 2.22,
+              "sh_growth": 0.283,
+              "ca_rate": 15.099,
+              "max_dd": 9.352,
+              "calmar": 3.648,
+              "trades": 1121
+            },
+            "OOS": {
+              "ann_ret": 6.055,
+              "alpha": -2.868,
+              "opt_yield": 2.611,
+              "sh_growth": -0.916,
+              "ca_rate": 19.721,
+              "max_dd": 18.156,
+              "calmar": 0.333,
+              "trades": 1295
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 104.709,
+              "alpha": -3.089,
+              "opt_yield": 2.222,
+              "sh_growth": -0.907,
+              "ca_rate": 27.778,
+              "max_dd": 28.886,
+              "calmar": 3.625,
+              "trades": 44
+            },
+            "OOS": {
+              "ann_ret": 10.362,
+              "alpha": 4.164,
+              "opt_yield": 4.594,
+              "sh_growth": 1.261,
+              "ca_rate": 2.273,
+              "max_dd": 25.469,
+              "calmar": 0.407,
+              "trades": 76
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.34,
+              "alpha": -0.374,
+              "opt_yield": 2.694,
+              "sh_growth": 0.009,
+              "ca_rate": 26.733,
+              "max_dd": 9.284,
+              "calmar": 3.591,
+              "trades": 1112
+            },
+            "OOS": {
+              "ann_ret": 7.531,
+              "alpha": -1.392,
+              "opt_yield": 3.289,
+              "sh_growth": -0.573,
+              "ca_rate": 29.88,
+              "max_dd": 18.544,
+              "calmar": 0.406,
+              "trades": 1331
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 104.205,
+              "alpha": -3.593,
+              "opt_yield": 3.283,
+              "sh_growth": -0.87,
+              "ca_rate": 33.333,
+              "max_dd": 28.488,
+              "calmar": 3.658,
+              "trades": 45
+            },
+            "OOS": {
+              "ann_ret": 10.388,
+              "alpha": 4.19,
+              "opt_yield": 5.456,
+              "sh_growth": 1.025,
+              "ca_rate": 4.545,
+              "max_dd": 25.353,
+              "calmar": 0.41,
+              "trades": 81
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 21,
+          "is_center": true,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.998,
+              "alpha": 1.284,
+              "opt_yield": 2.914,
+              "sh_growth": 0.669,
+              "ca_rate": 20.792,
+              "max_dd": 9.256,
+              "calmar": 3.781,
+              "trades": 1123
+            },
+            "OOS": {
+              "ann_ret": 7.21,
+              "alpha": -1.713,
+              "opt_yield": 3.62,
+              "sh_growth": -0.475,
+              "ca_rate": 25.1,
+              "max_dd": 18.571,
+              "calmar": 0.388,
+              "trades": 1286
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 107.703,
+              "alpha": -0.095,
+              "opt_yield": 2.79,
+              "sh_growth": -0.44,
+              "ca_rate": 33.333,
+              "max_dd": 29.028,
+              "calmar": 3.71,
+              "trades": 42
+            },
+            "OOS": {
+              "ann_ret": 11.158,
+              "alpha": 4.96,
+              "opt_yield": 6.084,
+              "sh_growth": 1.337,
+              "ca_rate": 4.545,
+              "max_dd": 25.243,
+              "calmar": 0.442,
+              "trades": 77
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.214,
+              "alpha": 0.5,
+              "opt_yield": 3.083,
+              "sh_growth": 0.077,
+              "ca_rate": 21.287,
+              "max_dd": 9.202,
+              "calmar": 3.718,
+              "trades": 1060
+            },
+            "OOS": {
+              "ann_ret": 6.139,
+              "alpha": -2.784,
+              "opt_yield": 3.539,
+              "sh_growth": -0.918,
+              "ca_rate": 23.904,
+              "max_dd": 18.122,
+              "calmar": 0.339,
+              "trades": 1207
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 104.062,
+              "alpha": -3.736,
+              "opt_yield": 3.44,
+              "sh_growth": -1.407,
+              "ca_rate": 44.444,
+              "max_dd": 28.629,
+              "calmar": 3.635,
+              "trades": 41
+            },
+            "OOS": {
+              "ann_ret": 10.72,
+              "alpha": 4.522,
+              "opt_yield": 5.83,
+              "sh_growth": 1.252,
+              "ca_rate": 4.545,
+              "max_dd": 25.011,
+              "calmar": 0.429,
+              "trades": 73
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.477,
+              "alpha": -0.237,
+              "opt_yield": 3.164,
+              "sh_growth": 0.05,
+              "ca_rate": 28.218,
+              "max_dd": 9.242,
+              "calmar": 3.622,
+              "trades": 1085
+            },
+            "OOS": {
+              "ann_ret": 7.671,
+              "alpha": -1.252,
+              "opt_yield": 4.02,
+              "sh_growth": -0.463,
+              "ca_rate": 31.474,
+              "max_dd": 18.559,
+              "calmar": 0.413,
+              "trades": 1310
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 104.604,
+              "alpha": -3.194,
+              "opt_yield": 3.598,
+              "sh_growth": -0.669,
+              "ca_rate": 33.333,
+              "max_dd": 28.441,
+              "calmar": 3.678,
+              "trades": 45
+            },
+            "OOS": {
+              "ann_ret": 11.255,
+              "alpha": 5.057,
+              "opt_yield": 6.436,
+              "sh_growth": 1.232,
+              "ca_rate": 4.545,
+              "max_dd": 25.137,
+              "calmar": 0.448,
+              "trades": 80
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 21,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.322,
+              "alpha": 0.608,
+              "opt_yield": 3.453,
+              "sh_growth": 0.371,
+              "ca_rate": 24.505,
+              "max_dd": 9.155,
+              "calmar": 3.749,
+              "trades": 1035
+            },
+            "OOS": {
+              "ann_ret": 7.533,
+              "alpha": -1.39,
+              "opt_yield": 4.379,
+              "sh_growth": -0.483,
+              "ca_rate": 27.291,
+              "max_dd": 18.49,
+              "calmar": 0.407,
+              "trades": 1254
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 107.552,
+              "alpha": -0.246,
+              "opt_yield": 3.102,
+              "sh_growth": -0.524,
+              "ca_rate": 33.333,
+              "max_dd": 28.791,
+              "calmar": 3.736,
+              "trades": 42
+            },
+            "OOS": {
+              "ann_ret": 11.668,
+              "alpha": 5.47,
+              "opt_yield": 6.763,
+              "sh_growth": 1.444,
+              "ca_rate": 4.545,
+              "max_dd": 25.144,
+              "calmar": 0.464,
+              "trades": 77
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 33.858,
+              "alpha": 0.144,
+              "opt_yield": 3.683,
+              "sh_growth": -0.124,
+              "ca_rate": 24.505,
+              "max_dd": 9.128,
+              "calmar": 3.709,
+              "trades": 1013
+            },
+            "OOS": {
+              "ann_ret": 6.336,
+              "alpha": -2.587,
+              "opt_yield": 4.398,
+              "sh_growth": -0.894,
+              "ca_rate": 25.1,
+              "max_dd": 18.027,
+              "calmar": 0.351,
+              "trades": 1180
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 100.813,
+              "alpha": -6.985,
+              "opt_yield": 3.406,
+              "sh_growth": -2.882,
+              "ca_rate": 50.0,
+              "max_dd": 28.257,
+              "calmar": 3.568,
+              "trades": 38
+            },
+            "OOS": {
+              "ann_ret": 11.394,
+              "alpha": 5.196,
+              "opt_yield": 6.542,
+              "sh_growth": 1.427,
+              "ca_rate": 4.545,
+              "max_dd": 24.878,
+              "calmar": 0.458,
+              "trades": 73
+            }
+          }
+        }
+      ]
+    },
+    "taxable_winning": {
+      "summary": {
+        "broad_pullback": {
+          "IS": {
+            "center_ann_ret": 35.284,
+            "center_alpha": 1.57,
+            "grid_min_ann_ret": 34.017,
+            "grid_max_ann_ret": 35.284,
+            "grid_mean_ann_ret": 34.488,
+            "grid_std_ann_ret": 0.348,
+            "grid_spread_ann_ret": 1.267,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "9/9",
+            "max_call_away_rate_pct": 0.0
+          },
+          "OOS": {
+            "center_ann_ret": 7.827,
+            "center_alpha": -1.096,
+            "grid_min_ann_ret": 4.316,
+            "grid_max_ann_ret": 7.827,
+            "grid_mean_ann_ret": 6.033,
+            "grid_std_ann_ret": 1.238,
+            "grid_spread_ann_ret": 3.511,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "0/9",
+            "max_call_away_rate_pct": 0.0
+          }
+        },
+        "exact_csp": {
+          "IS": {
+            "center_ann_ret": 110.38,
+            "center_alpha": 2.582,
+            "grid_min_ann_ret": 102.367,
+            "grid_max_ann_ret": 112.365,
+            "grid_mean_ann_ret": 107.716,
+            "grid_std_ann_ret": 3.387,
+            "grid_spread_ann_ret": 9.998,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "4/9",
+            "max_call_away_rate_pct": 0.0
+          },
+          "OOS": {
+            "center_ann_ret": 10.447,
+            "center_alpha": 4.249,
+            "grid_min_ann_ret": 8.551,
+            "grid_max_ann_ret": 10.809,
+            "grid_mean_ann_ret": 9.623,
+            "grid_std_ann_ret": 0.669,
+            "grid_spread_ann_ret": 2.258,
+            "beat_static_030_count": "9/9",
+            "positive_alpha_count": "9/9",
+            "max_call_away_rate_pct": 0.0
+          }
+        }
+      },
+      "grid": [
+        {
+          "delta": 0.15,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.775,
+              "alpha": 1.061,
+              "opt_yield": 0.725,
+              "sh_growth": 0.405,
+              "ca_rate": 0.0,
+              "max_dd": 9.437,
+              "calmar": 3.685,
+              "trades": 1821
+            },
+            "OOS": {
+              "ann_ret": 7.328,
+              "alpha": -1.595,
+              "opt_yield": -1.476,
+              "sh_growth": -0.76,
+              "ca_rate": 0.0,
+              "max_dd": 18.699,
+              "calmar": 0.392,
+              "trades": 2251
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 110.612,
+              "alpha": 2.814,
+              "opt_yield": 1.95,
+              "sh_growth": 1.16,
+              "ca_rate": 0.0,
+              "max_dd": 29.125,
+              "calmar": 3.798,
+              "trades": 62
+            },
+            "OOS": {
+              "ann_ret": 8.551,
+              "alpha": 2.353,
+              "opt_yield": 2.748,
+              "sh_growth": 0.632,
+              "ca_rate": 0.0,
+              "max_dd": 25.693,
+              "calmar": 0.333,
+              "trades": 95
+            }
+          }
+        },
+        {
+          "delta": 0.15,
+          "dte": 21,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.446,
+              "alpha": 0.732,
+              "opt_yield": 0.377,
+              "sh_growth": 0.206,
+              "ca_rate": 0.0,
+              "max_dd": 9.419,
+              "calmar": 3.657,
+              "trades": 1651
+            },
+            "OOS": {
+              "ann_ret": 4.47,
+              "alpha": -4.453,
+              "opt_yield": -4.381,
+              "sh_growth": -1.173,
+              "ca_rate": 0.0,
+              "max_dd": 18.598,
+              "calmar": 0.24,
+              "trades": 1976
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 105.914,
+              "alpha": -1.884,
+              "opt_yield": -2.833,
+              "sh_growth": -0.588,
+              "ca_rate": 0.0,
+              "max_dd": 29.225,
+              "calmar": 3.624,
+              "trades": 74
+            },
+            "OOS": {
+              "ann_ret": 9.335,
+              "alpha": 3.137,
+              "opt_yield": 3.535,
+              "sh_growth": 0.848,
+              "ca_rate": 0.0,
+              "max_dd": 25.65,
+              "calmar": 0.364,
+              "trades": 84
+            }
+          }
+        },
+        {
+          "delta": 0.15,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.237,
+              "alpha": 0.523,
+              "opt_yield": 0.15,
+              "sh_growth": 0.213,
+              "ca_rate": 0.0,
+              "max_dd": 9.431,
+              "calmar": 3.63,
+              "trades": 1483
+            },
+            "OOS": {
+              "ann_ret": 4.316,
+              "alpha": -4.607,
+              "opt_yield": -4.547,
+              "sh_growth": -1.378,
+              "ca_rate": 0.0,
+              "max_dd": 18.562,
+              "calmar": 0.233,
+              "trades": 1842
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 106.844,
+              "alpha": -0.954,
+              "opt_yield": -1.889,
+              "sh_growth": 0.127,
+              "ca_rate": 0.0,
+              "max_dd": 29.177,
+              "calmar": 3.662,
+              "trades": 69
+            },
+            "OOS": {
+              "ann_ret": 9.85,
+              "alpha": 3.652,
+              "opt_yield": 4.055,
+              "sh_growth": 0.854,
+              "ca_rate": 0.0,
+              "max_dd": 25.521,
+              "calmar": 0.386,
+              "trades": 77
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.334,
+              "alpha": 0.62,
+              "opt_yield": 0.186,
+              "sh_growth": 0.196,
+              "ca_rate": 0.0,
+              "max_dd": 9.407,
+              "calmar": 3.65,
+              "trades": 1947
+            },
+            "OOS": {
+              "ann_ret": 7.589,
+              "alpha": -1.334,
+              "opt_yield": -1.191,
+              "sh_growth": -0.743,
+              "ca_rate": 0.0,
+              "max_dd": 18.741,
+              "calmar": 0.405,
+              "trades": 2340
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 111.438,
+              "alpha": 3.64,
+              "opt_yield": 2.637,
+              "sh_growth": 1.465,
+              "ca_rate": 0.0,
+              "max_dd": 29.158,
+              "calmar": 3.822,
+              "trades": 64
+            },
+            "OOS": {
+              "ann_ret": 9.819,
+              "alpha": 3.621,
+              "opt_yield": 4.117,
+              "sh_growth": 0.916,
+              "ca_rate": 0.0,
+              "max_dd": 25.5,
+              "calmar": 0.385,
+              "trades": 99
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 21,
+          "is_center": true,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 35.284,
+              "alpha": 1.57,
+              "opt_yield": 1.075,
+              "sh_growth": 0.65,
+              "ca_rate": 0.0,
+              "max_dd": 9.268,
+              "calmar": 3.807,
+              "trades": 1763
+            },
+            "OOS": {
+              "ann_ret": 7.827,
+              "alpha": -1.096,
+              "opt_yield": -0.953,
+              "sh_growth": -0.559,
+              "ca_rate": 0.0,
+              "max_dd": 18.646,
+              "calmar": 0.42,
+              "trades": 2091
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 110.38,
+              "alpha": 2.582,
+              "opt_yield": 1.368,
+              "sh_growth": 1.258,
+              "ca_rate": 0.0,
+              "max_dd": 29.041,
+              "calmar": 3.801,
+              "trades": 70
+            },
+            "OOS": {
+              "ann_ret": 10.447,
+              "alpha": 4.249,
+              "opt_yield": 4.764,
+              "sh_growth": 1.126,
+              "ca_rate": 0.0,
+              "max_dd": 25.392,
+              "calmar": 0.411,
+              "trades": 87
+            }
+          }
+        },
+        {
+          "delta": 0.2,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.56,
+              "alpha": 0.846,
+              "opt_yield": 0.325,
+              "sh_growth": 0.3,
+              "ca_rate": 0.0,
+              "max_dd": 9.271,
+              "calmar": 3.728,
+              "trades": 1614
+            },
+            "OOS": {
+              "ann_ret": 5.316,
+              "alpha": -3.607,
+              "opt_yield": -3.544,
+              "sh_growth": -1.173,
+              "ca_rate": 0.0,
+              "max_dd": 18.569,
+              "calmar": 0.286,
+              "trades": 1940
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 105.817,
+              "alpha": -1.981,
+              "opt_yield": -3.117,
+              "sh_growth": -0.949,
+              "ca_rate": 0.0,
+              "max_dd": 28.911,
+              "calmar": 3.66,
+              "trades": 76
+            },
+            "OOS": {
+              "ann_ret": 8.885,
+              "alpha": 2.687,
+              "opt_yield": 3.093,
+              "sh_growth": 0.328,
+              "ca_rate": 0.0,
+              "max_dd": 25.289,
+              "calmar": 0.351,
+              "trades": 88
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 14,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.487,
+              "alpha": 0.773,
+              "opt_yield": 0.222,
+              "sh_growth": 0.259,
+              "ca_rate": 0.0,
+              "max_dd": 9.269,
+              "calmar": 3.721,
+              "trades": 2082
+            },
+            "OOS": {
+              "ann_ret": 5.665,
+              "alpha": -3.258,
+              "opt_yield": -3.107,
+              "sh_growth": -0.982,
+              "ca_rate": 0.0,
+              "max_dd": 18.607,
+              "calmar": 0.304,
+              "trades": 2430
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 112.365,
+              "alpha": 4.567,
+              "opt_yield": 3.324,
+              "sh_growth": 1.93,
+              "ca_rate": 0.0,
+              "max_dd": 28.971,
+              "calmar": 3.878,
+              "trades": 67
+            },
+            "OOS": {
+              "ann_ret": 10.809,
+              "alpha": 4.611,
+              "opt_yield": 5.252,
+              "sh_growth": 1.211,
+              "ca_rate": 0.0,
+              "max_dd": 25.272,
+              "calmar": 0.428,
+              "trades": 101
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 21,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.017,
+              "alpha": 0.303,
+              "opt_yield": -0.271,
+              "sh_growth": 0.19,
+              "ca_rate": 0.0,
+              "max_dd": 9.184,
+              "calmar": 3.704,
+              "trades": 1892
+            },
+            "OOS": {
+              "ann_ret": 6.336,
+              "alpha": -2.587,
+              "opt_yield": -2.464,
+              "sh_growth": -0.881,
+              "ca_rate": 0.0,
+              "max_dd": 18.549,
+              "calmar": 0.342,
+              "trades": 2237
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 102.367,
+              "alpha": -5.431,
+              "opt_yield": -6.675,
+              "sh_growth": -1.914,
+              "ca_rate": 0.0,
+              "max_dd": 28.972,
+              "calmar": 3.533,
+              "trades": 80
+            },
+            "OOS": {
+              "ann_ret": 9.351,
+              "alpha": 3.153,
+              "opt_yield": 3.644,
+              "sh_growth": 0.432,
+              "ca_rate": 0.0,
+              "max_dd": 25.138,
+              "calmar": 0.372,
+              "trades": 99
+            }
+          }
+        },
+        {
+          "delta": 0.25,
+          "dte": 28,
+          "is_center": false,
+          "broad_pullback": {
+            "IS": {
+              "ann_ret": 34.252,
+              "alpha": 0.538,
+              "opt_yield": -0.097,
+              "sh_growth": 0.237,
+              "ca_rate": 0.0,
+              "max_dd": 9.171,
+              "calmar": 3.735,
+              "trades": 1750
+            },
+            "OOS": {
+              "ann_ret": 5.45,
+              "alpha": -3.473,
+              "opt_yield": -3.386,
+              "sh_growth": -1.07,
+              "ca_rate": 0.0,
+              "max_dd": 18.535,
+              "calmar": 0.294,
+              "trades": 2048
+            }
+          },
+          "exact_csp": {
+            "IS": {
+              "ann_ret": 103.709,
+              "alpha": -4.089,
+              "opt_yield": -5.433,
+              "sh_growth": -1.732,
+              "ca_rate": 0.0,
+              "max_dd": 28.996,
+              "calmar": 3.577,
+              "trades": 79
+            },
+            "OOS": {
+              "ann_ret": 9.56,
+              "alpha": 3.362,
+              "opt_yield": 3.856,
+              "sh_growth": 0.451,
+              "ca_rate": 0.0,
+              "max_dd": 25.141,
+              "calmar": 0.38,
+              "trades": 94
+            }
+          }
+        }
+      ]
+    }
+  }
+}

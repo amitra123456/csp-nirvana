@@ -1,0 +1,2133 @@
+{
+  "audit_timestamp": "2026-12-01T13:38:59.797647",
+  "overall_audit_status": "PASS",
+  "data_integrity": {
+    "pass": true,
+    "csv_file_count": 160,
+    "tickers_loaded": 160,
+    "date_count": 501,
+    "date_range": [
+      "2024-12-02",
+      "2026-12-01"
+    ],
+    "is_window": [
+      "2024-12-02",
+      "2025-11-30"
+    ],
+    "oos_window": [
+      "2025-12-01",
+      "2026-12-01"
+    ],
+    "is_oos_strictly_disjoint": true,
+    "sample_csv_columns": {
+      "AAPL": [
+        "symbol",
+        "timestamp",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "trade_count",
+        "Vwap"
+      ],
+      "ABBV": [
+        "symbol",
+        "timestamp",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "trade_count",
+        "Vwap"
+      ],
+      "ABNB": [
+        "symbol",
+        "timestamp",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "trade_count",
+        "Vwap"
+      ],
+      "ABT": [
+        "symbol",
+        "timestamp",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "trade_count",
+        "Vwap"
+      ],
+      "ADBE": [
+        "symbol",
+        "timestamp",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "trade_count",
+        "Vwap"
+      ]
+    }
+  },
+  "empirical_causality": {
+    "pass": true,
+    "cutoff_date": "2025-07-15",
+    "tickers_in_truncated": 160,
+    "dropped_short_history_tickers": [],
+    "max_close_diff": 0.0,
+    "max_put_iv_diff": 0.0,
+    "max_call_iv_diff": 0.0,
+    "signal_mismatch_days": 0,
+    "sim_full_trades": 352,
+    "sim_trunc_trades": 352,
+    "sim_full_pnl": 76546.76,
+    "sim_trunc_pnl": 76546.76,
+    "pnl_exact_match": true
+  },
+  "rule_compliance": {
+    "all_pass": true,
+    "total_second_concurrent_entries_verified": 1630,
+    "runs": [
+      {
+        "label": "Baseline_TP50_2rSameK_Cash_IS",
+        "pass": true,
+        "trade_count": 475,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 94,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "Baseline_TP50_2rSameK_Cash_OOS",
+        "pass": true,
+        "trade_count": 754,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 210,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "Winner_Hybrid40_60_Wheel1r2OTM_IS",
+        "pass": true,
+        "trade_count": 471,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 108,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "Winner_Hybrid40_60_Wheel1r2OTM_OOS",
+        "pass": true,
+        "trade_count": 716,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 223,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "Neighbor_Hybrid50_70_Wheel1r2OTM_IS",
+        "pass": true,
+        "trade_count": 458,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 104,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "Neighbor_Hybrid50_70_Wheel1r2OTM_OOS",
+        "pass": true,
+        "trade_count": 709,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 228,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "CashRunnerUp_Hybrid50_70_Roll1x2OTM_IS",
+        "pass": true,
+        "trade_count": 501,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 102,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "CashRunnerUp_Hybrid50_70_Roll1x2OTM_OOS",
+        "pass": true,
+        "trade_count": 803,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 234,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "CashAllWeather_Hybrid40_60_Roll1x2OTM_IS",
+        "pass": true,
+        "trade_count": 510,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 104,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      },
+      {
+        "label": "CashAllWeather_Hybrid40_60_Roll1x2OTM_OOS",
+        "pass": true,
+        "trade_count": 798,
+        "max_concurrent_per_ticker": 2,
+        "second_concurrent_trades_verified": 223,
+        "reentry_violations": 0,
+        "violation_count": 0,
+        "violations_sample": []
+      }
+    ]
+  },
+  "slippage_stress_test": {
+    "pass_summary": {
+      "0pct": {
+        "winner_beats_baseline_is": true,
+        "winner_beats_baseline_oos": true,
+        "winner_is_delta_pp": 19.441,
+        "winner_oos_delta_pp": 6.666,
+        "cash_runnerup_beats_baseline_is": true,
+        "cash_runnerup_beats_baseline_oos": true
+      },
+      "5pct": {
+        "winner_beats_baseline_is": true,
+        "winner_beats_baseline_oos": true,
+        "winner_is_delta_pp": 19.062,
+        "winner_oos_delta_pp": 7.67,
+        "cash_runnerup_beats_baseline_is": true,
+        "cash_runnerup_beats_baseline_oos": false
+      },
+      "10pct": {
+        "winner_beats_baseline_is": true,
+        "winner_beats_baseline_oos": true,
+        "winner_is_delta_pp": 15.034,
+        "winner_oos_delta_pp": 10.692,
+        "cash_runnerup_beats_baseline_is": true,
+        "cash_runnerup_beats_baseline_oos": true
+      }
+    },
+    "rulebooks": {
+      "Baseline_TP50_2rSameK_Cash": {
+        "label": "Baseline (50% TP, 2r Same-K, Cash-Settle)",
+        "by_slippage": {
+          "0pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 9.186,
+              "total_net_pnl_dollars": 27782.68,
+              "avg_daily_deployed_collateral": 304113.65,
+              "peak_daily_deployed_collateral": 1928850.0,
+              "trade_count": 475,
+              "win_rate_pct": 93.05,
+              "avg_days_held": 11.33,
+              "avg_ann_roc_per_trade_pct": 94.72,
+              "max_drawdown_dollars": 106601.24,
+              "max_drawdown_pct_of_peak_collateral": 5.527,
+              "worst_single_trade_loss_dollars": -18599.85,
+              "calmar_ratio": 1.662,
+              "sharpe_ratio": 0.313
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 4.772,
+              "total_net_pnl_dollars": 37756.26,
+              "avg_daily_deployed_collateral": 791280.95,
+              "peak_daily_deployed_collateral": 1889550.0,
+              "trade_count": 754,
+              "win_rate_pct": 91.38,
+              "avg_days_held": 14.68,
+              "avg_ann_roc_per_trade_pct": 76.02,
+              "max_drawdown_dollars": 206343.76,
+              "max_drawdown_pct_of_peak_collateral": 10.92,
+              "worst_single_trade_loss_dollars": -22409.34,
+              "calmar_ratio": 0.437,
+              "sharpe_ratio": 0.162
+            }
+          },
+          "5pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": 4.5,
+              "total_net_pnl_dollars": 14426.83,
+              "avg_daily_deployed_collateral": 322334.34,
+              "peak_daily_deployed_collateral": 2011150.0,
+              "trade_count": 444,
+              "win_rate_pct": 91.44,
+              "avg_days_held": 12.73,
+              "avg_ann_roc_per_trade_pct": 78.49,
+              "max_drawdown_dollars": 121558.15,
+              "max_drawdown_pct_of_peak_collateral": 6.044,
+              "worst_single_trade_loss_dollars": -11660.13,
+              "calmar_ratio": 0.745,
+              "sharpe_ratio": 0.131
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": -3.127,
+              "total_net_pnl_dollars": -26449.77,
+              "avg_daily_deployed_collateral": 845807.94,
+              "peak_daily_deployed_collateral": 1993550.0,
+              "trade_count": 716,
+              "win_rate_pct": 90.5,
+              "avg_days_held": 16.39,
+              "avg_ann_roc_per_trade_pct": 59.31,
+              "max_drawdown_dollars": 241516.45,
+              "max_drawdown_pct_of_peak_collateral": 12.115,
+              "worst_single_trade_loss_dollars": -19145.88,
+              "calmar_ratio": -0.258,
+              "sharpe_ratio": -0.106
+            }
+          },
+          "10pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": 3.005,
+              "total_net_pnl_dollars": 9743.67,
+              "avg_daily_deployed_collateral": 326005.82,
+              "peak_daily_deployed_collateral": 1990350.0,
+              "trade_count": 416,
+              "win_rate_pct": 91.11,
+              "avg_days_held": 13.81,
+              "avg_ann_roc_per_trade_pct": 56.99,
+              "max_drawdown_dollars": 125029.01,
+              "max_drawdown_pct_of_peak_collateral": 6.282,
+              "worst_single_trade_loss_dollars": -12024.46,
+              "calmar_ratio": 0.478,
+              "sharpe_ratio": 0.088
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": -10.324,
+              "total_net_pnl_dollars": -92884.1,
+              "avg_daily_deployed_collateral": 899648.21,
+              "peak_daily_deployed_collateral": 1940750.0,
+              "trade_count": 679,
+              "win_rate_pct": 88.51,
+              "avg_days_held": 18.13,
+              "avg_ann_roc_per_trade_pct": 44.94,
+              "max_drawdown_dollars": 264250.88,
+              "max_drawdown_pct_of_peak_collateral": 13.616,
+              "worst_single_trade_loss_dollars": -18977.24,
+              "calmar_ratio": -0.758,
+              "sharpe_ratio": -0.347
+            }
+          }
+        }
+      },
+      "Winner_Hybrid40_60_Wheel1r2OTM": {
+        "label": "WINNER: Hybrid (AnnROC>=40%/MinP20%/5d OR TP60%) + Wheel 1r (2% OTM, +28d, RollDn, CC 35d/60%TP)",
+        "by_slippage": {
+          "0pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 28.627,
+              "total_net_pnl_dollars": 106536.92,
+              "avg_daily_deployed_collateral": 374199.8,
+              "peak_daily_deployed_collateral": 2046000.0,
+              "trade_count": 471,
+              "win_rate_pct": 96.82,
+              "avg_days_held": 14.06,
+              "avg_ann_roc_per_trade_pct": 87.54,
+              "max_drawdown_dollars": 104675.65,
+              "max_drawdown_pct_of_peak_collateral": 5.116,
+              "worst_single_trade_loss_dollars": -3741.59,
+              "calmar_ratio": 5.596,
+              "sharpe_ratio": 0.996
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 11.438,
+              "total_net_pnl_dollars": 106064.08,
+              "avg_daily_deployed_collateral": 927286.51,
+              "peak_daily_deployed_collateral": 2213350.0,
+              "trade_count": 716,
+              "win_rate_pct": 94.83,
+              "avg_days_held": 17.51,
+              "avg_ann_roc_per_trade_pct": 74.18,
+              "max_drawdown_dollars": 219458.74,
+              "max_drawdown_pct_of_peak_collateral": 9.915,
+              "worst_single_trade_loss_dollars": -15335.12,
+              "calmar_ratio": 1.154,
+              "sharpe_ratio": 0.417
+            }
+          },
+          "5pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": 23.562,
+              "total_net_pnl_dollars": 89411.58,
+              "avg_daily_deployed_collateral": 381562.65,
+              "peak_daily_deployed_collateral": 2048250.0,
+              "trade_count": 441,
+              "win_rate_pct": 95.46,
+              "avg_days_held": 15.31,
+              "avg_ann_roc_per_trade_pct": 74.27,
+              "max_drawdown_dollars": 115233.72,
+              "max_drawdown_pct_of_peak_collateral": 5.626,
+              "worst_single_trade_loss_dollars": -4351.13,
+              "calmar_ratio": 4.188,
+              "sharpe_ratio": 0.79
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": 4.543,
+              "total_net_pnl_dollars": 45773.96,
+              "avg_daily_deployed_collateral": 1007664.09,
+              "peak_daily_deployed_collateral": 2309950.0,
+              "trade_count": 665,
+              "win_rate_pct": 93.53,
+              "avg_days_held": 20.11,
+              "avg_ann_roc_per_trade_pct": 61.69,
+              "max_drawdown_dollars": 262130.1,
+              "max_drawdown_pct_of_peak_collateral": 11.348,
+              "worst_single_trade_loss_dollars": -17667.37,
+              "calmar_ratio": 0.4,
+              "sharpe_ratio": 0.162
+            }
+          },
+          "10pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": 18.039,
+              "total_net_pnl_dollars": 72534.27,
+              "avg_daily_deployed_collateral": 404318.88,
+              "peak_daily_deployed_collateral": 2054850.0,
+              "trade_count": 411,
+              "win_rate_pct": 94.4,
+              "avg_days_held": 17.09,
+              "avg_ann_roc_per_trade_pct": 63.15,
+              "max_drawdown_dollars": 120099.96,
+              "max_drawdown_pct_of_peak_collateral": 5.845,
+              "worst_single_trade_loss_dollars": -4702.04,
+              "calmar_ratio": 3.086,
+              "sharpe_ratio": 0.593
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": 0.368,
+              "total_net_pnl_dollars": 3724.93,
+              "avg_daily_deployed_collateral": 1012405.16,
+              "peak_daily_deployed_collateral": 2271000.0,
+              "trade_count": 637,
+              "win_rate_pct": 92.94,
+              "avg_days_held": 21.51,
+              "avg_ann_roc_per_trade_pct": 50.33,
+              "max_drawdown_dollars": 288917.3,
+              "max_drawdown_pct_of_peak_collateral": 12.722,
+              "worst_single_trade_loss_dollars": -17038.13,
+              "calmar_ratio": 0.029,
+              "sharpe_ratio": 0.013
+            }
+          }
+        }
+      },
+      "Neighbor_Hybrid50_70_Wheel1r2OTM": {
+        "label": "OOS #1 Neighbor: Hybrid (AnnROC>=50%/MinP30%/3d OR TP70%) + Wheel 1r (2% OTM, +28d, RollDn, CC 35d/60%TP)",
+        "by_slippage": {
+          "0pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 27.43,
+              "total_net_pnl_dollars": 105066.84,
+              "avg_daily_deployed_collateral": 385139.96,
+              "peak_daily_deployed_collateral": 2048700.0,
+              "trade_count": 458,
+              "win_rate_pct": 96.51,
+              "avg_days_held": 14.55,
+              "avg_ann_roc_per_trade_pct": 88.67,
+              "max_drawdown_dollars": 104037.21,
+              "max_drawdown_pct_of_peak_collateral": 5.078,
+              "worst_single_trade_loss_dollars": -4596.86,
+              "calmar_ratio": 5.402,
+              "sharpe_ratio": 0.972
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 11.522,
+              "total_net_pnl_dollars": 110569.88,
+              "avg_daily_deployed_collateral": 959613.29,
+              "peak_daily_deployed_collateral": 2202950.0,
+              "trade_count": 709,
+              "win_rate_pct": 94.64,
+              "avg_days_held": 18.34,
+              "avg_ann_roc_per_trade_pct": 71.02,
+              "max_drawdown_dollars": 223429.28,
+              "max_drawdown_pct_of_peak_collateral": 10.142,
+              "worst_single_trade_loss_dollars": -15335.12,
+              "calmar_ratio": 1.136,
+              "sharpe_ratio": 0.432
+            }
+          },
+          "5pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": 22.832,
+              "total_net_pnl_dollars": 89824.99,
+              "avg_daily_deployed_collateral": 395581.93,
+              "peak_daily_deployed_collateral": 2057850.0,
+              "trade_count": 423,
+              "win_rate_pct": 95.27,
+              "avg_days_held": 16.29,
+              "avg_ann_roc_per_trade_pct": 76.56,
+              "max_drawdown_dollars": 115302.06,
+              "max_drawdown_pct_of_peak_collateral": 5.603,
+              "worst_single_trade_loss_dollars": -4711.86,
+              "calmar_ratio": 4.075,
+              "sharpe_ratio": 0.778
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": 2.504,
+              "total_net_pnl_dollars": 25854.99,
+              "avg_daily_deployed_collateral": 1032509.33,
+              "peak_daily_deployed_collateral": 2227100.0,
+              "trade_count": 648,
+              "win_rate_pct": 93.21,
+              "avg_days_held": 21.18,
+              "avg_ann_roc_per_trade_pct": 60.77,
+              "max_drawdown_dollars": 283276.43,
+              "max_drawdown_pct_of_peak_collateral": 12.72,
+              "worst_single_trade_loss_dollars": -17667.37,
+              "calmar_ratio": 0.197,
+              "sharpe_ratio": 0.089
+            }
+          },
+          "10pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": 17.873,
+              "total_net_pnl_dollars": 73045.16,
+              "avg_daily_deployed_collateral": 410950.6,
+              "peak_daily_deployed_collateral": 2064100.0,
+              "trade_count": 390,
+              "win_rate_pct": 94.1,
+              "avg_days_held": 18.11,
+              "avg_ann_roc_per_trade_pct": 61.64,
+              "max_drawdown_dollars": 121180.44,
+              "max_drawdown_pct_of_peak_collateral": 5.871,
+              "worst_single_trade_loss_dollars": -4826.86,
+              "calmar_ratio": 3.044,
+              "sharpe_ratio": 0.592
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": -0.036,
+              "total_net_pnl_dollars": -373.76,
+              "avg_daily_deployed_collateral": 1045625.0,
+              "peak_daily_deployed_collateral": 2355350.0,
+              "trade_count": 603,
+              "win_rate_pct": 92.37,
+              "avg_days_held": 23.34,
+              "avg_ann_roc_per_trade_pct": 50.42,
+              "max_drawdown_dollars": 294745.5,
+              "max_drawdown_pct_of_peak_collateral": 12.514,
+              "worst_single_trade_loss_dollars": -17820.19,
+              "calmar_ratio": -0.003,
+              "sharpe_ratio": -0.001
+            }
+          }
+        }
+      },
+      "CashRunnerUp_Hybrid50_70_Roll1x2OTM": {
+        "label": "Cash-Settled Runner-Up: Hybrid (AnnROC>=50%/MinP30%/3d OR TP70%) + Roll 1x (2% OTM, +28d, RollDn, Cash-Settle)",
+        "by_slippage": {
+          "0pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 19.011,
+              "total_net_pnl_dollars": 58214.28,
+              "avg_daily_deployed_collateral": 307899.6,
+              "peak_daily_deployed_collateral": 1921700.0,
+              "trade_count": 501,
+              "win_rate_pct": 93.41,
+              "avg_days_held": 10.74,
+              "avg_ann_roc_per_trade_pct": 89.05,
+              "max_drawdown_dollars": 78084.62,
+              "max_drawdown_pct_of_peak_collateral": 4.063,
+              "worst_single_trade_loss_dollars": -8127.66,
+              "calmar_ratio": 4.679,
+              "sharpe_ratio": 0.77
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 8.534,
+              "total_net_pnl_dollars": 68422.02,
+              "avg_daily_deployed_collateral": 801716.67,
+              "peak_daily_deployed_collateral": 1925950.0,
+              "trade_count": 803,
+              "win_rate_pct": 91.41,
+              "avg_days_held": 13.76,
+              "avg_ann_roc_per_trade_pct": 66.17,
+              "max_drawdown_dollars": 180480.5,
+              "max_drawdown_pct_of_peak_collateral": 9.371,
+              "worst_single_trade_loss_dollars": -13723.06,
+              "calmar_ratio": 0.911,
+              "sharpe_ratio": 0.319
+            }
+          },
+          "5pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": 8.875,
+              "total_net_pnl_dollars": 28455.68,
+              "avg_daily_deployed_collateral": 322411.04,
+              "peak_daily_deployed_collateral": 1925750.0,
+              "trade_count": 466,
+              "win_rate_pct": 91.85,
+              "avg_days_held": 12.12,
+              "avg_ann_roc_per_trade_pct": 77.79,
+              "max_drawdown_dollars": 93043.65,
+              "max_drawdown_pct_of_peak_collateral": 4.832,
+              "worst_single_trade_loss_dollars": -17568.11,
+              "calmar_ratio": 1.837,
+              "sharpe_ratio": 0.317
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": -3.639,
+              "total_net_pnl_dollars": -30743.02,
+              "avg_daily_deployed_collateral": 844878.37,
+              "peak_daily_deployed_collateral": 1943950.0,
+              "trade_count": 750,
+              "win_rate_pct": 89.33,
+              "avg_days_held": 15.57,
+              "avg_ann_roc_per_trade_pct": 53.53,
+              "max_drawdown_dollars": 226074.63,
+              "max_drawdown_pct_of_peak_collateral": 11.63,
+              "worst_single_trade_loss_dollars": -28387.95,
+              "calmar_ratio": -0.313,
+              "sharpe_ratio": -0.131
+            }
+          },
+          "10pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": 5.939,
+              "total_net_pnl_dollars": 19364.54,
+              "avg_daily_deployed_collateral": 327878.92,
+              "peak_daily_deployed_collateral": 1955450.0,
+              "trade_count": 442,
+              "win_rate_pct": 90.95,
+              "avg_days_held": 13.1,
+              "avg_ann_roc_per_trade_pct": 62.28,
+              "max_drawdown_dollars": 92403.75,
+              "max_drawdown_pct_of_peak_collateral": 4.725,
+              "worst_single_trade_loss_dollars": -8493.68,
+              "calmar_ratio": 1.257,
+              "sharpe_ratio": 0.207
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": -5.061,
+              "total_net_pnl_dollars": -44613.39,
+              "avg_daily_deployed_collateral": 881519.64,
+              "peak_daily_deployed_collateral": 2019500.0,
+              "trade_count": 713,
+              "win_rate_pct": 88.36,
+              "avg_days_held": 17.09,
+              "avg_ann_roc_per_trade_pct": 44.26,
+              "max_drawdown_dollars": 249044.73,
+              "max_drawdown_pct_of_peak_collateral": 12.332,
+              "worst_single_trade_loss_dollars": -17047.99,
+              "calmar_ratio": -0.41,
+              "sharpe_ratio": -0.177
+            }
+          }
+        }
+      },
+      "CashAllWeather_Hybrid40_60_Roll1x2OTM": {
+        "label": "Cash-Settled All-Weather: Hybrid (AnnROC>=40%/MinP20%/5d OR TP60%) + Roll 1x (2% OTM, +28d, RollDn, Cash-Settle)",
+        "by_slippage": {
+          "0pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 18.672,
+              "total_net_pnl_dollars": 55276.82,
+              "avg_daily_deployed_collateral": 297671.08,
+              "peak_daily_deployed_collateral": 1915100.0,
+              "trade_count": 510,
+              "win_rate_pct": 93.73,
+              "avg_days_held": 10.49,
+              "avg_ann_roc_per_trade_pct": 84.27,
+              "max_drawdown_dollars": 76656.01,
+              "max_drawdown_pct_of_peak_collateral": 4.003,
+              "worst_single_trade_loss_dollars": -8127.66,
+              "calmar_ratio": 4.665,
+              "sharpe_ratio": 0.745
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 0.0,
+              "annualized_roc_deployed_pct": 7.686,
+              "total_net_pnl_dollars": 59798.57,
+              "avg_daily_deployed_collateral": 778050.2,
+              "peak_daily_deployed_collateral": 1887550.0,
+              "trade_count": 798,
+              "win_rate_pct": 91.6,
+              "avg_days_held": 13.55,
+              "avg_ann_roc_per_trade_pct": 68.67,
+              "max_drawdown_dollars": 184145.59,
+              "max_drawdown_pct_of_peak_collateral": 9.756,
+              "worst_single_trade_loss_dollars": -13723.06,
+              "calmar_ratio": 0.788,
+              "sharpe_ratio": 0.276
+            }
+          },
+          "5pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": 7.629,
+              "total_net_pnl_dollars": 23459.31,
+              "avg_daily_deployed_collateral": 309196.79,
+              "peak_daily_deployed_collateral": 1906700.0,
+              "trade_count": 479,
+              "win_rate_pct": 92.07,
+              "avg_days_held": 11.53,
+              "avg_ann_roc_per_trade_pct": 71.9,
+              "max_drawdown_dollars": 96395.07,
+              "max_drawdown_pct_of_peak_collateral": 5.056,
+              "worst_single_trade_loss_dollars": -17568.11,
+              "calmar_ratio": 1.509,
+              "sharpe_ratio": 0.268
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 5.0,
+              "annualized_roc_deployed_pct": -2.485,
+              "total_net_pnl_dollars": -20780.94,
+              "avg_daily_deployed_collateral": 836320.63,
+              "peak_daily_deployed_collateral": 1953900.0,
+              "trade_count": 762,
+              "win_rate_pct": 90.03,
+              "avg_days_held": 14.97,
+              "avg_ann_roc_per_trade_pct": 54.44,
+              "max_drawdown_dollars": 229185.97,
+              "max_drawdown_pct_of_peak_collateral": 11.73,
+              "worst_single_trade_loss_dollars": -28387.95,
+              "calmar_ratio": -0.212,
+              "sharpe_ratio": -0.088
+            }
+          },
+          "10pct": {
+            "IS": {
+              "start_date": "2024-12-02",
+              "end_date": "2025-11-30",
+              "period_days": 363,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": 5.729,
+              "total_net_pnl_dollars": 18261.21,
+              "avg_daily_deployed_collateral": 320512.25,
+              "peak_daily_deployed_collateral": 1920650.0,
+              "trade_count": 457,
+              "win_rate_pct": 91.47,
+              "avg_days_held": 12.52,
+              "avg_ann_roc_per_trade_pct": 61.6,
+              "max_drawdown_dollars": 91874.51,
+              "max_drawdown_pct_of_peak_collateral": 4.784,
+              "worst_single_trade_loss_dollars": -8493.68,
+              "calmar_ratio": 1.198,
+              "sharpe_ratio": 0.199
+            },
+            "OOS": {
+              "start_date": "2025-12-01",
+              "end_date": "2026-12-01",
+              "period_days": 365,
+              "slippage_pct": 10.0,
+              "annualized_roc_deployed_pct": -5.969,
+              "total_net_pnl_dollars": -51083.49,
+              "avg_daily_deployed_collateral": 855834.92,
+              "peak_daily_deployed_collateral": 1962100.0,
+              "trade_count": 735,
+              "win_rate_pct": 89.25,
+              "avg_days_held": 16.04,
+              "avg_ann_roc_per_trade_pct": 43.39,
+              "max_drawdown_dollars": 254826.7,
+              "max_drawdown_pct_of_peak_collateral": 12.987,
+              "worst_single_trade_loss_dollars": -17047.99,
+              "calmar_ratio": -0.46,
+              "sharpe_ratio": -0.201
+            }
+          }
+        }
+      }
+    }
+  },
+  "concentration_and_overfitting": {
+    "Baseline_TP50_2rSameK_Cash": {
+      "IS": {
+        "label": "Baseline_TP50_2rSameK_Cash_IS",
+        "total_net_pnl_dollars": 27782.68,
+        "unique_tickers_traded": 94,
+        "pct_profitable_tickers": 88.3,
+        "top1_ticker_pnl_share_pct": 26.25,
+        "top3_tickers_pnl_share_pct": 73.13,
+        "top5_tickers_pnl_share_pct": 93.91,
+        "top10_tickers_pnl_share_pct": 130.34,
+        "ex_top3_net_pnl_dollars": 7465.69,
+        "ex_top3_ann_roc_pct": 2.468,
+        "top5_tickers": [
+          {
+            "ticker": "MPWR",
+            "trades": 9,
+            "net_pnl": 7292.82
+          },
+          {
+            "ticker": "GEV",
+            "trades": 13,
+            "net_pnl": 6979.85
+          },
+          {
+            "ticker": "SPOT",
+            "trades": 8,
+            "net_pnl": 6044.32
+          },
+          {
+            "ticker": "LLY",
+            "trades": 4,
+            "net_pnl": 2920.43
+          },
+          {
+            "ticker": "META",
+            "trades": 4,
+            "net_pnl": 2854.63
+          }
+        ],
+        "bottom5_tickers": [
+          {
+            "ticker": "TSLA",
+            "trades": 18,
+            "net_pnl": -6810.95
+          },
+          {
+            "ticker": "ARM",
+            "trades": 13,
+            "net_pnl": -6532.88
+          },
+          {
+            "ticker": "MRVL",
+            "trades": 11,
+            "net_pnl": -6378.34
+          },
+          {
+            "ticker": "NET",
+            "trades": 10,
+            "net_pnl": -4809.19
+          },
+          {
+            "ticker": "ORCL",
+            "trades": 13,
+            "net_pnl": -4084.19
+          }
+        ],
+        "worst_single_trade": {
+          "trade_id": 51,
+          "ticker": "APP",
+          "entry_date": "2025-02-18",
+          "close_date": "2025-04-04",
+          "days_held": 45,
+          "orig_strike": 425.0,
+          "final_strike": 425.0,
+          "close_spot": 218.57,
+          "rolls": 2,
+          "was_assigned": false,
+          "exit_type": "Assigned / Cash-Settled ITM",
+          "net_pnl_dollars": -18599.85
+        },
+        "period_end_mtm_count": 26,
+        "period_end_mtm_pnl_dollars": -8745.93,
+        "wheel_period_end_mtm_count": 0,
+        "wheel_period_end_mtm_pnl_dollars": 0.0,
+        "exit_type_breakdown": [
+          {
+            "exit_type": "TP 50%",
+            "count": 432,
+            "net_pnl_dollars": 118083.03,
+            "avg_days_held": 9.2,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Period End MTM",
+            "count": 26,
+            "net_pnl_dollars": -8745.93,
+            "avg_days_held": 19.7,
+            "win_rate_pct": 38.5
+          },
+          {
+            "exit_type": "Assigned / Cash-Settled ITM",
+            "count": 17,
+            "net_pnl_dollars": -81554.42,
+            "avg_days_held": 52.2,
+            "win_rate_pct": 0.0
+          }
+        ],
+        "beta_breakdown": [
+          {
+            "beta_bucket": "<0.8 (Low Beta)",
+            "trades": 14,
+            "net_pnl_dollars": -208.02,
+            "win_rate_pct": 92.9
+          },
+          {
+            "beta_bucket": "0.8-1.2 (Market)",
+            "trades": 76,
+            "net_pnl_dollars": 2995.6,
+            "win_rate_pct": 97.4
+          },
+          {
+            "beta_bucket": "1.2-1.6 (High Beta)",
+            "trades": 115,
+            "net_pnl_dollars": 13145.16,
+            "win_rate_pct": 95.7
+          },
+          {
+            "beta_bucket": ">=1.6 (Ultra Beta)",
+            "trades": 270,
+            "net_pnl_dollars": 11849.94,
+            "win_rate_pct": 90.7
+          }
+        ]
+      },
+      "OOS": {
+        "label": "Baseline_TP50_2rSameK_Cash_OOS",
+        "total_net_pnl_dollars": 37756.26,
+        "unique_tickers_traded": 57,
+        "pct_profitable_tickers": 75.44,
+        "top1_ticker_pnl_share_pct": 42.89,
+        "top3_tickers_pnl_share_pct": 91.94,
+        "top5_tickers_pnl_share_pct": 128.95,
+        "top10_tickers_pnl_share_pct": 206.36,
+        "ex_top3_net_pnl_dollars": 3042.41,
+        "ex_top3_ann_roc_pct": 0.384,
+        "top5_tickers": [
+          {
+            "ticker": "GEV",
+            "trades": 21,
+            "net_pnl": 16194.29
+          },
+          {
+            "ticker": "NET",
+            "trades": 26,
+            "net_pnl": 9345.49
+          },
+          {
+            "ticker": "MPWR",
+            "trades": 15,
+            "net_pnl": 9174.07
+          },
+          {
+            "ticker": "LRCX",
+            "trades": 24,
+            "net_pnl": 7312.74
+          },
+          {
+            "ticker": "ASML",
+            "trades": 6,
+            "net_pnl": 6661.09
+          }
+        ],
+        "bottom5_tickers": [
+          {
+            "ticker": "APP",
+            "trades": 20,
+            "net_pnl": -27972.64
+          },
+          {
+            "ticker": "ARM",
+            "trades": 22,
+            "net_pnl": -15358.08
+          },
+          {
+            "ticker": "ORCL",
+            "trades": 25,
+            "net_pnl": -6601.75
+          },
+          {
+            "ticker": "MRVL",
+            "trades": 21,
+            "net_pnl": -5993.46
+          },
+          {
+            "ticker": "INTC",
+            "trades": 17,
+            "net_pnl": -5674.16
+          }
+        ],
+        "worst_single_trade": {
+          "trade_id": 642,
+          "ticker": "MU",
+          "entry_date": "2026-10-08",
+          "close_date": "2026-11-27",
+          "days_held": 50,
+          "orig_strike": 890.0,
+          "final_strike": 890.0,
+          "close_spot": 644.56,
+          "rolls": 2,
+          "was_assigned": false,
+          "exit_type": "Assigned / Cash-Settled ITM",
+          "net_pnl_dollars": -22409.34
+        },
+        "period_end_mtm_count": 49,
+        "period_end_mtm_pnl_dollars": -49082.61,
+        "wheel_period_end_mtm_count": 0,
+        "wheel_period_end_mtm_pnl_dollars": 0.0,
+        "exit_type_breakdown": [
+          {
+            "exit_type": "TP 50%",
+            "count": 665,
+            "net_pnl_dollars": 253443.25,
+            "avg_days_held": 11.7,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Period End MTM",
+            "count": 49,
+            "net_pnl_dollars": -49082.61,
+            "avg_days_held": 24.3,
+            "win_rate_pct": 44.9
+          },
+          {
+            "exit_type": "Assigned / Cash-Settled ITM",
+            "count": 40,
+            "net_pnl_dollars": -166604.38,
+            "avg_days_held": 51.9,
+            "win_rate_pct": 5.0
+          }
+        ],
+        "beta_breakdown": [
+          {
+            "beta_bucket": "<0.8 (Low Beta)",
+            "trades": 123,
+            "net_pnl_dollars": 23467.17,
+            "win_rate_pct": 97.6
+          },
+          {
+            "beta_bucket": "0.8-1.2 (Market)",
+            "trades": 76,
+            "net_pnl_dollars": 3261.11,
+            "win_rate_pct": 96.1
+          },
+          {
+            "beta_bucket": "1.2-1.6 (High Beta)",
+            "trades": 85,
+            "net_pnl_dollars": -3074.48,
+            "win_rate_pct": 89.4
+          },
+          {
+            "beta_bucket": ">=1.6 (Ultra Beta)",
+            "trades": 470,
+            "net_pnl_dollars": 14102.46,
+            "win_rate_pct": 89.4
+          }
+        ]
+      }
+    },
+    "Winner_Hybrid40_60_Wheel1r2OTM": {
+      "IS": {
+        "label": "Winner_Hybrid40_60_Wheel1r2OTM_IS",
+        "total_net_pnl_dollars": 106536.92,
+        "unique_tickers_traded": 94,
+        "pct_profitable_tickers": 96.81,
+        "top1_ticker_pnl_share_pct": 18.35,
+        "top3_tickers_pnl_share_pct": 31.19,
+        "top5_tickers_pnl_share_pct": 43.3,
+        "top10_tickers_pnl_share_pct": 59.83,
+        "ex_top3_net_pnl_dollars": 73306.17,
+        "ex_top3_ann_roc_pct": 19.698,
+        "top5_tickers": [
+          {
+            "ticker": "APP",
+            "trades": 30,
+            "net_pnl": 19553.08
+          },
+          {
+            "ticker": "MPWR",
+            "trades": 9,
+            "net_pnl": 7033.21
+          },
+          {
+            "ticker": "TSLA",
+            "trades": 12,
+            "net_pnl": 6644.46
+          },
+          {
+            "ticker": "SPOT",
+            "trades": 9,
+            "net_pnl": 6458.57
+          },
+          {
+            "ticker": "GEV",
+            "trades": 15,
+            "net_pnl": 6437.33
+          }
+        ],
+        "bottom5_tickers": [
+          {
+            "ticker": "ORCL",
+            "trades": 13,
+            "net_pnl": -3383.98
+          },
+          {
+            "ticker": "RBLX",
+            "trades": 9,
+            "net_pnl": -1281.13
+          },
+          {
+            "ticker": "DDOG",
+            "trades": 8,
+            "net_pnl": -472.87
+          },
+          {
+            "ticker": "FCX",
+            "trades": 1,
+            "net_pnl": 39.03
+          },
+          {
+            "ticker": "DIS",
+            "trades": 1,
+            "net_pnl": 54.44
+          }
+        ],
+        "worst_single_trade": {
+          "trade_id": 414,
+          "ticker": "ORCL",
+          "entry_date": "2025-10-17",
+          "close_date": "2025-11-28",
+          "days_held": 42,
+          "orig_strike": 245.0,
+          "final_strike": 240.0,
+          "close_spot": 199.19,
+          "rolls": 1,
+          "was_assigned": false,
+          "exit_type": "Period End MTM",
+          "net_pnl_dollars": -3741.59
+        },
+        "period_end_mtm_count": 27,
+        "period_end_mtm_pnl_dollars": -7126.55,
+        "wheel_period_end_mtm_count": 1,
+        "wheel_period_end_mtm_pnl_dollars": -44.68,
+        "exit_type_breakdown": [
+          {
+            "exit_type": "Hybrid TP 60%",
+            "count": 272,
+            "net_pnl_dollars": 79001.66,
+            "avg_days_held": 10.2,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Hybrid AnnROC>=40%",
+            "count": 154,
+            "net_pnl_dollars": 27031.38,
+            "avg_days_held": 6.3,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Period End MTM",
+            "count": 26,
+            "net_pnl_dollars": -7081.87,
+            "avg_days_held": 17.3,
+            "win_rate_pct": 50.0
+          },
+          {
+            "exit_type": "Wheel Called Away (4 CCs)",
+            "count": 4,
+            "net_pnl_dollars": 1469.18,
+            "avg_days_held": 108.2,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (1 CCs)",
+            "count": 3,
+            "net_pnl_dollars": 1446.08,
+            "avg_days_held": 71.7,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (6 CCs)",
+            "count": 3,
+            "net_pnl_dollars": 3262.12,
+            "avg_days_held": 144.3,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (3 CCs)",
+            "count": 2,
+            "net_pnl_dollars": 512.01,
+            "avg_days_held": 81.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Assigned / Cash-Settled ITM",
+            "count": 1,
+            "net_pnl_dollars": -1794.92,
+            "avg_days_held": 43.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Called Away (11 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 1020.01,
+            "avg_days_held": 203.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (12 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 49.94,
+            "avg_days_held": 234.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (2 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 124.11,
+            "avg_days_held": 78.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (8 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 1034.0,
+            "avg_days_held": 178.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (9 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 507.9,
+            "avg_days_held": 167.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (17 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -44.68,
+            "avg_days_held": 294.0,
+            "win_rate_pct": 0.0
+          }
+        ],
+        "beta_breakdown": [
+          {
+            "beta_bucket": "<0.8 (Low Beta)",
+            "trades": 14,
+            "net_pnl_dollars": 5730.83,
+            "win_rate_pct": 100.0
+          },
+          {
+            "beta_bucket": "0.8-1.2 (Market)",
+            "trades": 78,
+            "net_pnl_dollars": 11481.52,
+            "win_rate_pct": 98.7
+          },
+          {
+            "beta_bucket": "1.2-1.6 (High Beta)",
+            "trades": 123,
+            "net_pnl_dollars": 22086.07,
+            "win_rate_pct": 96.7
+          },
+          {
+            "beta_bucket": ">=1.6 (Ultra Beta)",
+            "trades": 256,
+            "net_pnl_dollars": 67238.5,
+            "win_rate_pct": 96.1
+          }
+        ]
+      },
+      "OOS": {
+        "label": "Winner_Hybrid40_60_Wheel1r2OTM_OOS",
+        "total_net_pnl_dollars": 106064.08,
+        "unique_tickers_traded": 57,
+        "pct_profitable_tickers": 77.19,
+        "top1_ticker_pnl_share_pct": 26.66,
+        "top3_tickers_pnl_share_pct": 53.66,
+        "top5_tickers_pnl_share_pct": 70.66,
+        "top10_tickers_pnl_share_pct": 101.66,
+        "ex_top3_net_pnl_dollars": 49145.1,
+        "ex_top3_ann_roc_pct": 5.3,
+        "top5_tickers": [
+          {
+            "ticker": "MPWR",
+            "trades": 17,
+            "net_pnl": 28277.84
+          },
+          {
+            "ticker": "GEV",
+            "trades": 21,
+            "net_pnl": 16457.8
+          },
+          {
+            "ticker": "MU",
+            "trades": 31,
+            "net_pnl": 12183.34
+          },
+          {
+            "ticker": "MDB",
+            "trades": 20,
+            "net_pnl": 9155.92
+          },
+          {
+            "ticker": "AMAT",
+            "trades": 16,
+            "net_pnl": 8870.97
+          }
+        ],
+        "bottom5_tickers": [
+          {
+            "ticker": "ARM",
+            "trades": 20,
+            "net_pnl": -12311.46
+          },
+          {
+            "ticker": "ORCL",
+            "trades": 14,
+            "net_pnl": -10464.17
+          },
+          {
+            "ticker": "SNDK",
+            "trades": 27,
+            "net_pnl": -8122.0
+          },
+          {
+            "ticker": "APP",
+            "trades": 6,
+            "net_pnl": -6565.77
+          },
+          {
+            "ticker": "ON",
+            "trades": 6,
+            "net_pnl": -5629.99
+          }
+        ],
+        "worst_single_trade": {
+          "trade_id": 616,
+          "ticker": "MU",
+          "entry_date": "2026-10-08",
+          "close_date": "2026-12-01",
+          "days_held": 54,
+          "orig_strike": 890.0,
+          "final_strike": 890.0,
+          "close_spot": 711.26,
+          "rolls": 1,
+          "was_assigned": true,
+          "exit_type": "Wheel Period End MTM (3 CCs)",
+          "net_pnl_dollars": -15335.12
+        },
+        "period_end_mtm_count": 54,
+        "period_end_mtm_pnl_dollars": -140868.74,
+        "wheel_period_end_mtm_count": 21,
+        "wheel_period_end_mtm_pnl_dollars": -119517.27,
+        "exit_type_breakdown": [
+          {
+            "exit_type": "Hybrid TP 60%",
+            "count": 456,
+            "net_pnl_dollars": 172294.34,
+            "avg_days_held": 13.3,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Hybrid AnnROC>=40%",
+            "count": 188,
+            "net_pnl_dollars": 56876.12,
+            "avg_days_held": 7.1,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Period End MTM",
+            "count": 33,
+            "net_pnl_dollars": -21351.47,
+            "avg_days_held": 21.0,
+            "win_rate_pct": 51.5
+          },
+          {
+            "exit_type": "Wheel Called Away (1 CCs)",
+            "count": 4,
+            "net_pnl_dollars": 10665.9,
+            "avg_days_held": 76.2,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (3 CCs)",
+            "count": 4,
+            "net_pnl_dollars": 3114.49,
+            "avg_days_held": 112.5,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (1 CCs)",
+            "count": 4,
+            "net_pnl_dollars": -6612.8,
+            "avg_days_held": 45.2,
+            "win_rate_pct": 25.0
+          },
+          {
+            "exit_type": "Wheel Called Away (2 CCs)",
+            "count": 3,
+            "net_pnl_dollars": 1600.01,
+            "avg_days_held": 90.7,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (4 CCs)",
+            "count": 3,
+            "net_pnl_dollars": -19731.82,
+            "avg_days_held": 61.3,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (10 CCs)",
+            "count": 2,
+            "net_pnl_dollars": -12653.12,
+            "avg_days_held": 181.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (11 CCs)",
+            "count": 2,
+            "net_pnl_dollars": -11189.62,
+            "avg_days_held": 163.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (3 CCs)",
+            "count": 2,
+            "net_pnl_dollars": -22401.86,
+            "avg_days_held": 61.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Assigned / Cash-Settled ITM",
+            "count": 1,
+            "net_pnl_dollars": -450.49,
+            "avg_days_held": 49.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Called Away (10 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 78.05,
+            "avg_days_held": 171.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (14 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 210.87,
+            "avg_days_held": 212.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (4 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 120.11,
+            "avg_days_held": 105.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (5 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 252.16,
+            "avg_days_held": 116.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (6 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 1581.76,
+            "avg_days_held": 141.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Called Away (7 CCs)",
+            "count": 1,
+            "net_pnl_dollars": 589.5,
+            "avg_days_held": 203.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (0 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -4101.67,
+            "avg_days_held": 69.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (12 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -12959.86,
+            "avg_days_held": 162.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (14 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -2445.1,
+            "avg_days_held": 161.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (15 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -5465.18,
+            "avg_days_held": 153.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (2 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -2858.93,
+            "avg_days_held": 54.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (21 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -10818.41,
+            "avg_days_held": 340.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (8 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -603.24,
+            "avg_days_held": 144.0,
+            "win_rate_pct": 0.0
+          },
+          {
+            "exit_type": "Wheel Period End MTM (9 CCs)",
+            "count": 1,
+            "net_pnl_dollars": -7675.66,
+            "avg_days_held": 153.0,
+            "win_rate_pct": 0.0
+          }
+        ],
+        "beta_breakdown": [
+          {
+            "beta_bucket": "<0.8 (Low Beta)",
+            "trades": 114,
+            "net_pnl_dollars": 21490.91,
+            "win_rate_pct": 99.1
+          },
+          {
+            "beta_bucket": "0.8-1.2 (Market)",
+            "trades": 79,
+            "net_pnl_dollars": 21117.53,
+            "win_rate_pct": 100.0
+          },
+          {
+            "beta_bucket": "1.2-1.6 (High Beta)",
+            "trades": 77,
+            "net_pnl_dollars": 12011.67,
+            "win_rate_pct": 93.5
+          },
+          {
+            "beta_bucket": ">=1.6 (Ultra Beta)",
+            "trades": 446,
+            "net_pnl_dollars": 51443.97,
+            "win_rate_pct": 93.0
+          }
+        ]
+      }
+    },
+    "CashRunnerUp_Hybrid50_70_Roll1x2OTM": {
+      "IS": {
+        "label": "CashRunnerUp_Hybrid50_70_Roll1x2OTM_IS",
+        "total_net_pnl_dollars": 58214.28,
+        "unique_tickers_traded": 94,
+        "pct_profitable_tickers": 88.3,
+        "top1_ticker_pnl_share_pct": 19.77,
+        "top3_tickers_pnl_share_pct": 44.75,
+        "top5_tickers_pnl_share_pct": 61.74,
+        "top10_tickers_pnl_share_pct": 82.0,
+        "ex_top3_net_pnl_dollars": 32161.27,
+        "ex_top3_ann_roc_pct": 10.503,
+        "top5_tickers": [
+          {
+            "ticker": "APP",
+            "trades": 34,
+            "net_pnl": 11511.37
+          },
+          {
+            "ticker": "MPWR",
+            "trades": 9,
+            "net_pnl": 7449.67
+          },
+          {
+            "ticker": "GEV",
+            "trades": 16,
+            "net_pnl": 7091.97
+          },
+          {
+            "ticker": "SPOT",
+            "trades": 9,
+            "net_pnl": 6259.05
+          },
+          {
+            "ticker": "PLTR",
+            "trades": 30,
+            "net_pnl": 3627.34
+          }
+        ],
+        "bottom5_tickers": [
+          {
+            "ticker": "UNH",
+            "trades": 3,
+            "net_pnl": -4698.01
+          },
+          {
+            "ticker": "ORCL",
+            "trades": 11,
+            "net_pnl": -4633.02
+          },
+          {
+            "ticker": "MRVL",
+            "trades": 11,
+            "net_pnl": -3436.93
+          },
+          {
+            "ticker": "MDB",
+            "trades": 16,
+            "net_pnl": -3102.03
+          },
+          {
+            "ticker": "NET",
+            "trades": 11,
+            "net_pnl": -2689.03
+          }
+        ],
+        "worst_single_trade": {
+          "trade_id": 53,
+          "ticker": "APP",
+          "entry_date": "2025-02-18",
+          "close_date": "2025-03-26",
+          "days_held": 36,
+          "orig_strike": 425.0,
+          "final_strike": 425.0,
+          "close_spot": 327.67,
+          "rolls": 1,
+          "was_assigned": false,
+          "exit_type": "Assigned / Cash-Settled ITM",
+          "net_pnl_dollars": -8127.66
+        },
+        "period_end_mtm_count": 25,
+        "period_end_mtm_pnl_dollars": -3772.62,
+        "wheel_period_end_mtm_count": 0,
+        "wheel_period_end_mtm_pnl_dollars": 0.0,
+        "exit_type_breakdown": [
+          {
+            "exit_type": "Hybrid AnnROC>=50%",
+            "count": 241,
+            "net_pnl_dollars": 50557.31,
+            "avg_days_held": 5.4,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Hybrid TP 70%",
+            "count": 215,
+            "net_pnl_dollars": 69307.18,
+            "avg_days_held": 12.9,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Period End MTM",
+            "count": 25,
+            "net_pnl_dollars": -3772.62,
+            "avg_days_held": 19.2,
+            "win_rate_pct": 48.0
+          },
+          {
+            "exit_type": "Assigned / Cash-Settled ITM",
+            "count": 20,
+            "net_pnl_dollars": -57877.59,
+            "avg_days_held": 41.5,
+            "win_rate_pct": 0.0
+          }
+        ],
+        "beta_breakdown": [
+          {
+            "beta_bucket": "<0.8 (Low Beta)",
+            "trades": 13,
+            "net_pnl_dollars": -555.6,
+            "win_rate_pct": 92.3
+          },
+          {
+            "beta_bucket": "0.8-1.2 (Market)",
+            "trades": 78,
+            "net_pnl_dollars": 7069.94,
+            "win_rate_pct": 97.4
+          },
+          {
+            "beta_bucket": "1.2-1.6 (High Beta)",
+            "trades": 117,
+            "net_pnl_dollars": 11836.15,
+            "win_rate_pct": 94.0
+          },
+          {
+            "beta_bucket": ">=1.6 (Ultra Beta)",
+            "trades": 293,
+            "net_pnl_dollars": 39863.79,
+            "win_rate_pct": 92.2
+          }
+        ]
+      },
+      "OOS": {
+        "label": "CashRunnerUp_Hybrid50_70_Roll1x2OTM_OOS",
+        "total_net_pnl_dollars": 68422.02,
+        "unique_tickers_traded": 57,
+        "pct_profitable_tickers": 77.19,
+        "top1_ticker_pnl_share_pct": 41.61,
+        "top3_tickers_pnl_share_pct": 80.7,
+        "top5_tickers_pnl_share_pct": 104.5,
+        "top10_tickers_pnl_share_pct": 152.12,
+        "ex_top3_net_pnl_dollars": 13204.19,
+        "ex_top3_ann_roc_pct": 1.647,
+        "top5_tickers": [
+          {
+            "ticker": "MPWR",
+            "trades": 15,
+            "net_pnl": 28468.18
+          },
+          {
+            "ticker": "GEV",
+            "trades": 20,
+            "net_pnl": 17617.98
+          },
+          {
+            "ticker": "MU",
+            "trades": 34,
+            "net_pnl": 9131.67
+          },
+          {
+            "ticker": "AMAT",
+            "trades": 16,
+            "net_pnl": 8371.25
+          },
+          {
+            "ticker": "ASML",
+            "trades": 6,
+            "net_pnl": 7908.64
+          }
+        ],
+        "bottom5_tickers": [
+          {
+            "ticker": "APP",
+            "trades": 22,
+            "net_pnl": -26605.6
+          },
+          {
+            "ticker": "ARM",
+            "trades": 26,
+            "net_pnl": -8828.87
+          },
+          {
+            "ticker": "SNDK",
+            "trades": 30,
+            "net_pnl": -8664.32
+          },
+          {
+            "ticker": "MRVL",
+            "trades": 27,
+            "net_pnl": -8305.96
+          },
+          {
+            "ticker": "DDOG",
+            "trades": 23,
+            "net_pnl": -7445.85
+          }
+        ],
+        "worst_single_trade": {
+          "trade_id": 50,
+          "ticker": "APP",
+          "entry_date": "2025-12-26",
+          "close_date": "2026-02-03",
+          "days_held": 39,
+          "orig_strike": 610.0,
+          "final_strike": 610.0,
+          "close_spot": 461.98,
+          "rolls": 1,
+          "was_assigned": false,
+          "exit_type": "Assigned / Cash-Settled ITM",
+          "net_pnl_dollars": -13723.06
+        },
+        "period_end_mtm_count": 42,
+        "period_end_mtm_pnl_dollars": -24981.35,
+        "wheel_period_end_mtm_count": 0,
+        "wheel_period_end_mtm_pnl_dollars": 0.0,
+        "exit_type_breakdown": [
+          {
+            "exit_type": "Hybrid TP 70%",
+            "count": 363,
+            "net_pnl_dollars": 159885.82,
+            "avg_days_held": 17.8,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Hybrid AnnROC>=50%",
+            "count": 348,
+            "net_pnl_dollars": 100010.77,
+            "avg_days_held": 5.0,
+            "win_rate_pct": 100.0
+          },
+          {
+            "exit_type": "Assigned / Cash-Settled ITM",
+            "count": 50,
+            "net_pnl_dollars": -166493.22,
+            "avg_days_held": 39.9,
+            "win_rate_pct": 6.0
+          },
+          {
+            "exit_type": "Period End MTM",
+            "count": 42,
+            "net_pnl_dollars": -24981.35,
+            "avg_days_held": 19.9,
+            "win_rate_pct": 47.6
+          }
+        ],
+        "beta_breakdown": [
+          {
+            "beta_bucket": "<0.8 (Low Beta)",
+            "trades": 122,
+            "net_pnl_dollars": 20894.91,
+            "win_rate_pct": 97.5
+          },
+          {
+            "beta_bucket": "0.8-1.2 (Market)",
+            "trades": 84,
+            "net_pnl_dollars": 16823.69,
+            "win_rate_pct": 98.8
+          },
+          {
+            "beta_bucket": "1.2-1.6 (High Beta)",
+            "trades": 86,
+            "net_pnl_dollars": -10527.02,
+            "win_rate_pct": 89.5
+          },
+          {
+            "beta_bucket": ">=1.6 (Ultra Beta)",
+            "trades": 511,
+            "net_pnl_dollars": 41230.44,
+            "win_rate_pct": 89.0
+          }
+        ]
+      }
+    }
+  },
+  "plateau_robustness": {
+    "n_neighbors_tested": 18,
+    "n_beating_baseline_both_is_and_oos": 18,
+    "pct_beating_baseline_both": 100.0,
+    "is_ann_roc_range": [
+      27.37,
+      29.43
+    ],
+    "oos_ann_roc_range": [
+      7.93,
+      11.59
+    ],
+    "is_ann_roc_std": 0.689,
+    "oos_ann_roc_std": 0.901,
+    "neighbors": [
+      {
+        "tp_pct": 50.0,
+        "ann_roc_threshold": 35.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 29.058,
+        "oos_ann_roc": 10.229,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 50.0,
+        "ann_roc_threshold": 35.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 29.194,
+        "oos_ann_roc": 10.365,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 50.0,
+        "ann_roc_threshold": 40.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 29.305,
+        "oos_ann_roc": 10.376,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 50.0,
+        "ann_roc_threshold": 40.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 29.435,
+        "oos_ann_roc": 10.467,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 50.0,
+        "ann_roc_threshold": 50.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 29.058,
+        "oos_ann_roc": 10.441,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 50.0,
+        "ann_roc_threshold": 50.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 29.216,
+        "oos_ann_roc": 10.579,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 60.0,
+        "ann_roc_threshold": 35.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 28.312,
+        "oos_ann_roc": 10.49,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 60.0,
+        "ann_roc_threshold": 35.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 28.219,
+        "oos_ann_roc": 10.338,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 60.0,
+        "ann_roc_threshold": 40.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 28.627,
+        "oos_ann_roc": 11.438,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 60.0,
+        "ann_roc_threshold": 40.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 28.529,
+        "oos_ann_roc": 11.293,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 60.0,
+        "ann_roc_threshold": 50.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 28.289,
+        "oos_ann_roc": 11.586,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 60.0,
+        "ann_roc_threshold": 50.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 28.204,
+        "oos_ann_roc": 11.503,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 70.0,
+        "ann_roc_threshold": 35.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 27.701,
+        "oos_ann_roc": 9.778,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 70.0,
+        "ann_roc_threshold": 35.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 27.366,
+        "oos_ann_roc": 7.933,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 70.0,
+        "ann_roc_threshold": 40.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 27.783,
+        "oos_ann_roc": 10.831,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 70.0,
+        "ann_roc_threshold": 40.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 27.473,
+        "oos_ann_roc": 9.051,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 70.0,
+        "ann_roc_threshold": 50.0,
+        "itm_trigger_pct": -2.0,
+        "is_ann_roc": 27.69,
+        "oos_ann_roc": 11.207,
+        "beats_baseline_both": true
+      },
+      {
+        "tp_pct": 70.0,
+        "ann_roc_threshold": 50.0,
+        "itm_trigger_pct": 0.0,
+        "is_ann_roc": 27.378,
+        "oos_ann_roc": 9.455,
+        "beats_baseline_both": true
+      }
+    ]
+  },
+  "reproducibility_check": {
+    "checked": true,
+    "results_roll_defense_exists": true,
+    "winner_reproduced_is_ann_roc": 28.627,
+    "winner_reproduced_oos_ann_roc": 11.438,
+    "winner_reproduced_is_pnl": 106536.92,
+    "winner_reproduced_oos_pnl": 106064.08,
+    "matches_reported_28_63_and_11_44": true
+  },
+  "verified_winning_rulebook": {
+    "label": "WINNER: Hybrid (AnnROC>=40%/MinP20%/5d OR TP60%) + Wheel 1r (2% OTM, +28d, RollDn, CC 35d/60%TP)",
+    "profit_exit_policy": {
+      "mode": "hybrid",
+      "tp_pct": 60.0,
+      "ann_roc_threshold": 40.0,
+      "min_profit_pct": 20.0,
+      "min_hold_days": 5,
+      "dte_time_stop": 0
+    },
+    "roll_policy": {
+      "max_rolls": 1,
+      "trigger_type": "spot_otm_itm",
+      "itm_trigger_pct": -2.0,
+      "roll_dte": 28,
+      "roll_down_strike": true,
+      "min_roll_credit": 0.1,
+      "roll_cooldown_days": 7
+    },
+    "loss_or_wheel_policy": {
+      "mode": "wheel",
+      "cc_dte": 35,
+      "cc_tp_pct": 60.0,
+      "min_cc_premium": 0.05
+    }
+  },
+  "verified_cash_settled_runner_up": {
+    "label": "Cash-Settled Runner-Up: Hybrid (AnnROC>=50%/MinP30%/3d OR TP70%) + Roll 1x (2% OTM, +28d, RollDn, Cash-Settle)",
+    "profit_exit_policy": {
+      "mode": "hybrid",
+      "tp_pct": 70.0,
+      "ann_roc_threshold": 50.0,
+      "min_profit_pct": 30.0,
+      "min_hold_days": 3,
+      "dte_time_stop": 0
+    },
+    "roll_policy": {
+      "max_rolls": 1,
+      "trigger_type": "spot_otm_itm",
+      "itm_trigger_pct": -2.0,
+      "roll_dte": 28,
+      "roll_down_strike": true,
+      "min_roll_credit": 0.1,
+      "roll_cooldown_days": 7
+    },
+    "loss_or_wheel_policy": {
+      "mode": "cash_settle"
+    }
+  }
+}

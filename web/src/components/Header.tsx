@@ -47,9 +47,10 @@ export function Header({ asOfEt = "", itmCount = 0 }: HeaderProps) {
 
   const navLinks: { href: string; label: string; badge?: string }[] = [
     { href: "/", label: "Signals" },
-    { href: "/admin", label: "Admin" },
+    { href: "/covered-calls", label: "Covered Calls" },
     { href: "/evidence", label: "Historical Analysis" },
     { href: "/rules", label: "Rules" },
+    { href: "/admin", label: "Admin" },
   ];
 
   return (
