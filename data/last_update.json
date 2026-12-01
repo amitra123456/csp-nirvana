@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-11-20 11:32:11 EST",
-  "timestamp_raw": "2026-11-20T11:32:11.303240-05:00",
+  "last_updated": "2026-12-01 10:40:36 EST",
+  "timestamp_raw": "2026-12-01T10:40:36.879334-05:00",
   "status": "SUCCESS",
   "total_population": 160,
-  "qualified_setups_count": 12,
+  "qualified_setups_count": 3,
   "active_positions_count": 5,
-  "closed_trades_count": 926,
-  "next_scheduled_run": "2026-11-21 15:35:00 EST"
+  "closed_trades_count": 915,
+  "next_scheduled_run": "2026-12-02 15:35:00 EST"
 }
