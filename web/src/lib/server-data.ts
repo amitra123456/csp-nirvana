@@ -16,7 +16,7 @@ export async function readRepoJson<T = unknown>(relPath: string): Promise<T | nu
   }
   try {
     const res = await fetch(`https://raw.githubusercontent.com/amitra123456/csp-nirvana/main/${relPath}`, {
-      next: { revalidate: 300 },
+      cache: "no-store",
     });
     if (res.ok) return (await res.json()) as T;
   } catch (e) {
@@ -42,10 +42,10 @@ export async function getSnapshot(): Promise<Snapshot | null> {
     // Proceed to network fetch
   }
 
-  // 2. Fetch from GitHub raw with 5-minute revalidation
+  // 2. Fetch fresh snapshot from GitHub raw (no stale 5m cache)
   try {
-    const res = await fetch(GITHUB_RAW_URL, {
-      next: { revalidate: 300 },
+    const res = await fetch(`${GITHUB_RAW_URL}?t=${Math.floor(Date.now() / 30000)}`, {
+      cache: "no-store",
     });
     if (res.ok) {
       return (await res.json()) as Snapshot;
