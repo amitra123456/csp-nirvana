@@ -512,6 +512,30 @@ export default function SignalsPage() {
                             </div>
                             <span className="text-[11px] text-desk-secondary truncate max-w-[110px]">{s.name}</span>
                           </button>
+                          {s.news_sentiment && (
+                            <div className="mt-1">
+                              <span
+                                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold border ${
+                                  s.news_sentiment.is_deteriorating
+                                    ? "bg-rose-500/15 text-rose-300 border-rose-500/40"
+                                    : s.news_sentiment.trend === "improving"
+                                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
+                                    : "bg-desk-raised text-desk-tertiary border-desk-border"
+                                }`}
+                                title={
+                                  s.news_sentiment.headlines?.[0]?.headline
+                                    ? `5D: ${s.news_sentiment.score_5d > 0 ? "+" : ""}${s.news_sentiment.score_5d} vs 21D: ${s.news_sentiment.score_21d > 0 ? "+" : ""}${s.news_sentiment.score_21d} — ${s.news_sentiment.headlines[0].headline}`
+                                    : `5D: ${s.news_sentiment.score_5d} vs 21D: ${s.news_sentiment.score_21d}`
+                                }
+                              >
+                                {s.news_sentiment.is_deteriorating
+                                  ? "↓ Deteriorating"
+                                  : s.news_sentiment.trend === "improving"
+                                  ? "↑ Improving"
+                                  : "• Stable"}
+                              </span>
+                            </div>
+                          )}
                         </td>
 
                         {/* 2. Date of Signal */}
