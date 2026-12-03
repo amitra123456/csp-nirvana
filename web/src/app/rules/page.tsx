@@ -116,143 +116,113 @@ export default function RulesPage() {
           <div>
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-accent-favorable" />
-              <h2 className="text-lg font-bold text-text-primary">1. Nirvana Composite Scoring Model (0–100 Scale)</h2>
+              <h2 className="text-lg font-bold text-text-primary">1. Real-Data Composite Scoring Model (0–100 Scale)</h2>
             </div>
             <p className="text-xs text-text-muted mt-1">
-              Calculated strictly at the moment of order placement. Combines 7 orthogonal quantitative factors with binary event-risk deductions.
+              100% computed from real Alpaca bars, live option chains, and filed 4-quarter cash-flow statements across 5 real pillars (zero hardcoded constants or synthetic dark pool inputs).
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-lg bg-bg-raised border border-border-strong text-xs font-mono text-text-secondary">
-              Signals page (Core preset) shows: <strong className="text-accent-favorable">Score ≥ 65</strong>
+              Core preset shows: <strong className="text-accent-favorable">Score ≥ 65</strong>
             </span>
-            <span className="px-3 py-1 rounded-lg bg-accent-favorable/10 border border-accent-favorable/30 text-xs font-mono text-accent-favorable font-bold">
-              2X Conviction: Score ≥ 82.0
+            <span className="px-3 py-1 rounded-lg bg-bg-raised border border-border-strong text-xs font-mono text-text-secondary">
+              Sizing: <strong className="text-text-primary">Strict 1X (1 Contract)</strong>
             </span>
           </div>
         </div>
 
-        {/* 7 Scoring Factor Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* 5 Real Scoring Factor Cards + Hard Gates Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Factor 1: Cushion */}
           <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-text-muted uppercase">Factor 1 · Cushion</span>
-              <span className="text-xs font-mono font-bold text-accent-favorable">Max 20 pts</span>
+              <span className="text-xs font-mono font-bold text-accent-favorable">Max 25 pts</span>
             </div>
             <div className="text-sm font-bold text-text-primary">Beta-Adaptive Cushion</div>
             <p className="text-xs text-text-muted leading-relaxed">
-              Normalized against asset volatility: Target = <code>12% × √Beta</code>. Low-beta utilities require 10.5% cushion; high-beta growth requires 16.5% cushion.
+              Normalized against asset beta: Target = <code>12% × √Beta</code>. Rewards strikes sitting safely below current spot relative to stock volatility.
             </p>
             <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
-              Score = min(20, (Cushion / Target) × 16.0)
+              Score = min(25, (Cushion / Target) × 20.0)
             </div>
           </div>
 
-          {/* Factor 2: Valuation */}
+          {/* Factor 2: Technical Levels */}
           <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-text-muted uppercase">Factor 2 · Valuation</span>
+              <span className="text-xs font-mono text-text-muted uppercase">Factor 2 · Proven Levels</span>
+              <span className="text-xs font-mono font-bold text-accent-favorable">Max 25 pts</span>
+            </div>
+            <div className="text-sm font-bold text-text-primary">Backtest-Verified Support Shelves</div>
+            <p className="text-xs text-text-muted leading-relaxed">
+              Base 13.0 pts. <strong>+5 pts</strong> Strike ≤ 252d Macro VPOC (cut 63% OOS losers), <strong>+4 pts</strong> Strike ≤ 60d OTE 0.618 (cut 40% OOS losers), <strong>+3 pts</strong> Strike ≤ Macro Support. <strong>-4 pts</strong> High-Beta unshielded strike (β ≥ 1.30).
+            </p>
+            <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
+              Selectable as hard checkboxes on Signals page
+            </div>
+          </div>
+
+          {/* Factor 3: Valuation */}
+          <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-mono text-text-muted uppercase">Factor 3 · Valuation</span>
               <span className="text-xs font-mono font-bold text-accent-favorable">Max 20 pts</span>
             </div>
-            <div className="text-sm font-bold text-text-primary">Lens 1 Intrinsic Safety</div>
+            <div className="text-sm font-bold text-text-primary">4-Quarter Cash-Flow FCF Yield</div>
             <p className="text-xs text-text-muted leading-relaxed">
-              Based on Free Cash Flow (FCF) yield & Reverse DCF growth hurdles. Protects against capital impairment by screening out unhedged bubble valuations.
+              Computed directly from the last 4 quarterly cash-flow statements (<code>Operating Cash Flow − CapEx</code>). Analyst targets are shown separately and never trigger safety ratings.
             </p>
             <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
-              Score = min(20, FCF Yield % × 2.5)
+              Score = min(20, TTM FCF Yield % × 2.5)
             </div>
           </div>
 
-          {/* Factor 3: Technical Levels & Macro S/R */}
+          {/* Factor 4: Statistical PoS */}
           <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-text-muted uppercase">Factor 3 · Levels</span>
-              <span className="text-xs font-mono font-bold text-accent-favorable">Max 20 pts</span>
-            </div>
-            <div className="text-sm font-bold text-text-primary">Macro S/R & Trend Integration</div>
-            <p className="text-xs text-text-muted leading-relaxed">
-              Base 12.0 pts. <strong>+4 pts</strong> Golden Cross (50 &gt; 200 SMA), <strong>+3 pts</strong> Strike fortified under 1–2Y Macro Shelf, <strong>-4 pts</strong> Secular bear penalty. <strong>-4 pts</strong> High-Beta Mid-Air Suspension (β ≥ 1.30 above macro shelf).
-            </p>
-            <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
-              Points added when the strike sits below the support level
-            </div>
-          </div>
-
-          {/* Factor 4: Sentiment & Divergence */}
-          <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-text-muted uppercase">Factor 4 · Sentiment</span>
+              <span className="text-xs font-mono text-text-muted uppercase">Factor 4 · Probability</span>
               <span className="text-xs font-mono font-bold text-accent-favorable">Max 15 pts</span>
             </div>
-            <div className="text-sm font-bold text-text-primary">Whale Absorption Divergence</div>
+            <div className="text-sm font-bold text-text-primary">Market-Implied OTM Probability</div>
             <p className="text-xs text-text-muted leading-relaxed">
-              Multi-horizon news sentiment (1d/5d/20d) crossed with institutional dark pool flow. Detects retail panic selling into institutional block accumulation.
+              Derived directly from the live option chain delta: <code>(1 − |Δ|) × 100</code>. Measures market-priced odds of expiring out of the money.
             </p>
             <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
-              Whale Absorption: 15.0 pts | Neutral: 12.0 pts
+              Score = min(15, OTM Odds % × 0.15)
             </div>
           </div>
 
-          {/* Factor 5: Candlestick Confirmation */}
+          {/* Factor 5: Cycle ROC */}
           <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-text-muted uppercase">Factor 5 · Price Action</span>
-              <span className="text-xs font-mono font-bold text-accent-favorable">Max 10 pts</span>
+              <span className="text-xs font-mono text-text-muted uppercase">Factor 5 · Yield</span>
+              <span className="text-xs font-mono font-bold text-accent-favorable">Max 15 pts</span>
             </div>
-            <div className="text-sm font-bold text-text-primary">Whale Volume & Reversals</div>
+            <div className="text-sm font-bold text-text-primary">Cycle Return on Collateral (ROC)</div>
             <p className="text-xs text-text-muted leading-relaxed">
-              Hammer / Dragonfly lower wick rejection (+1.5 pts). <strong>+3.0 pts</strong> for Whale Volume Spike (≥ 1.8x 20d average) on an up close / rejection candle.
+              Return on cash-secured capital using the live bid (<code>Bid / Strike × 100</code>). Minimum 1.2% per cycle and $1.50 bid credit required.
             </p>
             <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
-              Volume spike = day volume ≥ 1.8× its 20-day average
+              Score = min(15, Cycle ROC % × 4.0)
             </div>
           </div>
 
-          {/* Factor 6: Statistical PoS */}
-          <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-text-muted uppercase">Factor 6 · Probability</span>
-              <span className="text-xs font-mono font-bold text-accent-favorable">Max 8 pts</span>
-            </div>
-            <div className="text-sm font-bold text-text-primary">Analytical & Structural PoS</div>
-            <p className="text-xs text-text-muted leading-relaxed">
-              Black-Scholes cumulative distribution function <code>N(d2)</code> augmented with structural support boosts. Strictly demands &gt;88% baseline PoS OTM.
-            </p>
-            <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
-              Score = min(8, ((PoS - 60) / 38) × 8.0)
-            </div>
-          </div>
-
-          {/* Factor 7: Cycle ROC */}
-          <div className="p-4 rounded-lg bg-bg-raised border border-border-subtle space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-text-muted uppercase">Factor 7 · Yield</span>
-              <span className="text-xs font-mono font-bold text-accent-favorable">Max 7 pts</span>
-            </div>
-            <div className="text-sm font-bold text-text-primary">Return on Collateral (ROC)</div>
-            <p className="text-xs text-text-muted leading-relaxed">
-              Return on cash-secured capital (<code>Bid / Strike × 100</code>). Filters out negligible premium; rewards 1.5%–2.5% 35-day cycle return.
-            </p>
-            <div className="text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
-              Score = min(7, (Cycle ROC / 2.5) × 7.0)
-            </div>
-          </div>
-
-          {/* Binary Risk Deductions */}
+          {/* Hard Screening Gates */}
           <div className="p-4 rounded-lg bg-bg-raised border border-accent-risk/30 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-accent-risk uppercase">Binary Penalties</span>
-              <span className="text-xs font-mono font-bold text-accent-risk">Up to -25 pts</span>
+              <span className="text-xs font-mono text-accent-risk uppercase">Hard Screening Gates</span>
+              <span className="text-xs font-mono font-bold text-accent-risk">Auto-Blocked</span>
             </div>
-            <div className="text-sm font-bold text-accent-risk">Blackout & Mid-Air Deductions</div>
+            <div className="text-sm font-bold text-accent-risk">Earnings, Liquidity &amp; Re-Entry</div>
             <p className="text-xs text-text-muted leading-relaxed">
-              <strong>-25 pts:</strong> Option spans earnings within 7 days (Rule 1 violation).<br />
-              <strong>-8 pts:</strong> Pre-earnings digestion window (8 to 14 days).<br />
-              <strong>-4 pts:</strong> High-Beta Mid-Air Suspension (β ≥ 1.30 above 2Y Macro Shelf).
+              <strong>Earnings Blackout:</strong> Hard-blocked 14 days before to 7 days after earnings.<br />
+              <strong>Liquidity:</strong> Bid &gt; $0, Spread ≤ 25% of mid, Open Interest <strong>≥ 25</strong>.<br />
+              <strong>FINRA TRF:</strong> 15m-delayed SIP Exchange D prints shown for context (0 score weight).
             </p>
             <div className="text-[11px] font-mono text-accent-risk pt-1 border-t border-border-subtle">
-              Severe jump-risk & growth blow-through elimination
+              Failing candidates move to Held Back ledger
             </div>
           </div>
         </div>
@@ -260,35 +230,35 @@ export default function RulesPage() {
         {/* Sizing & Conviction Matrix Table */}
         <div className="rounded-lg border border-border-subtle overflow-hidden">
           <div className="bg-bg-raised px-4 py-2.5 border-b border-border-subtle text-xs font-mono font-bold uppercase tracking-wider text-text-muted flex items-center justify-between">
-            <span>Score Conviction & Allocation Sizing Matrix</span>
-            <span>Sizing tiers</span>
+            <span>Position Sizing &amp; Re-Entry Rules</span>
+            <span>Strict 1-Contract Discipline</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-subtle text-xs font-mono">
             <div className="p-4 space-y-1.5 bg-accent-favorable/5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-accent-favorable">Tier 1: Score ≥ 82.0</span>
-                <span className="px-2 py-0.5 rounded bg-accent-favorable/20 text-accent-favorable font-bold">2X Conviction</span>
+                <span className="font-bold text-accent-favorable">Qualified: Score ≥ 65.0</span>
+                <span className="px-2 py-0.5 rounded bg-accent-favorable/20 text-accent-favorable font-bold">1X (1 Contract)</span>
               </div>
               <p className="text-text-muted text-[11px]">
-                Features Golden Cross + Macro Support Shelf fortification + Whale Volume absorption. Allocated 2 contracts.
+                Every qualified setup is sized at strictly <strong>1 cash-secured contract</strong> (zero margin, no unproven 2X multipliers).
               </p>
             </div>
             <div className="p-4 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-text-primary">Tier 2: Score 65.0 – 81.9</span>
-                <span className="px-2 py-0.5 rounded bg-bg-raised text-text-secondary font-bold border border-border-strong">1X Standard</span>
+                <span className="font-bold text-text-primary">2nd Concurrent Entry</span>
+                <span className="px-2 py-0.5 rounded bg-bg-raised text-text-secondary font-bold border border-border-strong">≥ 14d &amp; Lower Spot</span>
               </div>
               <p className="text-text-muted text-[11px]">
-                Solid qualified candidate meeting all cushion and institutional dealing range criteria. Allocated 1 contract.
+                Never open a 2nd put on an already-open ticker unless the 1st trade has been open <strong>≥ 14 days AND spot is lower</strong> than original entry.
               </p>
             </div>
             <div className="p-4 space-y-1.5 bg-accent-risk/5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-accent-risk">Tier 3: Score &lt; 65.0</span>
-                <span className="px-2 py-0.5 rounded bg-accent-risk/20 text-accent-risk font-bold">Filtered / Held Back</span>
+                <span className="font-bold text-accent-risk">Score &lt; 65.0 or Blocked</span>
+                <span className="px-2 py-0.5 rounded bg-accent-risk/20 text-accent-risk font-bold">Held Back</span>
               </div>
               <p className="text-text-muted text-[11px]">
-                Sub-par setup: deficient cushion, secular bear trend, or earnings proximity. Omitted from daily picks and placed in Held Back ledger.
+                Insufficient cushion, earnings blackout, OI &lt; 25, or wide spread. Omitted from daily picks and logged in Held Back.
               </p>
             </div>
           </div>
@@ -296,18 +266,18 @@ export default function RulesPage() {
       </div>
 
       {/* ========================================================================= */}
-      {/* SECTION 2: OPERATIONAL EXECUTION: DEFENSIVE ROLLING & ASSIGNMENT VS. LOSS */}
+      {/* SECTION 2: OPERATIONAL EXECUTION: PROFIT EXIT, ROLLING & WHEEL PROTOCOL */}
       {/* ========================================================================= */}
       <div className="space-y-6">
         <div>
-          <h2 className="text-lg font-bold text-text-primary">2. Operational Execution: Defensive Rolling &amp; Assignment vs. Loss Protocol</h2>
+          <h2 className="text-lg font-bold text-text-primary">2. Operational Execution: Profit Exit, 1-Roll Defense &amp; Wheel Protocol</h2>
           <p className="text-xs text-text-muted mt-1">
-            Systematic decision architecture governing multi-cycle defense: when to roll, the strict 2-roll hard ceiling, and the final assignment vs. stop-loss triage.
+            Walk-forward backtest-verified management rules (Year 1 IS → Year 2 OOS across 160 stocks): hybrid velocity profit-taking, strict 1-roll-down defense, and regime-aware Covered Calls on assignment.
           </p>
         </div>
 
         {/* ----------------------------------------------------------------------- */}
-        {/* CARD A: DEFENSIVE ROLLING RULES & THE 2-ROLL HARD CAP */}
+        {/* CARD A: PROFIT EXIT & 1-ROLL DEFENSIVE CAP */}
         {/* ----------------------------------------------------------------------- */}
         <div className="bg-bg-card border border-border-subtle rounded-xl p-6 space-y-6 shadow-sm">
           <div className="flex items-center gap-3 border-b border-border-subtle pb-4">
@@ -315,8 +285,8 @@ export default function RulesPage() {
               <RefreshCw className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-text-primary">Defensive Rolling Rules &amp; The Strict 2-Roll Cap</h3>
-              <p className="text-xs text-text-muted">Why we never roll indefinitely, and how 2 defensive rolls protect capital velocity</p>
+              <h3 className="text-base font-bold text-text-primary">Hybrid Profit Exit &amp; Strict 1-Roll Down Cap</h3>
+              <p className="text-xs text-text-muted">Outperformed 50% TP / 2-roll baseline across 0%, 5%, and 10% slippage stress tests</p>
             </div>
           </div>
 
@@ -324,26 +294,26 @@ export default function RulesPage() {
             {/* The 3 Hard Guardrails */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-3.5 rounded-lg bg-bg-raised border border-border-subtle space-y-1.5">
-                <span className="text-[11px] font-bold text-accent-favorable uppercase">Guardrail 1 · Credit Rule</span>
-                <div className="text-sm font-bold text-text-primary">Net Credit ≥ +$0.20</div>
+                <span className="text-[11px] font-bold text-accent-favorable uppercase">Exit · Hybrid Profit Target</span>
+                <div className="text-sm font-bold text-text-primary">40% Ann. ROC or 60% Max Profit</div>
                 <p className="text-[11px] text-text-muted font-sans leading-relaxed">
-                  Every roll must collect fresh premium. <strong>Never pay a debit to roll</strong>. If rolling requires a debit, extrinsic value has evaporated—stop rolling immediately.
+                  Close when realized annualized ROC hits <strong>≥ 40%</strong> (after ≥ 5 days &amp; ≥ 20% credit), <strong>OR</strong> at <strong>60% of max profit</strong> (GTC limit at <code>0.40 × credit</code>) — whichever comes first.
                 </p>
               </div>
 
               <div className="p-3.5 rounded-lg bg-bg-raised border border-border-subtle space-y-1.5">
-                <span className="text-[11px] font-bold text-accent-favorable uppercase">Guardrail 2 · Timing / Delta</span>
-                <div className="text-sm font-bold text-text-primary">|Δ| ≥ 0.40 or Spot &lt; Strike × 1.02</div>
+                <span className="text-[11px] font-bold text-accent-favorable uppercase">Roll · Trigger &amp; Credit</span>
+                <div className="text-sm font-bold text-text-primary">Spot ≤ Strike × 1.02 · Credit ≥ $0.10</div>
                 <p className="text-[11px] text-text-muted font-sans leading-relaxed">
-                  Roll strictly when tested in the optimal extrinsic ATM window. Do not roll prematurely when the put is comfortably OTM.
+                  When spot drops within <strong>2% of strike</strong>, roll <strong>down 1 strike &amp; out +28 days</strong> if net credit ≥ <strong>$0.10</strong> (else same strike out +28d for ≥ $0.10 credit). <strong>Never pay a debit.</strong>
                 </p>
               </div>
 
               <div className="p-3.5 rounded-lg bg-accent-favorable/5 border border-accent-favorable/30 space-y-1.5">
-                <span className="text-[11px] font-bold text-accent-favorable uppercase">Guardrail 3 · Hard Ceiling</span>
-                <div className="text-sm font-bold text-emerald-400">Strict Cap: Max 2 Rolls (3 Cycles)</div>
+                <span className="text-[11px] font-bold text-accent-favorable uppercase">Ceiling · Hard Cap</span>
+                <div className="text-sm font-bold text-emerald-400">Strict Cap: Max 1 Roll (No Stop-Loss)</div>
                 <p className="text-[11px] text-text-muted font-sans leading-relaxed">
-                  Total campaign age capped at <strong>~90–105 calendar days</strong>. If still tested after Roll #2, you are forbidden from rolling a 3rd time.
+                  Maximum <strong>1 roll per trade</strong>. Do <strong>not</strong> use mechanical % ITM or credit-multiple stop-losses (proven to whipsaw OOS). After 1 roll, take assignment and transition to the <strong>Covered Calls</strong> playbook.
                 </p>
               </div>
             </div>
@@ -382,7 +352,7 @@ export default function RulesPage() {
             </div>
             <div>
               <h3 className="text-base font-bold text-text-primary">Assignment vs. Taking the Loss Triage Protocol</h3>
-              <p className="text-xs text-text-muted">Decision tree for deep ITM positions (&gt;7% ITM) or expiration when Roll #2 has completed</p>
+              <p className="text-xs text-text-muted">Decision tree when Roll #1 has completed, rolling requires a debit, or expiration arrives ITM</p>
             </div>
           </div>
 
@@ -390,11 +360,11 @@ export default function RulesPage() {
             {/* Condition Header */}
             <div className="p-3.5 rounded-lg bg-bg-raised border border-border-subtle">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-text-primary">TRIGGER CONDITION: Deep ITM (&gt;7%), Expiration, or Roll #2 Completed</span>
+                <span className="font-bold text-text-primary">TRIGGER CONDITION: Roll #1 Completed, Debit Roll Required, or Expiration ITM</span>
                 <span className="text-accent-risk text-[11px] font-bold">Rolling Prohibited</span>
               </div>
               <p className="text-text-muted text-[11px] mt-1 font-sans">
-                When Roll #2 expires below strike or stock drops deeply ITM, paying a debit to roll is forbidden. The trader executes one of two disciplined choices:
+                Once your 1 allowed roll completes or a net-credit roll (≥ $0.10) is unavailable, paying a debit to roll is forbidden. Execute one of two disciplined choices:
               </p>
             </div>
 
@@ -422,8 +392,8 @@ export default function RulesPage() {
                       <li><strong>Take Physical Delivery:</strong> Accept assignment of 100 shares per contract at Strike $K.</li>
                       <li><strong>Zero Margin Borrow:</strong> Position is funded 100% with cash collateral already held in the account. Zero risk of liquidation.</li>
                       <li><strong>Calculate Net Cost Basis:</strong> <code>Basis = Strike - Total Cumulative Credits Collected</code>.</li>
-                      <li><strong>Launch Covered Call Ladder:</strong> Immediately sell 30–45 DTE OTM Covered Calls at or above Net Basis (<code>Call Strike ≥ Basis</code>).</li>
-                      <li><strong>Compound Premium:</strong> Collect monthly call dividends while waiting for mean-reversion.</li>
+                      <li><strong>Regime-Aware Covered Calls:</strong> Hold shares uncovered in Bull, Bear, or Low-IV regimes. Only in <strong>Sideways + High IV</strong>, sell <strong>0.20Δ / 21 DTE</strong> calls at <code>Strike ≥ Net Basis</code> (50% TP; Taxable rolls up &amp; out at 2% OTM for ≤ $0.50 debit to maintain 0% call-away). See the <strong>Covered Calls</strong> tab for full IRA vs. Taxable rules.</li>
+                      <li><strong>Reinvest Credits:</strong> Sweep net call income into additional shares to compound long-term share count.</li>
                     </ol>
                   </div>
                 </div>
