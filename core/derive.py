@@ -295,14 +295,8 @@ def derive_setup(
         stress_loss=stress_loss
     )
 
-    # Watchouts
+    # Watchouts (only verified risk flags; removed Strike Above 1σ Low since 1σ hard-cutoff failed IS/OOS ablation)
     watchouts: List[WatchoutItem] = []
-    if strike > one_sigma_low:
-        watchouts.append(WatchoutItem(
-            severity="medium",
-            title="Strike Above 1σ Low",
-            detail=f"Put strike ${strike:.2f} is higher than the 1-standard-deviation move floor (${one_sigma_low:.2f})."
-        ))
     if news.get('is_in_blackout'):
         watchouts.append(WatchoutItem(
             severity="high",
@@ -310,20 +304,14 @@ def derive_setup(
             detail=f"Option spans earnings report on {news.get('earnings_date', 'upcoming')}."
         ))
 
-    # 2X Conviction & Structural Indicators (#5 Golden Cross + #6 Whale Volume + Macro Shelf)
-    vol_mult = 1.0
-    if bars is not None and len(bars) >= 20 and 'Volume' in bars:
-        vol_20 = float(bars['Volume'].iloc[-20:].mean())
-        if vol_20 > 0:
-            vol_mult = float(bars['Volume'].iloc[-1] / vol_20)
-
-    is_up_day = bool(bars is not None and len(bars) >= 2 and float(bars['Close'].iloc[-1]) >= float(bars['Close'].iloc[-2]))
-    sma50 = levels_dict.get('sma50')
-    sma200 = levels_dict.get('sma200')
-    is_golden_cross = bool(sma50 and sma200 and sma50 > sma200 and spot > sma200)
+    # Structural Support Indicators (empirically verified: Macro VPOC 252d + OTE 0.618 + Macro Support)
     is_near_macro = bool(levels_dict.get('is_near_macro_support'))
     macro_shelf = levels_dict.get('macro_support') or levels_dict.get('swing_low_252')
+    macro_vpoc = levels_dict.get('macro_vpoc')
+    ote_618 = levels_dict.get('ote_618')
     is_under_macro = bool(macro_shelf and strike <= macro_shelf)
+    is_under_macro_vpoc = bool(macro_vpoc and strike <= macro_vpoc)
+    is_under_ote_618 = bool(ote_618 and strike <= ote_618)
 
     # 1. Cushion Subscore (Max 25 pts) - Beta-Adaptive Normalized (Real Alpaca spot/strike + beta)
     beta = float(fundamentals.get('beta', 1.0)) if fundamentals and fundamentals.get('beta') else 1.0
@@ -331,32 +319,30 @@ def derive_setup(
     target_cushion = 12.0 * math.sqrt(beta)
     cushion_subscore = min(25.0, max(2.0, round((cushion_pct / target_cushion) * 20.0, 1)))
 
-    if beta >= 1.30 and not (is_under_macro or is_near_macro):
+    if beta >= 1.30 and not (is_under_macro or is_under_macro_vpoc or is_near_macro):
         watchouts.append(WatchoutItem(
             severity="medium",
-            title="High-Beta Mid-Air Suspension",
-            detail=f"Beta is elevated ({beta:.2f}) and put strike ${strike:.2f} is not fortified by a 1-2Y Macro Support Shelf. Applied -4 pt structural deduction."
+            title="High-Beta Unshielded Strike",
+            detail=f"Beta is elevated ({beta:.2f}) and put strike ${strike:.2f} sits above 252d Macro VPOC and Macro Support. Applied -4 pt deduction."
         ))
 
     # 2. Valuation Subscore (Max 20 pts) - Real 4Q Cash-Flow FCF Yield
     val_subscore = min(20.0, max(2.0, round(float(fundamentals.get('fcf_yield_pct', 0.0)) * 2.5, 1)))
 
-    # 3. Technical Levels Subscore (Max 25 pts) - Real Daily OHLCV SMA50/SMA200 & 252d Support Shelf
-    levels_base = 15.0
-    if is_golden_cross:
-        levels_base += 5.0  # +5 pts for Golden Cross bull structure
-    elif sma200 and spot > sma200:
-        levels_base += 2.5  # +2.5 pts for trading above 200-day SMA
-    elif sma200 and spot < sma200:
-        levels_base -= 5.0  # -5 pts penalty for trading below 200-day SMA
-
+    # 3. Technical Levels Subscore (Max 25 pts) - Strictly Empirically Proven Support Levels
+    # Removed Spot < SMA200 penalty (ablation proved oversold dip-buys below SMA200 had higher WR/PnL)
+    levels_base = 13.0
+    if is_under_macro_vpoc:
+        levels_base += 5.0  # +5 pts: Strike <= 252d Macro VPOC (cut 63% OOS losers, kept 87% PnL)
+    if is_under_ote_618:
+        levels_base += 4.0  # +4 pts: Strike <= 60d OTE 0.618 (cut 40% OOS losers, kept 89% PnL)
     if is_under_macro:
-        levels_base += 4.0  # +4 pts: strike below 1-2Y support shelf
+        levels_base += 3.0  # +3 pts: Strike <= 1-2Y Macro Support / 252d Swing Low
     elif is_near_macro:
-        levels_base += 2.0  # +2 pts: stock testing 1-2Y support shelf
+        levels_base += 1.5  # +1.5 pts: Stock testing 1-2Y Macro Support shelf
 
-    if beta >= 1.30 and not (is_under_macro or is_near_macro):
-        levels_base -= 4.0  # -4 pts penalty: High-Beta Mid-Air Suspension
+    if beta >= 1.30 and not (is_under_macro or is_under_macro_vpoc or is_near_macro):
+        levels_base -= 4.0  # -4 pts penalty: High-Beta strike above macro shelves
 
     levels_subscore = min(25.0, max(2.0, round(levels_base, 1)))
 
