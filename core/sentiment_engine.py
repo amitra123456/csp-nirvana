@@ -329,31 +329,35 @@ def compute_multi_horizon_sentiment(
             "color": col
         })
 
-    # Sentiment vs. Dark Pool Divergence Evaluation
-    # This is the core quantitative alpha signal: strictly requires net dark pool accumulation
-    if score_5d <= -10.0 and dark_pool_ratio_pct >= 45.0 and is_accumulating is True:
+    # Sentiment vs. Dark Pool Divergence Evaluation (only when real dark pool data is available)
+    if dark_pool_ratio_pct is None:
+        divergence_signal = "⚖️ Sentiment Only (No Dark Pool Feed)"
+        divergence_badge = "⚖️ Sentiment Only"
+        divergence_color = "#38BDF8"
+        divergence_desc = (
+            f"5D news sentiment score is {score_5d:+.1f}. No live off-exchange dark pool feed is connected; "
+            f"standard systematic parameters apply."
+        )
+    elif score_5d <= -10.0 and dark_pool_ratio_pct >= 45.0 and is_accumulating is True:
         divergence_signal = "💎 Whale Absorption of FUD"
         divergence_badge = "💎 Whale Absorption"
         divergence_color = "#06B6D4"
         divergence_desc = (
-            f"Negative media headlines ({score_5d:+.1f} 5D Sentiment) are inflating option IV to peak prices, "
-            f"while institutional whales are aggressively soaking up shares off-exchange ({dark_pool_ratio_pct:.1f}% DPI). "
-            f"Textbook high-conviction CSP entry setup."
+            f"Negative media headlines ({score_5d:+.1f} 5D Sentiment) with off-exchange absorption ({dark_pool_ratio_pct:.1f}% DPI)."
         )
     elif score_5d >= 20.0 and dark_pool_ratio_pct < 35.0:
-        divergence_signal = "⚠️ Retail Hype / Whale Distribution"
+        divergence_signal = "⚠️ Retail Hype / Distribution"
         divergence_badge = "⚠️ Retail FOMO Trap"
         divergence_color = "#F59E0B"
         divergence_desc = (
-            f"Media headlines are overly euphoric ({score_5d:+.1f} 5D Sentiment), but off-exchange institutional buying is weak "
-            f"({dark_pool_ratio_pct:.1f}% DPI). High risk of cycle exhaustion."
+            f"Media headlines are elevated ({score_5d:+.1f} 5D Sentiment) with low off-exchange share ({dark_pool_ratio_pct:.1f}% DPI)."
         )
     elif score_5d <= -25.0 and dark_pool_ratio_pct < 35.0:
-        divergence_signal = "🔴 Real Breakdown / Liquidation"
-        divergence_badge = "🔴 Institutional Liquidation"
+        divergence_signal = "🔴 Negative Sentiment & Low Off-Exchange Share"
+        divergence_badge = "🔴 Breakdown Risk"
         divergence_color = "#EF4444"
         divergence_desc = (
-            f"Severe negative news sentiment ({score_5d:+.1f}) combined with low off-exchange absorption ({dark_pool_ratio_pct:.1f}% DPI). "
+            f"Negative news sentiment ({score_5d:+.1f}) with low off-exchange share ({dark_pool_ratio_pct:.1f}% DPI). "
             f"Enforce mandatory ≥12% defensive cushion."
         )
     else:
@@ -361,8 +365,7 @@ def compute_multi_horizon_sentiment(
         divergence_badge = "⚖️ Balanced Flow"
         divergence_color = "#38BDF8"
         divergence_desc = (
-            f"5D sentiment ({score_5d:+.1f}) aligns normally with institutional volume ({dark_pool_ratio_pct:.1f}% DPI). "
-            f"Standard systematic parameters apply."
+            f"5D sentiment ({score_5d:+.1f}) aligns normally with off-exchange share ({dark_pool_ratio_pct:.1f}% DPI)."
         )
 
     result = {

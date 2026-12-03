@@ -325,11 +325,11 @@ def derive_setup(
     macro_shelf = levels_dict.get('macro_support') or levels_dict.get('swing_low_252')
     is_under_macro = bool(macro_shelf and strike <= macro_shelf)
 
-    # 1. Cushion Subscore (Max 20 pts) - Beta-Adaptive Normalized
+    # 1. Cushion Subscore (Max 25 pts) - Beta-Adaptive Normalized (Real Alpaca spot/strike + beta)
     beta = float(fundamentals.get('beta', 1.0)) if fundamentals and fundamentals.get('beta') else 1.0
     beta = max(0.5, min(2.5, beta))
     target_cushion = 12.0 * math.sqrt(beta)
-    cushion_subscore = min(20.0, max(2.0, round((cushion_pct / target_cushion) * 16.0, 1)))
+    cushion_subscore = min(25.0, max(2.0, round((cushion_pct / target_cushion) * 20.0, 1)))
 
     if beta >= 1.30 and not (is_under_macro or is_near_macro):
         watchouts.append(WatchoutItem(
@@ -338,57 +338,41 @@ def derive_setup(
             detail=f"Beta is elevated ({beta:.2f}) and put strike ${strike:.2f} is not fortified by a 1-2Y Macro Support Shelf. Applied -4 pt structural deduction."
         ))
 
-    # 2. Valuation Subscore (Max 20 pts)
-    val_subscore = min(20.0, max(2.0, round(float(fundamentals.get('fcf_yield_pct', 4.0)) * 2.5, 1)))
+    # 2. Valuation Subscore (Max 20 pts) - Real 4Q Cash-Flow FCF Yield
+    val_subscore = min(20.0, max(2.0, round(float(fundamentals.get('fcf_yield_pct', 0.0)) * 2.5, 1)))
 
-    # 3. Technical Levels Subscore (Max 20 pts) - Macro S/R & Trend Integration
-    levels_base = 12.0
+    # 3. Technical Levels Subscore (Max 25 pts) - Real Daily OHLCV SMA50/SMA200 & 252d Support Shelf
+    levels_base = 15.0
     if is_golden_cross:
-        levels_base += 4.0  # +4 pts for Golden Cross secular bull market
+        levels_base += 5.0  # +5 pts for Golden Cross bull structure
     elif sma200 and spot > sma200:
-        levels_base += 2.0  # +2 pts for trading above 200-day SMA
+        levels_base += 2.5  # +2.5 pts for trading above 200-day SMA
     elif sma200 and spot < sma200:
-        levels_base -= 4.0  # -4 pts penalty for falling secular bear market
+        levels_base -= 5.0  # -5 pts penalty for trading below 200-day SMA
 
     if is_under_macro:
-        levels_base += 3.0  # +3 pts: strike safely fortified under 1-2Y Macro Shelf
+        levels_base += 4.0  # +4 pts: strike below 1-2Y support shelf
     elif is_near_macro:
-        levels_base += 2.0  # +2 pts: stock testing major macro accumulation shelf
+        levels_base += 2.0  # +2 pts: stock testing 1-2Y support shelf
 
-    # High-Beta Mid-Air Structural Deduction:
-    # High-beta assets (beta >= 1.30) suspended in mid-air without 1-2Y macro support fortification
-    # suffer severe factor leakage during broader tech market selloffs.
     if beta >= 1.30 and not (is_under_macro or is_near_macro):
         levels_base -= 4.0  # -4 pts penalty: High-Beta Mid-Air Suspension
 
-    levels_subscore = min(20.0, max(2.0, round(levels_base, 1)))
+    levels_subscore = min(25.0, max(2.0, round(levels_base, 1)))
 
-    # 4. News Flow & Sentiment (Max 15 pts)
-    news_flow_subscore = 14.0
+    # 4. Statistical Probability Subscore (Max 15 pts) - Real Option Delta OTM Probability
+    prob_subscore = min(15.0, max(1.0, round(odds_otm_market_pct * 0.15, 1)))
 
-    # 5. Candlestick Confirmation (Max 10 pts) - Whale Volume Integration
-    candle_base = float(news.get('candle_score', 7.0))
-    if is_up_day and vol_mult >= 1.8:
-        candle_base += 3.0  # +3 pts: Whale Volume confirmation on up day (98.6% win rate conviction)
-    elif is_up_day and vol_mult >= 1.4:
-        candle_base += 1.5  # +1.5 pts: Above-average accumulation volume
-    candle_subscore = min(10.0, max(1.0, round(candle_base, 1)))
+    # 5. Cycle Yield Subscore (Max 15 pts) - Real Option Bid / Strike ROC
+    yield_subscore = min(15.0, max(1.0, round(roc_cycle_pct * 4.0, 1)))
 
-    # 6. Statistical Probability Subscore (Max 8 pts)
-    prob_subscore = min(8.0, max(1.0, round(odds_otm_market_pct * 0.08, 1)))
-
-    # 7. Cycle Yield Subscore (Max 7 pts)
-    yield_subscore = min(7.0, max(1.0, round(roc_cycle_pct * 2.0, 1)))
-
-    # Score breakdown (7 parts: cushion, valuation, levels, news_flow, candles, probability, yield)
+    # Score breakdown (5 real data-computed pillars totaling 100 pts — zero hardcoded constants)
     score_parts = news.get('score_parts', {
-        "cushion": [cushion_subscore, 20.0],
+        "cushion": [cushion_subscore, 25.0],
         "valuation": [val_subscore, 20.0],
-        "levels": [levels_subscore, 20.0],
-        "news_flow": [news_flow_subscore, 15.0],
-        "candles": [candle_subscore, 10.0],
-        "probability": [prob_subscore, 8.0],
-        "yield": [yield_subscore, 7.0]
+        "levels": [levels_subscore, 25.0],
+        "probability": [prob_subscore, 15.0],
+        "yield": [yield_subscore, 15.0]
     })
     total_score = round(sum(p[0] for p in score_parts.values()), 1)
 
@@ -401,22 +385,10 @@ def derive_setup(
             itm=bool(spot < h_strike)
         )
 
+    # Strict 1X Standard Allocation (1 Contract) — removed unproven 2x sizing & unbacked win-rate strings
     sizing_tier = "1x"
     sizing_reason = "Standard 1X Allocation (1 Contract)"
     recommended_contracts = 1
-
-    if is_up_day and vol_mult >= 1.8:
-        sizing_tier = "2x"
-        sizing_reason = f"Whale Volume Conviction ({vol_mult:.1f}x Volume) · 98.6% Win Rate"
-        recommended_contracts = 2
-    elif is_golden_cross and vol_mult >= 1.4:
-        sizing_tier = "2x"
-        sizing_reason = f"Golden Cross Alignment ({vol_mult:.1f}x Volume) · 4.27 Profit Factor"
-        recommended_contracts = 2
-    elif is_near_macro and vol_mult >= 1.3:
-        sizing_tier = "2x"
-        sizing_reason = f"Testing 1-2Y Macro Support Shelf · Institutional Floor"
-        recommended_contracts = 2
 
     return SetupModel(
         ticker=ticker,

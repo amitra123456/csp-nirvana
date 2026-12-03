@@ -366,22 +366,22 @@ def run_candle_by_candle_population_sim(data_dir: Path = DATA_DIR) -> Dict[str, 
                 del active_trades[sym]
                 continue
 
-            # Defensive Roll: When tested (delta > 0.40 or spot < strike * 1.02), roll out 35 days for net credit
+            # Defensive Roll: When tested (delta > 0.40 or spot < strike * 1.02), roll out 35 days ONLY if genuine net credit >= $0.10
             if (delta > 0.40 or cur_spot < trade['strike'] * 1.02) and trade['rolls'] < 2:
                 new_dte = 35
                 new_expiry = cur_date + timedelta(days=new_dte)
                 new_opt_prem = bs_put(cur_spot, trade['strike'], new_dte / 365.0, r=0.045, sigma=sigma)
                 debit_old = cur_opt_price
-                net_roll_credit = max(0.20, new_opt_prem - debit_old)
-
-                trade['expiry'] = str(new_expiry)
-                trade['entry_date_dt'] = cur_date
-                trade['entry_date'] = cur_date_str
-                trade['entry_price'] = round(trade['entry_price'] + net_roll_credit, 2)
-                trade['dte_at_entry'] = new_dte
-                trade['rolls'] += 1
-                trade['exit_type_notes'] = f"Rolled +${net_roll_credit:.2f} credit"
-                continue
+                net_roll_credit = new_opt_prem - debit_old
+                if net_roll_credit >= 0.10:
+                    trade['expiry'] = str(new_expiry)
+                    trade['entry_date_dt'] = cur_date
+                    trade['entry_date'] = cur_date_str
+                    trade['entry_price'] = round(trade['entry_price'] + net_roll_credit, 2)
+                    trade['dte_at_entry'] = new_dte
+                    trade['rolls'] += 1
+                    trade['exit_type_notes'] = f"Rolled +${net_roll_credit:.2f} credit"
+                    continue
 
             # Exit Condition B: Expiration
             if rem_dte <= 0:

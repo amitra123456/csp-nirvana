@@ -185,7 +185,44 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
     out_of_rolls_count = 0
     itm_assignment_sum = 0.0
 
-    for pos_raw in raw_positions:
+    # Fetch live Alpaca option quotes for open positions (never guess marks with a formula)
+    live_pos_quotes: Dict[str, Dict[str, Any]] = {}
+    if raw_positions and os.getenv("ALPACA_API_KEY") and os.getenv("ALPACA_SECRET_KEY"):
+        try:
+            from alpaca.data.historical.option import OptionHistoricalDataClient
+            from alpaca.data.requests import OptionSnapshotRequest
+            opt_client = OptionHistoricalDataClient(
+                api_key=os.getenv("ALPACA_API_KEY"),
+                secret_key=os.getenv("ALPACA_SECRET_KEY"),
+            )
+            occ_map: Dict[str, str] = {}
+            for idx_p, pos_raw in enumerate(raw_positions):
+                try:
+                    tkr = str(pos_raw["ticker"]).upper().strip()
+                    exp_dt = pd.to_datetime(pos_raw["expiry"]).strftime("%y%m%d")
+                    stk_int = int(round(float(pos_raw["strike"]) * 1000))
+                    occ_sym = f"{tkr}{exp_dt}P{stk_int:08d}"
+                    occ_map[f"{idx_p}"] = occ_sym
+                except Exception:
+                    continue
+            if occ_map:
+                snaps = opt_client.get_option_snapshot(OptionSnapshotRequest(symbol_or_symbols=list(occ_map.values())))
+                for idx_k, occ_sym in occ_map.items():
+                    snap = snaps.get(occ_sym) if isinstance(snaps, dict) else None
+                    if snap is not None and getattr(snap, "latest_quote", None) is not None:
+                        q = snap.latest_quote
+                        b_px = float(q.bid_price or 0.0)
+                        a_px = float(q.ask_price or 0.0)
+                        if b_px > 0 and a_px >= b_px:
+                            live_pos_quotes[idx_k] = {
+                                "bid": round(b_px, 2),
+                                "ask": round(a_px, 2),
+                                "source": "alpaca:live_option_quote",
+                            }
+        except Exception as e:
+            logger.warning(f"Live option quote lookup for open positions failed: {e}")
+
+    for idx_p, pos_raw in enumerate(raw_positions):
         sym = pos_raw['ticker']
         # Load daily bar for spot quote
         csv_file = DATA_DIR / f"{sym}.csv"
@@ -199,12 +236,10 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
                 pass
 
         quote_dict = {"price": spot_px}
-        # In absence of live quote, derive from open credit and spot distance
-        opt_quote = {
-            "bid": round(max(0.05, float(pos_raw.get('strike', 100.0)) - spot_px + float(pos_raw.get('open_credit', 2.0)) * 0.4), 2),
-            "ask": round(max(0.10, float(pos_raw.get('strike', 100.0)) - spot_px + float(pos_raw.get('open_credit', 2.0)) * 0.45), 2),
-            "source": "alpaca:indicative"
-        }
+        opt_quote = live_pos_quotes.get(
+            f"{idx_p}",
+            {"bid": 0.0, "ask": 0.0, "source": "quote_unavailable"},
+        )
         p_derived = derive_position(pos_raw, quote_dict, opt_quote)
         derived_positions.append(p_derived)
 
@@ -227,7 +262,7 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
         itm_assignment_value=round(itm_assignment_sum, 2)
     )
 
-    # Step 3: Candidate Screener & Setup Derivation
+    # Step 3: Candidate Screener & Setup Derivation (Hard-block earnings 14d before to 7d after)
     scan_results, ohlcv_cache = run_screener(
         tickers=ALL_108_CANDIDATES,
         target_dte=DEFAULTS["target_dte"],
@@ -236,7 +271,7 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
         min_roc_pct=DEFAULTS["min_roc_pct"],
         red_only=False,
         enforce_bear_cushion=True,
-        exclude_critical_blackout=False
+        exclude_critical_blackout=True
     )
 
     # Validation Gates Enforcement
@@ -246,6 +281,14 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
     for r in scan_results:
         ticker = r['ticker']
         sym_df = ohlcv_cache.get(ticker)
+
+        # Hard Earnings Blackout Gate (14 days before to 7 days after earnings)
+        if r.get("is_in_blackout"):
+            held_back.append(HeldBackModel(
+                ticker=ticker,
+                reason=f"Earnings blackout ({r.get('earnings_date', 'upcoming')} — hard-blocked 14d before to 7d after)"
+            ))
+            continue
 
         # Blackout: no new setup on a stock within N trading days of opening a position on it
         blackout_reason = held_position_blackout_reason(

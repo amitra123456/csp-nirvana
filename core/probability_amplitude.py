@@ -263,7 +263,7 @@ def compute_probability_and_amplitude(
             vol_ratio = float(df['Volume'].iloc[-1] / vol_20)
             is_up = bool(len(df) >= 2 and float(df['Close'].iloc[-1]) >= float(df['Close'].iloc[-2]))
             if is_up and vol_ratio >= 1.8:
-                candle_subscore += 3.0  # Whale Volume confirmation (+3 pts, 98.6% Win Rate)
+                candle_subscore += 3.0  # High-volume up-day confirmation (+3 pts)
             elif is_up and vol_ratio >= 1.4:
                 candle_subscore += 1.5
 

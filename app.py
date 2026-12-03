@@ -1050,7 +1050,7 @@ with tab_ticket:
             <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 6px; padding: 10px 14px; margin-top: 14px; display: flex; justify-content: space-between; align-items: center;">
                 <div>
                     <span style="color: #F59E0B; font-weight: 700; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace;">🔥 2X HIGH-CONVICTION SIZING RECOMMENDED (2 CONTRACTS)</span>
-                    <div style="color: #8792A2; font-size: 0.75rem; margin-top: 2px;">{sizing_reason} &middot; 97.6%–98.6% Historical Win Rate</div>
+                    <div style="color: #8792A2; font-size: 0.75rem; margin-top: 2px;">{sizing_reason}</div>
                 </div>
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.80rem; font-weight: 700; color: #F59E0B; background: rgba(245, 158, 11, 0.2); padding: 4px 10px; border-radius: 4px;">
                     2X Collateral: ${collateral_val * 2:,.0f} &middot; Credit: ${credit_val * 2:,.0f}
