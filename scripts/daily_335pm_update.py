@@ -426,6 +426,47 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
     except Exception as e:
         logger.warning(f"Delayed SIP FINRA TRF enrichment skipped: {e}")
 
+    # Enrich top qualified setups with real multi-horizon news sentiment (Alpaca News / RSS — 0 score weight, user filter)
+    try:
+        from core.sentiment_engine import compute_multi_horizon_sentiment
+        from core.snapshot_models import NewsSentimentTelemetry, NewsHeadline
+        for setup_obj in setups_list[:15]:
+            sent = compute_multi_horizon_sentiment(
+                setup_obj.ticker,
+                dark_pool_ratio_pct=None,
+                is_accumulating=False,
+                force_refresh=True,
+            )
+            if sent and sent.get("recent_headlines"):
+                s5 = float(sent.get("score_5d", 0.0))
+                s10 = float(sent.get("score_10d", 0.0))
+                s21 = float(sent.get("score_21d", 0.0))
+                mom = round(s5 - s21, 1)
+                is_det = bool(mom <= -10.0 or s5 <= -15.0)
+                tr_lbl = "deteriorating" if is_det else ("improving" if mom >= 10.0 else "stable")
+                hl_list = [
+                    NewsHeadline(
+                        date=str(h.get("date", "")),
+                        headline=str(h.get("headline", ""))[:160],
+                        polarity=str(h.get("polarity", "Neutral")),
+                    )
+                    for h in sent.get("recent_headlines", [])[:3]
+                ]
+                setup_obj.news_sentiment = NewsSentimentTelemetry(
+                    source="alpaca_news",
+                    article_count_5d=int(sent.get("article_count_5d", len(hl_list))),
+                    article_count_21d=int(sent.get("article_count_21d", len(hl_list))),
+                    score_5d=s5,
+                    score_10d=s10,
+                    score_21d=s21,
+                    momentum_delta=mom,
+                    trend=tr_lbl,
+                    is_deteriorating=is_det,
+                    headlines=hl_list,
+                )
+    except Exception as e:
+        logger.warning(f"News sentiment enrichment skipped: {e}")
+
     # Step 4: Backtest Simulation (strictly labeled 'Simulated')
     sim_data = run_candle_by_candle_population_sim(DATA_DIR)
     closed_trades = sim_data.get("closed_trades", [])

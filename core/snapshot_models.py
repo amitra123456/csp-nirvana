@@ -91,6 +91,26 @@ class OffExchangeTelemetry(BaseModel):
     largest_trf_block: Optional[OffExchangeBlock] = None
 
 
+class NewsHeadline(BaseModel):
+    date: str
+    headline: str
+    polarity: str = "Neutral"
+
+
+class NewsSentimentTelemetry(BaseModel):
+    """Real multi-horizon news sentiment from Alpaca News / RSS (0 score weight; user-selectable filter)."""
+    source: str = "alpaca_news"
+    article_count_5d: int = 0
+    article_count_21d: int = 0
+    score_5d: float = 0.0
+    score_10d: float = 0.0
+    score_21d: float = 0.0
+    momentum_delta: float = 0.0
+    trend: Literal["deteriorating", "improving", "stable"] = "stable"
+    is_deteriorating: bool = False
+    headlines: List[NewsHeadline] = Field(default_factory=list)
+
+
 class SetupModel(BaseModel):
     ticker: str
     name: str
@@ -127,6 +147,7 @@ class SetupModel(BaseModel):
     plan: TradePlan
     strike_ladder: List[LadderStrike] = Field(default_factory=list)
     off_exchange: Optional[OffExchangeTelemetry] = None
+    news_sentiment: Optional[NewsSentimentTelemetry] = None
 
 class HeldBackModel(BaseModel):
     ticker: str

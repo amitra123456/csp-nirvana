@@ -76,6 +76,25 @@ export interface OffExchangeTelemetry {
   largest_trf_block?: OffExchangeBlock | null;
 }
 
+export interface NewsHeadline {
+  date: string;
+  headline: string;
+  polarity: string;
+}
+
+export interface NewsSentimentTelemetry {
+  source: string;
+  article_count_5d: number;
+  article_count_21d: number;
+  score_5d: number;
+  score_10d: number;
+  score_21d: number;
+  momentum_delta: number;
+  trend: "deteriorating" | "improving" | "stable";
+  is_deteriorating: boolean;
+  headlines: NewsHeadline[];
+}
+
 export interface Setup {
   ticker: string;
   name: string;
@@ -116,6 +135,8 @@ export interface Setup {
   strike_ladder?: LadderStrike[];
   /** Real FINRA TRF (exchange == 'D') off-exchange telemetry from Alpaca 15m-delayed SIP. */
   off_exchange?: OffExchangeTelemetry | null;
+  /** Real multi-horizon news sentiment (0 score weight; user-selectable filter). */
+  news_sentiment?: NewsSentimentTelemetry | null;
 }
 
 export interface LadderStrike {

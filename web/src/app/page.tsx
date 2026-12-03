@@ -61,6 +61,7 @@ export default function SignalsPage() {
   const [hideHeld, setHideHeld] = useState(false);
   const [requireMacroVpoc, setRequireMacroVpoc] = useState(false);
   const [requireOte618, setRequireOte618] = useState(false);
+  const [skipDeterioratingNews, setSkipDeterioratingNews] = useState(false);
 
   // Tree expansion state for Active Positions & Closed Trades
   const [expandedActiveTrees, setExpandedActiveTrees] = useState<Record<string, boolean>>({});
@@ -148,6 +149,11 @@ export default function SignalsPage() {
     return snapshot.setups.filter((s) => typeof s.levels?.ote_618 === "number" && s.strike <= s.levels.ote_618).length;
   }, [snapshot]);
 
+  const deterioratingNewsCount = useMemo(() => {
+    if (!snapshot?.setups) return 0;
+    return snapshot.setups.filter((s) => s.news_sentiment?.is_deteriorating).length;
+  }, [snapshot]);
+
   // Filter setups based on preset and toggles
   const filteredSetups = useMemo(() => {
     if (!snapshot?.setups) return [];
@@ -163,13 +169,14 @@ export default function SignalsPage() {
       if (hideHeld && heldTickers.has(s.ticker.toUpperCase())) return false;
       if (requireMacroVpoc && !(typeof s.levels?.macro_vpoc === "number" && s.strike <= s.levels.macro_vpoc)) return false;
       if (requireOte618 && !(typeof s.levels?.ote_618 === "number" && s.strike <= s.levels.ote_618)) return false;
+      if (skipDeterioratingNews && s.news_sentiment?.is_deteriorating) return false;
 
       // Sector chip
       if (sector && sectorData && !(sectorData.sectors[sector] || []).some((r) => r.ticker === s.ticker.toUpperCase())) return false;
 
       return true;
     });
-  }, [snapshot, preset, skipEarnings, redDaysOnly, hideHeld, requireMacroVpoc, requireOte618, heldTickers, sector, sectorData]);
+  }, [snapshot, preset, skipEarnings, redDaysOnly, hideHeld, requireMacroVpoc, requireOte618, skipDeterioratingNews, heldTickers, sector, sectorData]);
 
   const setupTickerSet = useMemo(() => new Set((snapshot?.setups || []).map((s) => s.ticker.toUpperCase())), [snapshot]);
   const heldBackReasons = useMemo(() => {
@@ -379,6 +386,25 @@ export default function SignalsPage() {
               <span>Strike ≤ OTE 0.618</span>
               <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono ${requireOte618 ? "bg-sky-500/20 text-sky-200 font-bold" : "bg-desk-raised text-desk-tertiary"}`}>
                 {ote618PassCount}
+              </span>
+            </label>
+            <label
+              className={`min-h-[36px] inline-flex items-center gap-2 rounded-control px-3 py-1.5 text-xs font-semibold border cursor-pointer select-none transition-all ${
+                skipDeterioratingNews
+                  ? "bg-rose-500/15 border-rose-500/50 text-rose-300 shadow-sm"
+                  : "bg-desk-bg border-desk-border text-desk-secondary hover:text-desk-text hover:border-desk-borderHover"
+              }`}
+              title="Exclude stocks whose 5-day news sentiment is negative (≤ -15) or deteriorating vs 21-day baseline (Δ ≤ -10)"
+            >
+              <input
+                type="checkbox"
+                checked={skipDeterioratingNews}
+                onChange={(e) => setSkipDeterioratingNews(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-desk-border accent-rose-400 cursor-pointer"
+              />
+              <span>Skip deteriorating news</span>
+              <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono ${skipDeterioratingNews ? "bg-rose-500/20 text-rose-200 font-bold" : "bg-desk-raised text-desk-tertiary"}`}>
+                {deterioratingNewsCount > 0 ? (skipDeterioratingNews ? `-${deterioratingNewsCount}` : `${deterioratingNewsCount} flagged`) : "0"}
               </span>
             </label>
           </div>
@@ -704,6 +730,57 @@ export default function SignalsPage() {
                                     </div>
                                   </div>
                                 </div>
+                              </div>
+                            )}
+
+                            {s.news_sentiment && (
+                              <div className="mt-3 rounded-lg border border-desk-border bg-desk-card p-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-semibold uppercase tracking-wider text-desk-text">
+                                      News Sentiment (5D vs 21D · 0 Score Weight)
+                                    </span>
+                                    <span
+                                      className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                                        s.news_sentiment.is_deteriorating
+                                          ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
+                                          : s.news_sentiment.trend === "improving"
+                                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                                          : "bg-desk-raised text-desk-secondary border border-desk-border"
+                                      }`}
+                                    >
+                                      {s.news_sentiment.is_deteriorating
+                                        ? "Deteriorating"
+                                        : s.news_sentiment.trend === "improving"
+                                        ? "Improving"
+                                        : "Stable"}
+                                    </span>
+                                  </div>
+                                  <span className="font-mono text-desk-tertiary">
+                                    5D: <strong className="text-desk-text">{s.news_sentiment.score_5d > 0 ? `+${s.news_sentiment.score_5d}` : s.news_sentiment.score_5d}</strong> · 10D: {s.news_sentiment.score_10d > 0 ? `+${s.news_sentiment.score_10d}` : s.news_sentiment.score_10d} · 21D: {s.news_sentiment.score_21d > 0 ? `+${s.news_sentiment.score_21d}` : s.news_sentiment.score_21d} · Δ5v21: <strong className={s.news_sentiment.momentum_delta <= -10 ? "text-rose-400" : s.news_sentiment.momentum_delta >= 10 ? "text-emerald-400" : "text-desk-text"}>{s.news_sentiment.momentum_delta > 0 ? `+${s.news_sentiment.momentum_delta}` : s.news_sentiment.momentum_delta}</strong>
+                                  </span>
+                                </div>
+                                {s.news_sentiment.headlines && s.news_sentiment.headlines.length > 0 && (
+                                  <ul className="space-y-1 text-left text-[11px] text-desk-secondary">
+                                    {s.news_sentiment.headlines.map((h, i) => (
+                                      <li key={i} className="flex items-start gap-2">
+                                        <span
+                                          className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                            h.polarity === "Negative" || h.polarity === "Bearish"
+                                              ? "bg-rose-500/15 text-rose-300"
+                                              : h.polarity === "Positive" || h.polarity === "Bullish"
+                                              ? "bg-emerald-500/15 text-emerald-300"
+                                              : "bg-desk-raised text-desk-tertiary"
+                                          }`}
+                                        >
+                                          {h.polarity}
+                                        </span>
+                                        <span className="text-desk-tertiary font-mono shrink-0">{h.date}</span>
+                                        <span className="text-desk-text">{h.headline}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
                               </div>
                             )}
                           </td>
