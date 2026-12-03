@@ -558,6 +558,21 @@ export default function SignalsPage() {
                         <td className="py-3.5 px-3 font-mono text-center">
                           <div className="font-bold text-emerald-400">${s.strike.toFixed(1)}P</div>
                           <div className="text-[11px] text-desk-secondary">+{s.cushion_pct.toFixed(1)}% Cushion</div>
+                          {typeof s.levels?.macro_vpoc === "number" && (
+                            <div
+                              className={`text-[10px] mt-0.5 ${
+                                s.strike <= s.levels.macro_vpoc ? "text-emerald-300" : "text-amber-300/80"
+                              }`}
+                              title="252-day Macro VPOC (1Y Volume-Weighted Average Price)"
+                            >
+                              VPOC ${s.levels.macro_vpoc.toFixed(1)} {s.strike <= s.levels.macro_vpoc ? "✓" : "↑"}
+                            </div>
+                          )}
+                          {typeof s.levels?.vwap20 === "number" && (
+                            <div className="text-[10px] text-desk-tertiary" title="20-day VWAP">
+                              20d VWAP ${s.levels.vwap20.toFixed(1)}
+                            </div>
+                          )}
                         </td>
 
                         {/* 5. Put Expiration */}
@@ -710,6 +725,48 @@ export default function SignalsPage() {
                               <p className="text-xs text-desk-secondary">
                                 Strike options are added by the daily scan, and this snapshot ({formatAsOf(snapshot.run?.as_of_et)}) was made before that feature existed. They will appear after the next scan.
                               </p>
+                            )}
+
+                            {s.levels && (
+                              <div className="mt-3 rounded-lg border border-desk-border bg-desk-card p-3">
+                                <div className="text-[11px] font-semibold uppercase tracking-wider text-desk-text mb-2 text-left">
+                                  VWAP &amp; Proven Support Levels (Real Daily OHLCV)
+                                </div>
+                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs text-left">
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">Macro VPOC (252d)</div>
+                                    <div className={`font-bold ${typeof s.levels.macro_vpoc === "number" && s.strike <= s.levels.macro_vpoc ? "text-emerald-300" : "text-desk-text"}`}>
+                                      {typeof s.levels.macro_vpoc === "number" ? `$${s.levels.macro_vpoc.toFixed(2)}` : "—"}
+                                    </div>
+                                    <div className="text-[10px] text-desk-secondary">
+                                      {typeof s.levels.macro_vpoc === "number" ? (s.strike <= s.levels.macro_vpoc ? "Strike ≤ VPOC ✓" : "Strike > VPOC") : "—"}
+                                    </div>
+                                  </div>
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">20-Day VWAP</div>
+                                    <div className="font-bold text-desk-text">
+                                      {typeof s.levels.vwap20 === "number" ? `$${s.levels.vwap20.toFixed(2)}` : "—"}
+                                    </div>
+                                    <div className="text-[10px] text-desk-secondary">Short-term volume avg</div>
+                                  </div>
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">Anchored VWAP</div>
+                                    <div className="font-bold text-desk-text">
+                                      {typeof s.levels.avwap === "number" ? `$${s.levels.avwap.toFixed(2)}` : "—"}
+                                    </div>
+                                    <div className="text-[10px] text-desk-secondary">From swing-low anchor</div>
+                                  </div>
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">OTE 0.618 (60d)</div>
+                                    <div className={`font-bold ${typeof s.levels.ote_618 === "number" && s.strike <= s.levels.ote_618 ? "text-sky-300" : "text-desk-text"}`}>
+                                      {typeof s.levels.ote_618 === "number" ? `$${s.levels.ote_618.toFixed(2)}` : "—"}
+                                    </div>
+                                    <div className="text-[10px] text-desk-secondary">
+                                      {typeof s.levels.ote_618 === "number" ? (s.strike <= s.levels.ote_618 ? "Strike ≤ OTE ✓" : "Strike > OTE") : "—"}
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
                             )}
 
                             {s.off_exchange && (
