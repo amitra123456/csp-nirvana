@@ -415,6 +415,17 @@ def run_daily_pipeline(force_alpaca_fail: bool = False) -> Snapshot:
     # Rank setups by score
     setups_list.sort(key=lambda s: s.score, reverse=True)
 
+    # Enrich top qualified setups with real FINRA TRF (exchange == 'D') off-exchange prints via Alpaca 15m-delayed SIP
+    try:
+        from core.dark_pool_engine import fetch_delayed_sip_off_exchange
+        from core.snapshot_models import OffExchangeTelemetry
+        for setup_obj in setups_list[:15]:
+            oe = fetch_delayed_sip_off_exchange(setup_obj.ticker, max_trades=10000)
+            if oe:
+                setup_obj.off_exchange = OffExchangeTelemetry(**oe)
+    except Exception as e:
+        logger.warning(f"Delayed SIP FINRA TRF enrichment skipped: {e}")
+
     # Step 4: Backtest Simulation (strictly labeled 'Simulated')
     sim_data = run_candle_by_candle_population_sim(DATA_DIR)
     closed_trades = sim_data.get("closed_trades", [])

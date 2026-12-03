@@ -58,6 +58,24 @@ export interface TradePlan {
   stress_loss: number;
 }
 
+export interface OffExchangeBlock {
+  size: number;
+  price: number;
+  timestamp: string;
+}
+
+export interface OffExchangeTelemetry {
+  source: string;
+  window_label: string;
+  sampled_trades: number;
+  total_sampled_volume: number;
+  trf_volume: number;
+  trf_pct: number;
+  trf_vwap?: number | null;
+  block_prints_10k: number;
+  largest_trf_block?: OffExchangeBlock | null;
+}
+
 export interface Setup {
   ticker: string;
   name: string;
@@ -96,6 +114,8 @@ export interface Setup {
   plan: TradePlan;
   /** Recommended strike plus the next 2 safer strikes (added 2026-11; absent in older snapshots). */
   strike_ladder?: LadderStrike[];
+  /** Real FINRA TRF (exchange == 'D') off-exchange telemetry from Alpaca 15m-delayed SIP. */
+  off_exchange?: OffExchangeTelemetry | null;
 }
 
 export interface LadderStrike {

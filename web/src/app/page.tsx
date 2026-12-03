@@ -609,6 +609,51 @@ export default function SignalsPage() {
                                 Strike options are added by the daily scan, and this snapshot ({formatAsOf(snapshot.run?.as_of_et)}) was made before that feature existed. They will appear after the next scan.
                               </p>
                             )}
+
+                            {s.off_exchange && (
+                              <div className="mt-3 rounded-lg border border-desk-border bg-desk-card p-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-2">
+                                  <span className="font-semibold uppercase tracking-wider text-desk-text">
+                                    FINRA TRF Off-Exchange (Exchange D · 15m Delayed SIP)
+                                  </span>
+                                  <span className="font-mono text-desk-tertiary">
+                                    Window: {s.off_exchange.window_label} · {s.off_exchange.sampled_trades.toLocaleString()} SIP trades sampled
+                                  </span>
+                                </div>
+                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">Off-Exchange %</div>
+                                    <div className="font-bold text-desk-text">{s.off_exchange.trf_pct.toFixed(1)}%</div>
+                                    <div className="text-[10px] text-desk-secondary">
+                                      {s.off_exchange.trf_volume.toLocaleString()} / {s.off_exchange.total_sampled_volume.toLocaleString()} sh
+                                    </div>
+                                  </div>
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">TRF VWAP</div>
+                                    <div className="font-bold text-desk-text">
+                                      {s.off_exchange.trf_vwap ? `$${s.off_exchange.trf_vwap.toFixed(2)}` : "—"}
+                                    </div>
+                                    <div className="text-[10px] text-desk-secondary">Exchange D avg price</div>
+                                  </div>
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">10k+ Share Blocks</div>
+                                    <div className="font-bold text-desk-text">{s.off_exchange.block_prints_10k}</div>
+                                    <div className="text-[10px] text-desk-secondary">FINRA TRF prints ≥ 10k</div>
+                                  </div>
+                                  <div className="rounded bg-desk-raised px-2.5 py-1.5 border border-desk-border/60">
+                                    <div className="text-[10px] uppercase text-desk-tertiary">Largest TRF Print</div>
+                                    <div className="font-bold text-desk-text">
+                                      {s.off_exchange.largest_trf_block
+                                        ? `${s.off_exchange.largest_trf_block.size.toLocaleString()} @ $${s.off_exchange.largest_trf_block.price.toFixed(2)}`
+                                        : "—"}
+                                    </div>
+                                    <div className="text-[10px] text-desk-secondary truncate">
+                                      {s.off_exchange.largest_trf_block?.timestamp || "No exchange D prints"}
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
                           </td>
                         </tr>
                       )}

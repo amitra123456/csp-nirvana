@@ -72,6 +72,25 @@ class LadderStrike(BaseModel):
     open_interest: int = 0
     iv: float = 0.0
 
+class OffExchangeBlock(BaseModel):
+    size: int
+    price: float
+    timestamp: str
+
+
+class OffExchangeTelemetry(BaseModel):
+    """Real FINRA TRF (exchange == 'D') off-exchange tape telemetry from Alpaca 15m-delayed SIP."""
+    source: str = "alpaca:sip_delayed_15m"
+    window_label: str
+    sampled_trades: int
+    total_sampled_volume: int
+    trf_volume: int
+    trf_pct: float
+    trf_vwap: Optional[float] = None
+    block_prints_10k: int = 0
+    largest_trf_block: Optional[OffExchangeBlock] = None
+
+
 class SetupModel(BaseModel):
     ticker: str
     name: str
@@ -107,6 +126,7 @@ class SetupModel(BaseModel):
     watchouts: List[WatchoutItem] = Field(default_factory=list)
     plan: TradePlan
     strike_ladder: List[LadderStrike] = Field(default_factory=list)
+    off_exchange: Optional[OffExchangeTelemetry] = None
 
 class HeldBackModel(BaseModel):
     ticker: str

@@ -7,8 +7,11 @@ FINRA/ATS data file is present.
 """
 
 from __future__ import annotations
+import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Any, Optional
+from zoneinfo import ZoneInfo
 import pandas as pd
 import numpy as np
 
@@ -107,3 +110,113 @@ def compute_dark_pool_telemetry(ticker: str, df_ohlcv: pd.DataFrame) -> Dict[str
             "dark_pool_shelf_price": last_px,
             "macro_volume_shelf_price": last_px,
         }
+
+
+def fetch_delayed_sip_off_exchange(
+    ticker: str,
+    max_trades: int = 10000,
+    api_key: Optional[str] = None,
+    secret_key: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    """
+    Fetches real consolidated SIP trades (>15 min delayed) from Alpaca and extracts
+    genuine FINRA TRF off-exchange prints (exchange == 'D').
+
+    Returns None cleanly if credentials are missing or the API call fails.
+    NEVER fabricates dark pool or buy/sell numbers.
+    """
+    key = api_key or os.getenv("ALPACA_API_KEY") or os.getenv("APCA_API_KEY_ID")
+    sec = secret_key or os.getenv("ALPACA_SECRET_KEY") or os.getenv("APCA_API_SECRET_KEY")
+    if not key or not sec:
+        return None
+
+    try:
+        from alpaca.data.historical import StockHistoricalDataClient
+        from alpaca.data.requests import StockTradesRequest
+        from alpaca.data.enums import DataFeed
+    except Exception:
+        return None
+
+    et_tz = ZoneInfo("America/New_York")
+    now_et = datetime.now(et_tz)
+    delayed_et = now_et - timedelta(minutes=16)
+
+    # Determine the most recent regular-hours window that is >= 16 minutes old
+    market_open_today = now_et.replace(hour=9, minute=30, second=0, microsecond=0)
+    market_close_today = now_et.replace(hour=16, minute=0, second=0, microsecond=0)
+
+    if now_et.weekday() < 5 and delayed_et >= market_open_today + timedelta(minutes=5):
+        end_et = min(delayed_et, market_close_today)
+        start_et = max(market_open_today, end_et - timedelta(hours=2))
+    else:
+        # Step back to the most recent weekday's final 2 regular-session hours (14:00-16:00 ET)
+        d = now_et.date() - timedelta(days=1)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+        start_et = datetime(d.year, d.month, d.day, 14, 0, tzinfo=et_tz)
+        end_et = datetime(d.year, d.month, d.day, 16, 0, tzinfo=et_tz)
+
+    start_utc = start_et.astimezone(timezone.utc)
+    end_utc = end_et.astimezone(timezone.utc)
+    window_label = f"{start_et.strftime('%Y-%m-%d %H:%M')}–{end_et.strftime('%H:%M ET')}"
+
+    try:
+        client = StockHistoricalDataClient(key, sec)
+        req = StockTradesRequest(
+            symbol_or_symbols=ticker.upper(),
+            start=start_utc,
+            end=end_utc,
+            feed=DataFeed.SIP,
+            limit=max_trades,
+        )
+        trades = client.get_stock_trades(req)
+        tlist = trades.data.get(ticker.upper(), []) if hasattr(trades, "data") else []
+        if not tlist:
+            return None
+
+        total_vol = 0
+        trf_vol = 0
+        trf_pv = 0.0
+        block_10k = 0
+        largest_block = None
+
+        for t in tlist:
+            sz = int(getattr(t, "size", 0) or 0)
+            px = float(getattr(t, "price", 0.0) or 0.0)
+            ex = str(getattr(t, "exchange", "") or "")
+            if sz <= 0 or px <= 0:
+                continue
+            total_vol += sz
+            if ex == "D":
+                trf_vol += sz
+                trf_pv += sz * px
+                if sz >= 10000:
+                    block_10k += 1
+                if largest_block is None or sz > largest_block["size"]:
+                    ts = getattr(t, "timestamp", None)
+                    ts_str = ts.astimezone(et_tz).strftime("%Y-%m-%d %H:%M:%S ET") if ts is not None else ""
+                    largest_block = {
+                        "size": sz,
+                        "price": round(px, 2),
+                        "timestamp": ts_str,
+                    }
+
+        if total_vol <= 0:
+            return None
+
+        trf_pct = round((trf_vol / total_vol) * 100.0, 1)
+        trf_vwap = round(trf_pv / trf_vol, 2) if trf_vol > 0 else None
+
+        return {
+            "source": "alpaca:sip_delayed_15m",
+            "window_label": window_label,
+            "sampled_trades": len(tlist),
+            "total_sampled_volume": total_vol,
+            "trf_volume": trf_vol,
+            "trf_pct": trf_pct,
+            "trf_vwap": trf_vwap,
+            "block_prints_10k": block_10k,
+            "largest_trf_block": largest_block,
+        }
+    except Exception:
+        return None
