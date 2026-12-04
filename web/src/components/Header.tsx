@@ -49,6 +49,7 @@ export function Header({ asOfEt = "", itmCount = 0 }: HeaderProps) {
     { href: "/", label: "Signals" },
     { href: "/covered-calls", label: "Covered Calls" },
     { href: "/call-chain", label: "2W Calls" },
+    { href: "/cc-scanner", label: "CC Scanner" },
     { href: "/evidence", label: "Historical Analysis" },
     { href: "/rules", label: "Rules" },
     { href: "/admin", label: "Admin" },
