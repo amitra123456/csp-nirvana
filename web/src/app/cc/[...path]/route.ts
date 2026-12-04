@@ -9,7 +9,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 const SOURCE = "https://raw.githubusercontent.com/amitra123456/cc-scanner/main/docs/";
 const ALLOWED = /^(index\.html|app\.js|style\.css|data\/[a-z0-9_-]+\.json)$/;
-const TYPES: Record<string, string> = {
+const TEXT_SCALE = 0.88;
+const TYPES:Record<string, string> = {
   html: "text/html; charset=utf-8",
   js: "text/javascript; charset=utf-8",
   css: "text/css; charset=utf-8",
@@ -30,7 +31,14 @@ export async function GET(_req: NextRequest, { params }: { params: { path: strin
 
   let body = await upstream.text();
   // This site is dark only; the scanner follows the visitor's system setting. Use its dark palette here.
-  if (path === "style.css") body = body.replace("@media (prefers-color-scheme: dark)", "@media all");
+  if (path === "style.css") {
+    body = body.replace("@media (prefers-color-scheme: dark)", "@media all");
+    // Smaller text inside this site's tab: every font size scaled by TEXT_SCALE, never below 11px (the site minimum).
+    body = body.replace(/(font(?:-size)?:\s*)(\d+(?:\.\d+)?)px/g, (_m, prefix: string, px: string) => {
+      const scaled = Math.max(11, Math.round(parseFloat(px) * TEXT_SCALE * 2) / 2);
+      return `${prefix}${scaled}px`;
+    });
+  }
 
   return new NextResponse(body, {
     headers: {
